@@ -12,7 +12,13 @@ npm run build && npm start
 ```
 
 Copy `.env.example` to `.env.local` and fill in `CRM_INBOUND_SECRET` to send
-form leads to the CRM. Without it, leads are logged but not forwarded.
+form leads to the CRM. In development a missing key only logs the lead; on the
+live site the form tells the visitor to call instead.
+
+The CRM (gethomehub.ca) gives each website its own key. This site's key must
+also be on the CRM server, in `INBOUND_LEADS_SITES`, as `GHR Canada=<key>`
+(entries separated by `;`). Leads then arrive as unassigned brokerage leads,
+Lead Source "Website", tagged **GHR Canada**.
 
 ## Photos and video
 
@@ -42,7 +48,7 @@ the hero video as `.mp4`). Each one replaces its placeholder automatically.
   get-home-realty-your-trusted-telugu-brokerage-in-toronto, your-trusted-indian-real-estate-brokerage-in-toronto,
   first-time-buyers, rrsp-home-buyers-plan, mortgage-for-your-home, gsthst-new-housing-rebate.
 - [ ] **Legal:** have the privacy policy and terms reviewed.
-- [ ] **CRM:** decide how gethomerealty.ca leads are tagged in the CRM (the inbound API currently tags "GHR India").
+- [ ] **CRM:** add `GHR Canada=<key>` to `INBOUND_LEADS_SITES` on the CRM server, set `CRM_INBOUND_SECRET` on the host, then send one test form.
 - [ ] **Staging:** run with `SITE_URL=https://<staging address>` so robots.txt blocks indexing.
 
 ## Not built yet (phase 2–3)
