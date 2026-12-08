@@ -1,222 +1,1143 @@
 [
- {
-  "name": "Ramesh Gollu",
-  "slug": "ramesh-gollu",
-  "role": "Broker/Manager",
-  "email": "ramesh@gethomerealty.ca",
-  "phone": "+1 (416) 268-5477",
-  "bio": [
-   "🌟 About Ramesh Gollu 🌟",
-   "With over 12 years of real estate industry experience, Ramesh Gollu is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Ramesh excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Ramesh to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Raghu Juluri",
-  "slug": "raghu-juluri",
-  "role": "Broker",
-  "email": "raghu@gethomerealty.ca",
-  "phone": "+1 (647) 960-7609",
-  "bio": [
-   "🌟 About Raghu Juluri 🌟",
-   "With over 12 years of real estate industry experience, Raghu Juluri is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Raghu excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Raghu to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Anand Pericherla",
-  "slug": "anand-pericherla",
-  "role": "Broker of Record",
-  "email": "anand.pericherla@gethomerealty.ca",
-  "phone": "+1 (647) 505-3572",
-  "bio": [
-   "🌟 About Anand Pericherla 🌟",
-   "With over 12 years of real estate industry experience, Anand Pericherla is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Anand excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Anand to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Sridevi Kallapally",
-  "slug": "sridevi-kallapally",
-  "role": "Salesperson",
-  "email": "sridevi@gethomerealty.ca",
-  "phone": "+1 (647) 537-3572",
-  "bio": [
-   "🌟 About Sri Devi Kallapally 🌟",
-   "With over 10 years of real estate industry experience, Sri Devi Kallapally is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Sri Devi excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Sri Devi to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Veena Marpina",
-  "slug": "veena-marpina",
-  "role": "Broker",
-  "email": "veena@gethomerealty.ca",
-  "phone": "+1 (647) 970-2502",
-  "bio": [
-   "🌟 About Veena Marpina 🌟",
-   "With over 10 years of real estate industry experience, Veena Marpina is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Veena excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Veena to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Venkatesh Bonthu",
-  "slug": "venkatesh-bonthu",
-  "role": "REALTOR®",
-  "email": "venkatesh.bonthu@gethomerealty.ca",
-  "phone": "+1 (647) 784-3957",
-  "bio": [
-   "🌟 About Venkatesh Bonthu 🌟",
-   "Venkatesh Bonthu is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Venkatesh excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Venkatesh to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Sailaja Pirati",
-  "slug": "sailaja-pirati",
-  "role": "REALTOR®",
-  "email": "sailaja@gethomerealty.ca",
-  "phone": "+1 (438) 927-2799",
-  "bio": [
-   "🌟 About Sailaja Pirati 🌟",
-   "Sailaja Pirati is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Sailaja excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Sailaja to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Mithilesh Rudraraju",
-  "slug": "mithilesh-rudraraju",
-  "role": "REALTOR®",
-  "email": "mithilesh.varma@gethomerealty.ca",
-  "phone": "+1 (519) 996-5912",
-  "bio": [
-   "🌟 About Mithilesh Rudraraju 🌟",
-   "Mithilesh Rudraraju is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Mithilesh excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Mithilesh to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Poornima Arumilli",
-  "slug": "poornima-arumilli",
-  "role": "REALTOR®",
-  "email": "hughomes.info@gmail.com",
-  "phone": "+1 (647) 501-4925",
-  "bio": [
-   "🌟 About Poornima Arumilli 🌟",
-   "With over 10 years of real estate industry experience, Poornima Arumilli is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Poornima excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Poornima to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Sunil Maddirala",
-  "slug": "sunil-maddirala",
-  "role": "REALTOR®",
-  "email": "sunil.maddirala@gethomerealty.ca",
-  "phone": "+1 (514) 662-0051",
-  "bio": [
-   "🌟 About Sunil Maddirala 🌟",
-   "With over 5 years of experience in the real estate industry, Sunil Maddirala is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Sunil excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Sunil Maddirala to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Pankaj Bilandani",
-  "slug": "pankaj-bilandani",
-  "role": "REALTOR®",
-  "email": "Pankaj@gethomereality.ca",
-  "phone": "+1 (289) 627-6946",
-  "bio": [
-   "🌟 About Pankaj Bilandani 🌟",
-   "With 5 years of experience in the real estate industry, Pankaj Bilandani is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Pankaj excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Pankaj Bilandani to be your expert guide in achieving all your real estate goals!"
-  ]
- },
- {
-  "name": "Vishnu vardhan Reddy Boda",
-  "slug": "vishnu-vardhan-reddy-boda",
-  "role": "REALTOR®",
-  "email": "vishnu@gethomerealty.ca",
-  "phone": "+1 (647) 210-0348",
-  "bio": [
-   "🌟 About Vishnu Vardhan Reddy Boda 🌟",
-   "With over 8 years of experience in the real estate industry, Vishnu Vardhan Reddy Boda has established himself as a leading expert in buying, selling, and preconstruction projects. His dedication and deep understanding of the market have earned him the distinction of being the top buying agent for both 2023 and 2024. Vishnu excels at providing clients with strategic insights and personalized guidance, ensuring a smooth and successful transaction every time. Trust Vishnu Vardhan Reddy Boda to exceed your expectations and help you achieve your real estate goals with confidence!"
-  ]
- },
- {
-  "name": "Ram Chandrapatla",
-  "slug": "ram-chandrapatla",
-  "role": "REALTOR®",
-  "email": "ramch@gethomerealty.ca",
-  "phone": "+1 (365) 998-4572",
-  "bio": [
-   "🌟 About Ram Chandrapatla 🌟",
-   "With 7 years of experience in the real estate industry, Ram Chandrapatla brings a wealth of expertise in buying, selling, and preconstruction projects. His dedication to client satisfaction and profound market knowledge ensures that each transaction is executed with precision and care. Ram is committed to guiding his clients through every stage of the process, delivering seamless and stress-free experiences. Trust Ram Chandrapatla to assist you in achieving your real estate goals with professionalism and integrity."
-  ]
- },
- {
-  "name": "Devi Gajula",
-  "slug": "devi-gajula",
-  "role": "REALTOR®",
-  "email": "devi.gajula@gethomerealty.ca",
-  "phone": "+1 (647) 544-0038",
-  "bio": [
-   "🌟 About Devi Gajula 🌟",
-   "Devi Gajula is a seasoned professional in the real estate industry with 5 years of experience. Specializing in buying, selling, and preconstruction projects, Devi combines her deep knowledge of the market with a passion for helping clients find their dream homes. Her personalized approach and attention to detail ensure that each client receives tailored guidance from financial setup to property acquisition. Count on Devi Gajula to navigate the real estate journey with you, making it both rewarding and stress-free."
-  ]
- },
- {
-  "name": "Harish Koppu",
-  "slug": "harish-koppu",
-  "role": "REALTOR®",
-  "email": "harish.koppu@gethomerealty.ca",
-  "phone": "+1 (905) 965-4575",
-  "bio": [
-   "🌟 About Harish Koppu 🌟",
-   "With 8 years in the real estate industry, Harish Koppu is dedicated to delivering exceptional service in buying, selling, and preconstruction projects. His strategic approach and strong negotiation skills ensure that clients achieve their financial and lifestyle goals seamlessly. Harish's personalized guidance and commitment to client satisfaction make him a reliable partner throughout the real estate journey. Count on Harish Koppu to exceed your expectations and navigate the market with expertise"
-  ]
- },
- {
-  "name": "Prashanth Reddy Mula",
-  "slug": "prashanth-reddy-mula",
-  "role": "REALTOR®",
-  "email": "prashanth@gethomerealty.ca",
-  "phone": "+1 (647) 518-3036",
-  "bio": [
-   "🌟 About Prashanth Reddy Mula 🌟",
-   "Prashanth Reddy Mula brings 5 years of expertise in the real estate industry, specializing in buying, selling, and preconstruction projects. His deep market knowledge and proactive approach enable him to provide clients with comprehensive guidance tailored to their needs. Prashanth's commitment to integrity and client satisfaction ensures a transparent and efficient process. Trust Prashanth Reddy Mula to guide you through your real estate endeavors with professionalism and dedication."
-  ]
- },
- {
-  "name": "Akhil Chakinam",
-  "slug": "akhil-chakinam",
-  "role": "REALTOR®",
-  "email": "Akhil@gethomerealty.ca",
-  "phone": "+1 (647) 864-8465",
-  "bio": [
-   "🌟 About Akhil Chakinam 🌟",
-   "Akhil Chakinam is a dedicated expert in the real estate industry with 4 years of experience. Known for his proficiency in buying, selling, and preconstruction projects, Akhil offers clients strategic insights and personalized guidance throughout their real estate journey. His commitment to excellence and client satisfaction ensures that each transaction is handled with professionalism and care. Trust Akhil Chakinam to navigate the complexities of the real estate market and help you achieve your property goals with confidence."
-  ]
- },
- {
-  "name": "Naveen Pirati",
-  "slug": "naveen-pirati",
-  "role": "REALTOR®",
-  "email": "naveen@gethomerealty.ca",
-  "phone": "+1 (365) 724-9999",
-  "bio": [
-   "🌟 About Naveen Pirati 🌟",
-   "Naveen Pirati is a trusted professional with 8 years in the real estate industry. Specializing in buying, selling, and preconstruction projects, Naveen combines his extensive market knowledge with a customer-centric approach. His proactive and detail-oriented guidance ensures that clients achieve their real estate goals effectively. Naveen Pirati is committed to delivering exceptional service and making the real estate journey seamless and successful for every client."
-  ]
- },
- {
-  "name": "Kinnary Thakkar",
-  "slug": "kinnary-thakkar",
-  "role": "REALTOR®",
-  "email": "kinnary.thakkar@gethomerealty.ca",
-  "phone": "+1 (647) 768-6955",
-  "bio": [
-   "🌟 About Kinnary Thakkar 🌟",
-   "With 8 years of experience in the real estate industry, Kinnary Thakkar is dedicated to providing expert guidance in buying, selling, and preconstruction projects. Her comprehensive understanding of the market and commitment to client satisfaction ensure a seamless and successful real estate journey. Kinnary excels at navigating the complexities of property transactions, offering personalized solutions tailored to meet her clients' needs. Trust Kinnary Thakkar to help you achieve your real estate goals with professionalism and integrity."
-  ]
- },
- {
-  "name": "Vijay Ramchetty",
-  "slug": "vijay-ramchetty",
-  "role": "REALTOR®",
-  "email": "vijay@gethomerealty.ca",
-  "phone": "+1 (647) 778-9787",
-  "bio": [
-   "🌟 About Vijay Ramchetty 🌟",
-   "Vijay Ramchetty is a seasoned professional with 7 years in the real estate industry, focusing on buying, selling, and preconstruction projects. His strong market insights and commitment to excellence ensure that clients receive superior guidance and support throughout their real estate journey. Vijay's proactive approach and attention to detail make him a valuable asset in achieving your property goals. Trust Vijay Ramchetty to provide you with comprehensive solutions and exceptional service in the real estate market."
-  ]
- }
+  {
+    "name": "Ramesh Gollu",
+    "slug": "ramesh-gollu",
+    "role": "Broker/Manager",
+    "email": "ramesh@gethomerealty.ca",
+    "phone": "+1 (416) 268-5477",
+    "bio": [
+      "🌟 About Ramesh Gollu 🌟",
+      "With over 12 years of real estate industry experience, Ramesh Gollu is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Ramesh excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Ramesh to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Raghu Juluri",
+    "slug": "raghu-juluri",
+    "role": "Broker",
+    "email": "raghu@gethomerealty.ca",
+    "phone": "+1 (647) 960-7609",
+    "bio": [
+      "🌟 About Raghu Juluri 🌟",
+      "With over 12 years of real estate industry experience, Raghu Juluri is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Raghu excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Raghu to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Anand Pericherla",
+    "slug": "anand-pericherla",
+    "role": "Broker of Record",
+    "email": "anand.pericherla@gethomerealty.ca",
+    "phone": "+1 (647) 505-3572",
+    "bio": [
+      "🌟 About Anand Pericherla 🌟",
+      "With over 12 years of real estate industry experience, Anand Pericherla is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Anand excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Anand to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Sridevi Kallapally",
+    "slug": "sridevi-kallapally",
+    "role": "Salesperson",
+    "email": "sridevi@gethomerealty.ca",
+    "phone": "+1 (647) 537-3572",
+    "bio": [
+      "🌟 About Sri Devi Kallapally 🌟",
+      "With over 10 years of real estate industry experience, Sri Devi Kallapally is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Sri Devi excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Sri Devi to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Veena Marpina",
+    "slug": "veena-marpina",
+    "role": "Broker",
+    "email": "veena@gethomerealty.ca",
+    "phone": "+1 (647) 970-2502",
+    "bio": [
+      "🌟 About Veena Marpina 🌟",
+      "With over 10 years of real estate industry experience, Veena Marpina is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Veena excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Veena to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Venkatesh Bonthu",
+    "slug": "venkatesh-bonthu",
+    "role": "REALTOR®",
+    "email": "venkatesh.bonthu@gethomerealty.ca",
+    "phone": "+1 (647) 784-3957",
+    "bio": [
+      "🌟 About Venkatesh Bonthu 🌟",
+      "Venkatesh Bonthu is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Venkatesh excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Venkatesh to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Sailaja Pirati",
+    "slug": "sailaja-pirati",
+    "role": "REALTOR®",
+    "email": "sailaja@gethomerealty.ca",
+    "phone": "+1 (438) 927-2799",
+    "bio": [
+      "🌟 About Sailaja Pirati 🌟",
+      "Sailaja Pirati is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Sailaja excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Sailaja to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Mithilesh Rudraraju",
+    "slug": "mithilesh-rudraraju",
+    "role": "REALTOR®",
+    "email": "mithilesh.varma@gethomerealty.ca",
+    "phone": "+1 (519) 996-5912",
+    "bio": [
+      "🌟 About Mithilesh Rudraraju 🌟",
+      "Mithilesh Rudraraju is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Mithilesh excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Mithilesh to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Poornima Arumilli",
+    "slug": "poornima-arumilli",
+    "role": "REALTOR®",
+    "email": "hughomes.info@gmail.com",
+    "phone": "+1 (647) 501-4925",
+    "bio": [
+      "🌟 About Poornima Arumilli 🌟",
+      "With over 10 years of real estate industry experience, Poornima Arumilli is your go-to expert for buying, selling, and preconstruction projects. Her deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Poornima excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Poornima to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Sunil Maddirala",
+    "slug": "sunil-maddirala",
+    "role": "REALTOR®",
+    "email": "sunil.maddirala@gethomerealty.ca",
+    "phone": "+1 (514) 662-0051",
+    "bio": [
+      "🌟 About Sunil Maddirala 🌟",
+      "With over 5 years of experience in the real estate industry, Sunil Maddirala is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Sunil excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Sunil Maddirala to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Pankaj Bilandani",
+    "slug": "pankaj-bilandani",
+    "role": "REALTOR®",
+    "email": "Pankaj@gethomereality.ca",
+    "phone": "+1 (289) 627-6946",
+    "bio": [
+      "🌟 About Pankaj Bilandani 🌟",
+      "With 5 years of experience in the real estate industry, Pankaj Bilandani is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Pankaj excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Pankaj Bilandani to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Vishnu Vardhan Reddy Boda",
+    "slug": "vishnu-vardhan-reddy-boda",
+    "role": "REALTOR®",
+    "email": "vishnu@gethomerealty.ca",
+    "phone": "+1 (647) 210-0348",
+    "bio": [
+      "🌟 About Vishnu Vardhan Reddy Boda 🌟",
+      "With over 8 years of experience in the real estate industry, Vishnu Vardhan Reddy Boda has established himself as a leading expert in buying, selling, and preconstruction projects. His dedication and deep understanding of the market have earned him the distinction of being the top buying agent for both 2023 and 2024. Vishnu excels at providing clients with strategic insights and personalized guidance, ensuring a smooth and successful transaction every time. Trust Vishnu Vardhan Reddy Boda to exceed your expectations and help you achieve your real estate goals with confidence!"
+    ]
+  },
+  {
+    "name": "Ram Chandrapatla",
+    "slug": "ram-chandrapatla",
+    "role": "REALTOR®",
+    "email": "ramch@gethomerealty.ca",
+    "phone": "+1 (365) 998-4572",
+    "bio": [
+      "🌟 About Ram Chandrapatla 🌟",
+      "With 7 years of experience in the real estate industry, Ram Chandrapatla brings a wealth of expertise in buying, selling, and preconstruction projects. His dedication to client satisfaction and profound market knowledge ensures that each transaction is executed with precision and care. Ram is committed to guiding his clients through every stage of the process, delivering seamless and stress-free experiences. Trust Ram Chandrapatla to assist you in achieving your real estate goals with professionalism and integrity."
+    ]
+  },
+  {
+    "name": "Devi Gajula",
+    "slug": "devi-gajula",
+    "role": "REALTOR®",
+    "email": "devi.gajula@gethomerealty.ca",
+    "phone": "+1 (647) 544-0038",
+    "bio": [
+      "🌟 About Devi Gajula 🌟",
+      "Devi Gajula is a seasoned professional in the real estate industry with 5 years of experience. Specializing in buying, selling, and preconstruction projects, Devi combines her deep knowledge of the market with a passion for helping clients find their dream homes. Her personalized approach and attention to detail ensure that each client receives tailored guidance from financial setup to property acquisition. Count on Devi Gajula to navigate the real estate journey with you, making it both rewarding and stress-free."
+    ]
+  },
+  {
+    "name": "Harish Koppu",
+    "slug": "harish-koppu",
+    "role": "REALTOR®",
+    "email": "harish.koppu@gethomerealty.ca",
+    "phone": "+1 (905) 965-4575",
+    "bio": [
+      "🌟 About Harish Koppu 🌟",
+      "With 8 years in the real estate industry, Harish Koppu is dedicated to delivering exceptional service in buying, selling, and preconstruction projects. His strategic approach and strong negotiation skills ensure that clients achieve their financial and lifestyle goals seamlessly. Harish's personalized guidance and commitment to client satisfaction make him a reliable partner throughout the real estate journey. Count on Harish Koppu to exceed your expectations and navigate the market with expertise"
+    ]
+  },
+  {
+    "name": "Prashanth Reddy Mula",
+    "slug": "prashanth-reddy-mula",
+    "role": "REALTOR®",
+    "email": "prashanth@gethomerealty.ca",
+    "phone": "+1 (647) 518-3036",
+    "bio": [
+      "🌟 About Prashanth Reddy Mula 🌟",
+      "Prashanth Reddy Mula brings 5 years of expertise in the real estate industry, specializing in buying, selling, and preconstruction projects. His deep market knowledge and proactive approach enable him to provide clients with comprehensive guidance tailored to their needs. Prashanth's commitment to integrity and client satisfaction ensures a transparent and efficient process. Trust Prashanth Reddy Mula to guide you through your real estate endeavors with professionalism and dedication."
+    ]
+  },
+  {
+    "name": "Akhil Chakinam",
+    "slug": "akhil-chakinam",
+    "role": "REALTOR®",
+    "email": "Akhil@gethomerealty.ca",
+    "phone": "+1 (647) 864-8465",
+    "bio": [
+      "🌟 About Akhil Chakinam 🌟",
+      "Akhil Chakinam is a dedicated expert in the real estate industry with 4 years of experience. Known for his proficiency in buying, selling, and preconstruction projects, Akhil offers clients strategic insights and personalized guidance throughout their real estate journey. His commitment to excellence and client satisfaction ensures that each transaction is handled with professionalism and care. Trust Akhil Chakinam to navigate the complexities of the real estate market and help you achieve your property goals with confidence."
+    ]
+  },
+  {
+    "name": "Naveen Pirati",
+    "slug": "naveen-pirati",
+    "role": "REALTOR®",
+    "email": "naveen@gethomerealty.ca",
+    "phone": "+1 (365) 724-9999",
+    "bio": [
+      "🌟 About Naveen Pirati 🌟",
+      "Naveen Pirati is a trusted professional with 8 years in the real estate industry. Specializing in buying, selling, and preconstruction projects, Naveen combines his extensive market knowledge with a customer-centric approach. His proactive and detail-oriented guidance ensures that clients achieve their real estate goals effectively. Naveen Pirati is committed to delivering exceptional service and making the real estate journey seamless and successful for every client."
+    ]
+  },
+  {
+    "name": "Kinnary Thakkar",
+    "slug": "kinnary-thakkar",
+    "role": "REALTOR®",
+    "email": "kinnary.thakkar@gethomerealty.ca",
+    "phone": "+1 (647) 768-6955",
+    "bio": [
+      "🌟 About Kinnary Thakkar 🌟",
+      "With 8 years of experience in the real estate industry, Kinnary Thakkar is dedicated to providing expert guidance in buying, selling, and preconstruction projects. Her comprehensive understanding of the market and commitment to client satisfaction ensure a seamless and successful real estate journey. Kinnary excels at navigating the complexities of property transactions, offering personalized solutions tailored to meet her clients' needs. Trust Kinnary Thakkar to help you achieve your real estate goals with professionalism and integrity."
+    ]
+  },
+  {
+    "name": "Vijay Ramchetty",
+    "slug": "vijay-ramchetty",
+    "role": "REALTOR®",
+    "email": "vijay@gethomerealty.ca",
+    "phone": "+1 (647) 778-9787",
+    "bio": [
+      "🌟 About Vijay Ramchetty 🌟",
+      "Vijay Ramchetty is a seasoned professional with 7 years in the real estate industry, focusing on buying, selling, and preconstruction projects. His strong market insights and commitment to excellence ensure that clients receive superior guidance and support throughout their real estate journey. Vijay's proactive approach and attention to detail make him a valuable asset in achieving your property goals. Trust Vijay Ramchetty to provide you with comprehensive solutions and exceptional service in the real estate market."
+    ]
+  },
+  {
+    "name": "Krishna Kumari",
+    "slug": "krishna-kumari",
+    "role": "REALTOR®",
+    "email": "krishna.kumari@gethomerealty.ca",
+    "phone": "+1 (647) 544-8511",
+    "bio": [
+      "🌟 About Krishna Kumari 🌟",
+      "Krishna Kumari brings 6 years of expertise to the real estate industry, specializing in buying, selling, and preconstruction projects. Her dedication to client satisfaction and thorough market knowledge enable her to deliver personalized solutions tailored to meet her clients' needs. Krishna excels at guiding clients through every step of the real estate process with professionalism and care, ensuring a smooth and successful transaction. Trust Krishna Kumari to be your partner in achieving your real estate objectives with confidence."
+    ]
+  },
+  {
+    "name": "Vignesh Selvaraj",
+    "slug": "vignesh-selvaraj",
+    "role": "REALTOR®",
+    "email": "vignesh.selvaraj@gethomerealty.ca",
+    "phone": "+1 (416) 708-0035",
+    "bio": [
+      "🌟 About Vignesh Selvaraj 🌟",
+      "With 5 years in the real estate sector, Vignesh Selvaraj is known for his expertise in buying, selling, and preconstruction projects. His comprehensive understanding of market trends and commitment to client service make him a trusted advisor in the industry. Vignesh's proactive approach and attention to detail ensure that clients receive exceptional guidance throughout their real estate transactions. Count on Vignesh Selvaraj to navigate the complexities of the market and help you achieve your property goals effectively."
+    ]
+  },
+  {
+    "name": "Satish Yangala",
+    "slug": "satish-yangala",
+    "role": "REALTOR®",
+    "email": "satish.yangala@gethomerealty.ca",
+    "phone": "+1 (647) 928-6191",
+    "bio": [
+      "🌟 About Satish Yangala 🌟",
+      "Satish Yangala is a seasoned professional with 2 years in the real estate industry, focusing on buying, selling, and preconstruction projects. His strategic insights and customer-centric approach make him a valuable partner in achieving your real estate goals. Satish's dedication to understanding client needs and delivering exceptional service ensure a smooth and successful transaction process. Count on Satish Yangala to provide you with expert guidance and support in the dynamic real estate market."
+    ]
+  },
+  {
+    "name": "Dilip Kumar Miriyala",
+    "slug": "dilip-kumar-miriyala",
+    "role": "REALTOR®",
+    "email": "dilip.miriyala@gethomerealty.ca",
+    "phone": "+1 (437) 777-9213",
+    "bio": [
+      "🌟 About Dilip Kumar Miriyala 🌟",
+      "Dilip Kumar Miriyala brings 2 years of expertise to the real estate industry, specializing in buying, selling, and preconstruction projects. His in-depth market knowledge and commitment to client satisfaction ensure a seamless real estate experience. Dilip's proactive approach and attention to detail enable him to deliver personalized solutions that meet the unique needs of each client. Trust Dilip Kumar Miriyala to guide you through your real estate journey with professionalism and integrity."
+    ]
+  },
+  {
+    "name": "Dinesh Kumar Kothandan",
+    "slug": "dinesh-kumar-kothandan",
+    "role": "REALTOR®",
+    "email": "dinesh.kothandan@gethomerealty.ca",
+    "phone": "+1 (647) 654-3025",
+    "bio": [
+      "🌟 About Dinesh Kumar Kothandan 🌟",
+      "With 2 years in the real estate sector, Dinesh Kumar Kothandan is dedicated to providing expert guidance in buying, selling, and preconstruction projects. His comprehensive understanding of market trends and strong negotiation skills make him a trusted advisor in the industry. Dinesh's commitment to client satisfaction and personalized service ensures a smooth and successful real estate transaction. Count on Dinesh Kumar Kothandan to navigate the complexities of the market and help you achieve your property goals effectively."
+    ]
+  },
+  {
+    "name": "Thanoj Mittapalli",
+    "slug": "thanoj-mittapalli",
+    "role": "REALTOR®",
+    "email": "thanoj.mittapalli@gethomerealty.ca",
+    "phone": "+1 (647) 646-7677",
+    "bio": [
+      "🌟 About Thanoj Mittapalli 🌟",
+      "Thanoj Mittapalli brings 2 years of expertise to the real estate industry, specializing in buying, selling, and preconstruction projects. His proactive approach and deep market knowledge enable him to provide clients with strategic insights and personalized guidance. Thanoj's commitment to excellence and customer satisfaction ensures a transparent and efficient real estate process. Trust Thanoj Mittapalli to be your partner in achieving your real estate objectives with professionalism and dedication."
+    ]
+  },
+  {
+    "name": "Mahi Gadupudi",
+    "slug": "mahi-gadupudi",
+    "role": "REALTOR®",
+    "email": "mahi@gethomerealty.ca",
+    "phone": "+1 (705) 977-6789",
+    "bio": [
+      "🌟 About Mahi Gadupudi 🌟",
+      "Mahi Gadupudi brings 2 years of expertise to the real estate industry, specializing in buying, selling, and preconstruction projects. His in-depth market knowledge and commitment to client satisfaction ensure a seamless real estate experience. Mahi's proactive approach and attention to detail enable his to deliver personalized solutions that meet the unique needs of each client. Trust Mahi Gadupudi to guide you through your real estate journey with professionalism and integrity."
+    ]
+  },
+  {
+    "name": "Avi Sirigiri",
+    "slug": "avi-sirigiri",
+    "role": "REALTOR®",
+    "email": "avinash@GetHomeRealty.ca",
+    "phone": "+1 (416) 400-6497",
+    "bio": [
+      "🌟 About Avi Sirigiri 🌟",
+      "Avi Sirigiri brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. With a proactive mindset and comprehensive market insights, Avi offers clients strategic advice and tailored solutions. His dedication to excellence and transparent communication ensures a seamless and efficient real estate experience. Partner with Avi Sirigiri for a professional approach and unwavering commitment to achieving your real estate goals."
+    ]
+  },
+  {
+    "name": "Ranadeer Gogula",
+    "slug": "ranadeer-gogula",
+    "role": "REALTOR®",
+    "email": "Ranadeer@gethomerealty.ca",
+    "phone": "+1 (647) 395-3606",
+    "bio": [
+      "🌟 About Ranadeer Gogula 🌟",
+      "Ranadeer Gogula brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Ranadeer's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Ranadeer Gogula to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Gupta Patnala",
+    "slug": "gupta-patnala",
+    "role": "REALTOR®",
+    "email": "Gupta@GetHomeRealty.ca",
+    "phone": "+1 (905) 334-6148",
+    "bio": [
+      "🌟 About Gupta Patnala 🌟",
+      "Gupta Patnala brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Gupta's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Gupta Patnala to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Khazil Mohammed",
+    "slug": "khazil-mohammed",
+    "role": "REALTOR®",
+    "email": "khazilmohammed@gethomerealty.ca",
+    "phone": "+1 (519) 996-8859",
+    "bio": [
+      "🌟 About Khazil Mohammed 🌟",
+      "Khazil Mohammed brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Khazil's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Khazil Mohammed to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Deeksha Malik",
+    "slug": "deeksha-malik",
+    "role": "REALTOR®",
+    "email": "Deekshamalik@gethomerealty.ca",
+    "phone": "+1 (416) 841-3251",
+    "bio": [
+      "🌟 About Deeksha Malik 🌟",
+      "Deeksha malik is a seasoned professional in the real estate industry with 2 years of experience. Specializing in buying, selling, and preconstruction projects, Deeksha combines her deep knowledge of the market with a passion for helping clients find their dream homes. Her personalized approach and attention to detail ensure that each client receives tailored guidance from financial setup to property acquisition. Count on Deeksha Malik to navigate the real estate journey with you, making it both rewarding and stress-free."
+    ]
+  },
+  {
+    "name": "Phani Yarlagadda",
+    "slug": "phani-yarlagadda",
+    "role": "REALTOR®",
+    "email": "phani@gethomerealty.ca",
+    "phone": "+1 (416) 522-5111",
+    "bio": [
+      "🌟 About Phani Yarlagadda 🌟",
+      "With 2 years in the real estate sector, Phani Yarlagadda is dedicated to providing expert guidance in buying, selling, and preconstruction projects. His comprehensive understanding of market trends and strong negotiation skills make him a trusted advisor in the industry. Phani's commitment to client satisfaction and personalized service ensures a smooth and successful real estate transaction. Count on Phani Yarlagadda to navigate the complexities of the market and help you achieve your property goals effectively."
+    ]
+  },
+  {
+    "name": "Gautham Krishna Mamidi",
+    "slug": "gautham-krishna-mamidi",
+    "role": "REALTOR®",
+    "email": "Gautham.Mamidi@GetHomeRealty.ca",
+    "phone": "+1 (647) 222-0419",
+    "bio": [
+      "🌟 About Gautham Krishna Mamidi 🌟",
+      "Gautham Krishna Mamidi brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Gautham's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Gautham Krishna Mamidi to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Laxmi Jogiparthi",
+    "slug": "laxmi-jogiparthi",
+    "role": "REALTOR®",
+    "email": "sreelaxmi.jogiparthi@gethomerealty.ca",
+    "phone": "+1 (647) 203-5849",
+    "bio": [
+      "🌟 About Laxmi Jogiparthi 🌟",
+      "Laxmi Jogiparthi is a professional in the real estate industry with 2 years of experience. Specializing in buying, selling, and preconstruction projects. Laxmi combines her deep knowledge of the market with a passion for helping clients find their dream homes. Her personalized approach and attention to detail ensure that each client receives tailored guidance from financial setup to property acquisition. Count on Laxmi Jogiparthi to navigate the real estate journey with you, making it both rewarding and stress-free."
+    ]
+  },
+  {
+    "name": "Anjan Jogiparthi",
+    "slug": "anjan-jogiparthi",
+    "role": "REALTOR®",
+    "email": "anjan.jogiparthi@gethomerealty.ca",
+    "phone": "+1 (416) 400-5347",
+    "bio": [
+      "🌟 About Anjan Jogiparthi 🌟",
+      "Anjan Jogiparthi brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Anjan's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Anjan Jogiparthi to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Yash Bangalore Eswara",
+    "slug": "yash-bangalore-eswara",
+    "role": "REALTOR®",
+    "email": "yash.b@gethomerealty.ca",
+    "phone": "+1 (647) 625-4152",
+    "bio": [
+      "🌟 About Yash Bangalore Eswara 🌟",
+      "Yash Bangalore Eswara is a seasoned professional in the real estate industry with 2 years of experience. Specializing in buying, selling, and preconstruction projects, Yash combines her deep knowledge of the market with a passion for helping clients find their dream homes. Her personalized approach and attention to detail ensure that each client receives tailored guidance from financial setup to property acquisition. Count on Yash Bangalore Eswara to navigate the real estate journey with you, making it both rewarding and stress-free."
+    ]
+  },
+  {
+    "name": "Prudhvi Mallula",
+    "slug": "prudhvi-mallula",
+    "role": "REALTOR®",
+    "email": "prudhvi.mallula@gethomerealty.ca",
+    "phone": "+1 (705) 808-5783",
+    "bio": [
+      "🌟 About Prudhvi Mallula 🌟",
+      "Prudhvi Mallula brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Prudhvi's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Prudhvi Mallula to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Raju Reddy Nachhannagari",
+    "slug": "raju-reddy-nachhannagari",
+    "role": "REALTOR®",
+    "email": "nrajureddy@gethomerealty.ca",
+    "phone": "+1 (647) 887-8634",
+    "bio": [
+      "🌟 About Raju Reddy Nachhannagari 🌟",
+      "Raju Reddy Nachhannagari brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Raju's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Raju Reddy Nachhannagari to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Prem Borugadda",
+    "slug": "prem-borugadda",
+    "role": "REALTOR®",
+    "email": "Premb@gethomerealty.ca",
+    "phone": "+1 (306) 209-3686",
+    "bio": [
+      "🌟 About Prem Borugadda 🌟",
+      "Prem Borugadda brings 2 years of specialized experience to the real estate industry, focusing on buying, selling, and preconstruction projects. His proactive approach and deep market knowledge allow him to offer clients strategic insights and personalized guidance. Prem's commitment to excellence and transparent communication ensures a smooth and efficient real estate process. Trust Prem Borugadda to be your dedicated partner in achieving your real estate goals with professionalism and expertise."
+    ]
+  },
+  {
+    "name": "Lakshmi Nadendla",
+    "slug": "lakshmi-nadendla",
+    "role": "REALTOR®",
+    "email": "lakshminadendla@gethomerealty.ca",
+    "phone": "+1 (647) 720-8149",
+    "bio": [
+      "🌟 About Lakshmi Nadendla 🌟",
+      "Lakshmi Nadendla is a dedicated real estate professional known for her expertise, integrity, and client-first approach. Whether buying or selling, she ensures a seamless experience with market insights and strong negotiation skills. Lakshmi is committed to helping buyers find their dream homes and assisting sellers in maximizing their property’s value. Her personalized approach ensures that every client receives the best possible outcome. With a passion for real estate and a reputation for delivering results, Lakshmi makes the process stress-free and rewarding. Contact Lakshmi Nadendla today to start your journey toward achieving your real estate goals!"
+    ]
+  },
+  {
+    "name": "Indu Nadam",
+    "slug": "indu-nadam",
+    "role": "REALTOR®",
+    "email": "indu.reddy@gethomerealty.ca",
+    "phone": "+1 (437) 777-4167",
+    "bio": [
+      "🌟 About Indu Nadam 🌟",
+      "Indu Nadam is a dedicated real estate professional known for her expertise, integrity, and client-first approach. Whether buying or selling, she ensures a seamless experience with market insights and strong negotiation skills. Indu is committed to helping buyers find their dream homes and assisting sellers in maximizing their property’s value. Her personalized approach ensures that every client receives the best possible outcome. With a passion for real estate and a reputation for delivering results, Indu makes the process stress-free and rewarding. Contact Indu Nadam today to start your journey toward achieving your real estate goals!"
+    ]
+  },
+  {
+    "name": "Venkat Guttikonda",
+    "slug": "venkat-guttikonda",
+    "role": "REALTOR®",
+    "email": "deals@winwithvenkat.ca",
+    "phone": "+1 (519) 995-7444",
+    "bio": [
+      "🌟 About Venkat Guttikonda 🌟",
+      "Venkat Guttikonda is a dedicated real estate professional known for his expertise, integrity, and client-first approach. Whether buying or selling, he ensures a seamless experience with market insights and strong negotiation skills. Venkat is committed to helping buyers find their dream homes and assisting sellers in maximizing their property’s value. His personalized approach ensures that every client receives the best possible outcome. With a passion for real estate and a reputation for delivering results, Venkat makes the process stress-free and rewarding. Contact Venkat Guttikonda today to start your journey toward achieving your real estate goals."
+    ]
+  },
+  {
+    "name": "Akhil Peruri",
+    "slug": "akhil-peruri",
+    "role": "REALTOR®",
+    "email": "apeestates@GetHomeRealty.ca",
+    "phone": "+1 (647) 989-9780",
+    "bio": [
+      "🌟 About Akhil Peruri 🌟",
+      "With years of experience in the real estate industry, Akhil Peruri has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Akhil provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Akhil Peruri and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Jay Patel",
+    "slug": "jay-patel",
+    "role": "REALTOR®",
+    "email": "Jaypatel@GetHomeRealty.ca",
+    "phone": "+1 (226) 280-1694",
+    "bio": [
+      "🌟 About Jay Patel 🌟",
+      "With years of experience in the real estate industry, Jay Patel has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Jay provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Jay Patel and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Saurabh Choube",
+    "slug": "saurabh-choube",
+    "role": "REALTOR®",
+    "email": "saurabhchoube@gmail.com",
+    "phone": "+1 (226) 808-7356",
+    "bio": [
+      "🌟 About Saurabh Choube 🌟",
+      "With years of experience in the real estate industry, Saurabh Choube has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Saurabh provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Saurabh Choube and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Meghana Akkapalli",
+    "slug": "meghana-akkapalli",
+    "role": "REALTOR®",
+    "email": "dealswithmeg8@gmail.com",
+    "phone": "+1 (647) 366-7272",
+    "bio": [
+      "🌟 About Meghana Akkapalli 🌟",
+      "With years of experience in the real estate industry, Meghana Akkapalli has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Meghana Akkapalli provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Meghana Akkapalli and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Swetha Bondili",
+    "slug": "swetha-bondili",
+    "role": "REALTOR®",
+    "email": "swetha.b@gethomerealty.ca",
+    "phone": "+1 (437) 218-5268",
+    "bio": [
+      "🌟 About Swetha Bondili 🌟",
+      "With years of experience in the real estate industry, Swetha Bondili has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Swetha Bondili provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set her apart. For a smooth, stress-free real estate experience, reach out to Swetha Bondili and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Baljeet Singh",
+    "slug": "baljeet-singh",
+    "role": "REALTOR®",
+    "email": "baljeetrealestate@gmail.com",
+    "phone": "+1 (905) 467-8989",
+    "bio": [
+      "🌟 About Baljeet Singh 🌟",
+      "With years of experience in the real estate industry, Baljeet Singh has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Baljeet Singh provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Baljeet Singh and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Sasi Reniguntla Venkata",
+    "slug": "sasi-reniguntla-venkata",
+    "role": "REALTOR®",
+    "email": "sasidhara@gethomerealty.ca",
+    "phone": "+1 (437) 238-9297",
+    "bio": [
+      "🌟 About Sasi Reniguntla Venkata 🌟",
+      "With years of experience in the real estate industry, Sasi Reniguntla Venkata has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Sasi Reniguntla Venkata provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Sasi Reniguntla Venkata and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Ragav Balasa",
+    "slug": "ragav-balasa",
+    "role": "REALTOR®",
+    "email": "Ragav@gethomerealty.ca",
+    "phone": "+1 (289) 222-6999",
+    "bio": [
+      "🌟 About Ragav Balasa 🌟",
+      "With years of experience in the real estate industry, Ragav Balasa has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Ragav provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Ragav Balasa and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Saikrushna Udari",
+    "slug": "saikrushna-udari",
+    "role": "REALTOR®",
+    "email": "saikrushnaudari@gethomerealty.ca",
+    "phone": "+1 (416) 854-3191",
+    "bio": [
+      "🌟 About Saikrushna Udari 🌟",
+      "With years of experience in the real estate industry, Saikrushna Udari has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Ragav provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Ragav Balasa and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Subrat Kumar",
+    "slug": "subrat-kumar",
+    "role": "REALTOR®",
+    "email": "Subrat.kumar@gethomerealty.ca",
+    "phone": "+1 (647) 960-3215",
+    "bio": [
+      "🌟 About Subrat Kumar 🌟",
+      "With years of experience in the real estate industry, Subrat Kumar has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Subrat Kumar provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Subrat Kumar and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Mrudula Rayudu",
+    "slug": "mrudula-rayudu",
+    "role": "REALTOR®",
+    "email": "mrudularayudu@gethomerealty.ca",
+    "phone": "+1 (416) 569-3832",
+    "bio": [
+      "🌟 About Mrudula Rayudu 🌟",
+      "With years of experience in the real estate industry, Mrudula Rayudu has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Mrudula Rayuduprovides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Mrudula Rayudu and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Phil Galani",
+    "slug": "phil-galani",
+    "role": "REALTOR®",
+    "email": "philgalani@gethomerealty.ca",
+    "phone": "+1 (647) 781-9331",
+    "bio": [
+      "🌟 About Phil Galani 🌟",
+      "With years of experience in the real estate industry, Phil Galani has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Phil Galani provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Phil Galani and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Arjun Nigam",
+    "slug": "arjun-nigam",
+    "role": "REALTOR®",
+    "email": "arjunnigam.ca@gmail.com",
+    "phone": "+1 (647) 333-9233",
+    "bio": [
+      "🌟 About Arjun Nigam 🌟",
+      "With years of experience in the real estate industry, Arjun Nigam has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Arjun Nigam provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Arjun Nigam and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Shaniza Mohamed",
+    "slug": "shaniza-mohamed",
+    "role": "REALTOR®",
+    "email": "shaniza@gethomerealty.ca",
+    "phone": "+1 (416) 333-9706",
+    "bio": [
+      "🌟 About Shaniza Mohamed 🌟",
+      "With years of experience in the real estate industry, Shaniza Mohamed has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Shaniza Mohamed provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Shaniza Mohamed and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Mokthika Viswanadhapalli",
+    "slug": "mokthika-viswanadhapalli",
+    "role": "REALTOR®",
+    "email": "vmokthika@gethomerealty.ca",
+    "phone": "+1 (647) 922-5246",
+    "bio": [
+      "🌟 About Mokthika Viswanadhapalli 🌟",
+      "With years of experience in the real estate industry, Mokthika Viswanadhapalli has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Mokthika Viswanadhapalli provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Mokthika Viswanadhapalli and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Aman Muultani",
+    "slug": "aman-muultani",
+    "role": "REALTOR®",
+    "email": "amanmuultani@gethomerealty.ca",
+    "phone": "+1 (647) 679-8253",
+    "bio": [
+      "🌟 About Aman Muultani 🌟",
+      "With years of experience in the real estate industry, Aman Muultani has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Aman Muultani provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Aman Muultani and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Charan Uppala",
+    "slug": "charan-uppala",
+    "role": "REALTOR®",
+    "email": "charan@gethomerealty.ca",
+    "phone": "+1 (365) 739-1989",
+    "bio": [
+      "🌟 About Charan Uppala 🌟",
+      "With years of experience in the real estate industry, Charan Uppala has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Charan Uppala provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Charan Uppala and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Jagadish Kothapalli",
+    "slug": "jagadish-kothapalli",
+    "role": "REALTOR®",
+    "email": "realtorjagadishvarma@gmail.com",
+    "phone": "+1 (289) 893-4345",
+    "bio": [
+      "🌟 About Jagadish Kothapalli 🌟",
+      "With years of experience in the real estate industry, Jagadish Kothapalli has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Jagadish Kothapalli provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Jagadish Kothapalli and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Girish Tahilani",
+    "slug": "girish-tahilani",
+    "role": "REALTOR®",
+    "email": "girishtahilani@gethomerealty.ca",
+    "phone": "+1 (647) 521-6671",
+    "bio": [
+      "🌟 About Girish Tahilani🌟",
+      "With years of experience in the real estate industry, Girish Tahilani has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Girish Tahilani provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Girish Tahilani and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Srini Penumadu",
+    "slug": "srini-penumadu",
+    "role": "REALTOR®",
+    "email": "srini.penumadu@gmail.com",
+    "phone": "+1 (647) 706-5451",
+    "bio": [
+      "🌟 About Srini Penumadu 🌟",
+      "With years of experience in the real estate industry, Srini Penumadu has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Srini Penumadu provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Srini Penumadu and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Jagan Kumar Sivaramakrishnan",
+    "slug": "jagan-kumar-sivaramakrishnan",
+    "role": "REALTOR®",
+    "email": "reach@homeswithjagan.ca",
+    "phone": "+1 (647) 654-9783",
+    "bio": [
+      "🌟 About Jagan Kumar Sivaramakrishnan 🌟",
+      "With years of experience in the real estate industry, Jagan Kumar Sivaramakrishnan has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Jagan provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Jagan Kumar Sivaramakrishnan and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Rushikesh Trivedi",
+    "slug": "rushikesh-trivedi",
+    "role": "REALTOR®",
+    "email": "rushitrivedirealty@gmail.com",
+    "phone": "+1 (647) 517-3774",
+    "bio": [
+      "🌟 About Rushikesh Trivedi 🌟",
+      "With years of experience in the real estate industry, Rushikesh Trivedi has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Rushikesh provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Rushikesh Trivedi and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Venkata Aparna Kandula",
+    "slug": "venkata-aparna-kandula",
+    "role": "REALTOR®",
+    "email": "Venkataaparnakandula@gethomerealty.ca",
+    "phone": "+1 (437) 422-1244",
+    "bio": [
+      "🌟 About Venkata Aparna Kandula 🌟",
+      "With years of experience in the real estate industry, Venkata Aparna Kandula has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Aparna provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Venkata Aparna Kandula and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Sachin Patel",
+    "slug": "sachin-patel",
+    "role": "REALTOR®",
+    "email": "Realtorsachin15@gmail.com",
+    "phone": "+1 (647) 201-2630",
+    "bio": [
+      "🌟 About Sachin Patel 🌟",
+      "With years of experience in the real estate industry, Sachin Patel has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Sachin provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Sachin Patel and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Yugandhar Tammineni",
+    "slug": "yugandhar-tammineni",
+    "role": "REALTOR®",
+    "email": "ytammineni@gethomerealty.ca",
+    "phone": "+1 (437) 972-1448",
+    "bio": [
+      "🌟 About Yugandhar Tammineni 🌟",
+      "With years of experience in the real estate industry, Yugandhar Tammineni has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Yugandhar provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Yugandhar Tammineni and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Hardik Solanki",
+    "slug": "hardik-solanki",
+    "role": "REALTOR®",
+    "email": "Hsolanki@gethomerealty.ca",
+    "phone": "+1 (807) 356-5536",
+    "bio": [
+      "🌟 About Hardik Solanki 🌟",
+      "With years of experience in the real estate industry, Hardik Solanki has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Hardik provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Hardik Solanki and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Diwakar Wadhera",
+    "slug": "diwakar-wadhera",
+    "role": "REALTOR®",
+    "email": "Diwakar.wadhera@gethomerealty.ca",
+    "phone": "+1 (647) 517-3932",
+    "bio": [
+      "🌟 About Diwakar Wadhera 🌟",
+      "With years of experience in the real estate industry, Diwakar Wadhera has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Diwakar provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Diwakar Wadhera and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Dinesh Kaushik",
+    "slug": "dinesh-kaushik",
+    "role": "REALTOR®",
+    "email": "Dinesh@gethomerealty.ca",
+    "phone": "+1 (647) 801-0940",
+    "bio": [
+      "🌟 About Dinesh Kaushik 🌟",
+      "With years of experience in the real estate industry, Dinesh Kaushik has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Dinesh provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Dinesh Kaushik and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Krishna Parajuli",
+    "slug": "krishna-parajuli",
+    "role": "REALTOR®",
+    "email": "Realtorkpsir@gmail.com",
+    "phone": "+1 (647) 510-9309",
+    "bio": [
+      "🌟 About Krishna Parajuli 🌟",
+      "With years of experience in the real estate industry, Krishna Parajuli has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Krishna provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Krishna Parajuli and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Meenu Gulerya",
+    "slug": "meenu-gulerya",
+    "role": "REALTOR®",
+    "email": "meenugulerya@gethomerealty.ca",
+    "phone": "+1 (647) 990-3443",
+    "bio": [
+      "🌟 About Meenu Gulerya 🌟",
+      "With years of experience in the real estate industry, Meenu Gulerya has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Meenu provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Meenu Gulerya and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Manu Singh",
+    "slug": "manu-singh",
+    "role": "REALTOR®",
+    "email": "workwithmanusingh@gmail.com",
+    "phone": "+1 (416) 951-1233",
+    "bio": [
+      "🌟 About Manu Singh 🌟",
+      "With years of experience in the real estate industry, Manu Singh has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Manu provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Manu Singh and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Aakash Hooda",
+    "slug": "aakash-hooda",
+    "role": "REALTOR®",
+    "email": "aakhooda@gmail.com",
+    "phone": "+1 (647) 686-3648",
+    "bio": [
+      "🌟 About Aakash Hooda 🌟",
+      "With years of experience in the real estate industry, Aakash Hooda has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Aakash provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Aakash Hooda and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Saheer Shaik",
+    "slug": "saheer-shaik",
+    "role": "REALTOR®",
+    "email": "Saheerrealtor@gmail.com",
+    "phone": "+1 (647) 835-9786",
+    "bio": [
+      "🌟 About Saheer Shaik 🌟",
+      "With years of experience in the real estate industry, Saheer Shaik has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Saheer provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Saheer Shaik and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Junaid Abrar",
+    "slug": "junaid-abrar",
+    "role": "REALTOR®",
+    "email": "Junaid500@gmail.com",
+    "phone": "+1 (647) 707-7768",
+    "bio": [
+      "🌟 About Junaid Abrar 🌟",
+      "With years of experience in the real estate industry, Junaid Abrar has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Junaid provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Junaid Abrar and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Aahana Nayar",
+    "slug": "aahana-nayar",
+    "role": "REALTOR®",
+    "email": "aahanarealtor@gmail.com",
+    "phone": "+1 (647) 216-5711",
+    "bio": [
+      "🌟 About Aahana Nayar 🌟",
+      "With years of experience in the real estate industry, Aahana Nayar has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Aahana provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Aahana Nayar and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Naveen Chaldi",
+    "slug": "naveen-chaldi",
+    "role": "REALTOR®",
+    "email": "Naveenchaldi@gethomerealty.ca",
+    "phone": "+1 (647) 473-6577",
+    "bio": [
+      "🌟 About Naveen Chaldi 🌟",
+      "With years of experience in the real estate industry, Naveen chaldi has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Naveen chaldi provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Naveen chaldi and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Ankit Kapur",
+    "slug": "ankit-kapur",
+    "role": "REALTOR®",
+    "email": "ankit.kapur@live.ca",
+    "phone": "+1 (647) 406-0042",
+    "bio": [
+      "🌟 About Ankit Kapur 🌟",
+      "With years of experience in the real estate industry, Ankit Kapur has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Ankit provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Ankit Kapur and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Aravind Mohan",
+    "slug": "aravind-mohan",
+    "role": "REALTOR®",
+    "email": "aravind@gethomerealty.ca",
+    "phone": "+1 (226) 926-0101",
+    "bio": [
+      "🌟 About Aravind Mohan🌟",
+      "With years of experience in the real estate industry, Aravind Mohan has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Aravind Mohan provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Aravind Mohan and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Rakesh Challa",
+    "slug": "rakesh-challa",
+    "role": "REALTOR®",
+    "email": "rakesh.realtor4u@gethomerealty.ca",
+    "phone": "+1 (519) 614-4443",
+    "bio": [
+      "🌟 About Rakesh Challa 🌟",
+      "With years of experience in the real estate industry, Rakesh Challa has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Rakesh Challa provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Rakesh Challa and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Dilawarjeet Mangat",
+    "slug": "dilawarjeet-mangat",
+    "role": "REALTOR®",
+    "email": "dilawarjeet@gmail.com",
+    "phone": "+1 (647) 638-4213",
+    "bio": [
+      "Dilawarjeet Mangat is your go-to expert for buying, selling, and preconstruction projects. His deep knowledge and expertise ensure that clients receive comprehensive guidance from setting up their financials to realizing their dream homes. Dilawarjeet Mangat excels at helping clients navigate every step of the process, making the journey seamless and stress-free. Trust Dilawarjeet to be your expert guide in achieving all your real estate goals!"
+    ]
+  },
+  {
+    "name": "Farzad Amini",
+    "slug": "farzad-amini",
+    "role": "REALTOR®",
+    "email": "farzad@gethomerealty.ca",
+    "phone": "+1 (416) 889-3499",
+    "bio": [
+      "🌟 About Farzad Amini🌟",
+      "With years of experience in the real estate industry, Farzad Amini has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Farzad Amini provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Farzad Amini and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Ramya Mutyala",
+    "slug": "ramya-mutyala",
+    "role": "REALTOR®",
+    "email": "Rvm.gethomerealty@gmail.com",
+    "phone": "+1 (647) 525-4171",
+    "bio": [
+      "🌟 About Ramya Mutyala🌟",
+      "With years of experience in the real estate industry, Ramya Mutyala has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Ramya Mutyala provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Ramya Mutyala and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Sujan Kumar Dyavanapelli",
+    "slug": "sujan-kumar-dyavanapelli",
+    "role": "REALTOR®",
+    "email": "sujan.realtor@gmail.com",
+    "phone": "+1 (647) 686-6739",
+    "bio": [
+      "🌟 About Sujan Kumar Dyavanapelli 🌟",
+      "With years of experience in the real estate industry, Sujan Kumar Dyavanapelli has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Sujan Kumar Dyavanapelli provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Sujan Kumar Dyavanapelli and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Jay R Patel",
+    "slug": "jay-r-patel",
+    "role": "REALTOR®",
+    "email": "Realtorpatel4u@gmail.com",
+    "phone": "+1 (905) 719-0359",
+    "bio": [
+      "Jay Patel is a dedicated expert in the real estate industry with huge experience. Known for his proficiency in buying, selling, and preconstruction projects, Jay offers clients strategic insights and personalized guidance throughout their real estate journey. His commitment to excellence and client satisfaction ensures that each transaction is handled with professionalism and care. Trust Jay to navigate the complexities of the real estate market and help you achieve your property goals with confidence."
+    ]
+  },
+  {
+    "name": "Monika Arora",
+    "slug": "monika-arora",
+    "role": "REALTOR®",
+    "email": "monikaaro11@gmail.com",
+    "phone": "+1 (226) 218-3080",
+    "bio": [
+      "With years of experience in the real estate sector, Monika Arora is dedicated to providing expert guidance in buying, selling, and preconstruction projects. Her comprehensive understanding of market trends and strong negotiation skills make her a trusted advisor in the industry. Monika commitment to client satisfaction and personalized service ensures a smooth and successful real estate transaction. Count on Monika to navigate the complexities of the market and help you achieve your property goals effectively."
+    ]
+  },
+  {
+    "name": "Srujana Raavi",
+    "slug": "srujana-raavi",
+    "role": "REALTOR®",
+    "email": "Srujana.raavi@gethomerealty.com",
+    "phone": "+1 (416) 319-1513",
+    "bio": [
+      "🌟 Srujana Raavi 🌟",
+      "With years of experience in the real estate industry, Agent Srujana Raavi has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Agent Srujana Raavi provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set her apart. For a smooth, stress-free real estate experience, reach out to Srujana Raavi and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Swetha Murthyreddygaru",
+    "slug": "swetha-murthyreddygaru",
+    "role": "REALTOR®",
+    "email": "Swethamurthyrealtor@gmail.com",
+    "phone": "+1 (647) 746-0889",
+    "bio": [
+      "🌟 About Swetha Murthyreddygaru 🌟",
+      "With years of experience in the real estate industry, Swetha Murthyreddygaru has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Swetha Murthyreddygaru provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Swetha Murthyreddygaru and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Srinivas Vanagala",
+    "slug": "srinivas-vanagala",
+    "role": "REALTOR®",
+    "email": "srini@gethomerealty.ca",
+    "phone": "+1 (647) 852-8829",
+    "bio": [
+      "🌟Srinivas Vanagala 🌟",
+      "With years of experience in the real estate industry, Srinivas Vanagala has built a reputation for guiding clients through successful property transactions. He understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Srinivas Vanagala provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Srinivas Vanagala and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Tej Bedi",
+    "slug": "tej-bedi",
+    "role": "REALTOR®",
+    "email": "gurtejbedi@gmail.com",
+    "phone": "+1 (647) 549-1100",
+    "bio": [
+      "🌟 About Tej Bedi 🌟",
+      "With years of experience in the real estate industry, Tej Bedi has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Tej Bedi provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Tej Bedi and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Mandeep Bedi",
+    "slug": "mandeep-bedi",
+    "role": "REALTOR®",
+    "email": "Manndeeprbedi@gmail.com",
+    "phone": "+1 (647) 880-1497",
+    "bio": [
+      "🌟 About Mandeep Bedi 🌟",
+      "With years of experience in the real estate industry, Mandeep Bedi has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Mandeep Bedi provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Mandeep Bedi and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Vipan Dhawan",
+    "slug": "vipan-dhawan",
+    "role": "REALTOR®",
+    "email": "Dhawanvipankumar@gmail.com",
+    "phone": "+1 (905) 405-0006",
+    "bio": [
+      "🌟 About Vipan Dhawan 🌟",
+      "With years of experience in the real estate industry, Vipan Dhawan has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Vipan provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Vipan Dhawan and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Mounish Reddy Manneti",
+    "slug": "mounish-reddy-manneti",
+    "role": "REALTOR®",
+    "email": "realtormounish@gmail.com",
+    "phone": "+1 (250) 879-1619",
+    "bio": [
+      "🌟 About Mounish Reddy Manneti 🌟",
+      "With years of experience in the real estate industry, Mounish Reddy Manneti has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Mounish provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Mounish Reddy Manneti and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Shlok Patel",
+    "slug": "shlok-patel",
+    "role": "REALTOR®",
+    "email": "Shlok.Patel@gethomerealty.ca",
+    "phone": "+1 (519) 400-0306",
+    "bio": [
+      "🌟 About Shlok Patel 🌟",
+      "With years of experience in the real estate industry, Shlok Patel has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Shlok Patel provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Shlok Patel and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Sukhan Kaur",
+    "slug": "sukhan-kaur",
+    "role": "Sales Representative",
+    "email": "Sukhankaurrealty@gmail.com",
+    "phone": "+1 (647) 504-3325",
+    "bio": [
+      "🌟 About Sukhan Kaur 🌟",
+      "With years of experience in the real estate industry, Agent Sukhan Kaur has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Agent Sukhan Kaur provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set her apart. For a smooth, stress-free real estate experience, reach out to Sukhan Kaur and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Doraswamy Mallidi",
+    "slug": "doraswamy-mallidi",
+    "role": "REALTOR®",
+    "email": "Doraswamy.realestate@gmail.com",
+    "phone": "+1 (647) 542-2178",
+    "bio": [
+      "🌟 About Doraswamy Mallidi 🌟",
+      "With years of experience in the real estate industry, Doraswamy Mallidi has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Doraswamy provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Doraswamy Mallidi and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Pam Sadhal",
+    "slug": "pam-sadhal",
+    "role": "REALTOR®",
+    "email": "Homesbypamsadhal@gmail.com",
+    "phone": "+1 (416) 463-2222",
+    "bio": [
+      "🌟 Pam Sadhal 🌟",
+      "With years of experience in the real estate industry, Agent Pam Sadhal has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Agent Pam Sadhal provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set her apart. For a smooth, stress-free real estate experience, reach out to Pam Sadhal and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Vikramjit Singh",
+    "slug": "vikramjit-singh",
+    "role": "REALTOR®",
+    "email": "Vs.realtor13@gmail.com",
+    "phone": "+1 (437) 452-5251",
+    "bio": [
+      "🌟 About Vikramjit Singh 🌟",
+      "With years of experience in the real estate industry, Vikramjit Singh has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Vikramjit provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Vikramjit Singh and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Sai Boda",
+    "slug": "sai-boda",
+    "role": "REALTOR®",
+    "email": "saiboda@gethomerealty.ca",
+    "phone": "+1 (647) 969-0348",
+    "bio": [
+      "🌟 About Sai Boda 🌟",
+      "With years of experience in the real estate industry, Sai Boda has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Sai Boda provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Sai Boda and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Sooraj Sugathan",
+    "slug": "sooraj-sugathan",
+    "role": "REALTOR®",
+    "email": "Sooraj.realtor@gmail.com",
+    "phone": "+1 (519) 498-3440",
+    "bio": [
+      "🌟 About Sooraj Sugathan 🌟",
+      "With years of experience in the real estate industry, Sooraj Sugathan has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Sooraj provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Sooraj Sugathan and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Ruvi Mozumder",
+    "slug": "ruvi-mozumder",
+    "role": "REALTOR®",
+    "email": "Ruvism@outlook.com",
+    "phone": "+1 (647) 539-6158",
+    "bio": [
+      "🌟 Ruvi Mozumder 🌟",
+      "With years of experience in the real estate industry, Agent Ruvi Mozumder has built a reputation for guiding clients through successful property transactions. She understands the market trends and works tirelessly to secure the best deals for buyers and sellers. Her client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Agent Ruvi Mozumder provides expert advice and unwavering support. Her strong negotiation skills and attention to detail set her apart. For a smooth, stress-free real estate experience, reach out to Ruvi Mozumder and turn your dreams into reality."
+    ]
+  },
+  {
+    "name": "Santhosh Narra",
+    "slug": "santhosh-narra",
+    "role": "REALTOR®",
+    "email": "Santhosh@gethomerealty.ca",
+    "phone": "+1 (437) 908-1806",
+    "bio": [
+      "🌟 About Santhosh Narra 🌟",
+      "With years of experience in the real estate industry, Santhosh Narra has built a reputation for guiding clients through successful property transactions. he understands the market trends and works tirelessly to secure the best deals for buyers and sellers. His client-focused approach ensures personalized service tailored to individual needs. Whether helping first-time buyers, seasoned investors, or homeowners looking to sell, Santhosh provides expert advice and unwavering support. His strong negotiation skills and attention to detail set him apart. For a smooth, stress-free real estate experience, reach out to Santhosh Narra and turn your dreams into reality."
+    ]
+  }
 ]

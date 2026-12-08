@@ -9,15 +9,22 @@ import { site } from '@/lib/site';
 export default function TeamGrid({ team, roles, photos }) {
   const [q, setQ] = useState({ name: '', role: '' });
   const [applied, setApplied] = useState(q);
-  const list = team.filter(
+  const [page, setPage] = useState(1);
+  const all = team.filter(
     (m) => (!applied.name || m.name.toLowerCase().includes(applied.name.toLowerCase())) && (!applied.role || m.role === applied.role),
   );
+  // 20 agents per page, like the current site.
+  const PER = 20;
+  const pages = Math.max(1, Math.ceil(all.length / PER));
+  const list = all.slice((page - 1) * PER, page * PER);
+  const go = (p) => { setPage(p); document.getElementById('team-top')?.scrollIntoView({ behavior: 'smooth' }); };
   const box = 'h-[59px] w-full border border-[#ced4da] bg-white px-3 text-[13px] outline-none focus:border-brand';
   return (
     <>
       <form
-        className="grid gap-x-6 gap-y-3 sm:grid-cols-[5fr_5fr_2fr]"
-        onSubmit={(e) => { e.preventDefault(); setApplied(q); }}
+        id="team-top"
+        className="scroll-mt-24 grid gap-x-6 gap-y-3 sm:grid-cols-[5fr_5fr_2fr]"
+        onSubmit={(e) => { e.preventDefault(); setApplied(q); setPage(1); }}
       >
         <label className="text-[13px] font-bold uppercase leading-5 text-[#4a4a4a]">
           Quick search
@@ -33,7 +40,7 @@ export default function TeamGrid({ team, roles, photos }) {
         <button className="h-[59px] self-end bg-brand text-[13px] font-semibold uppercase text-white hover:bg-brand-dark">Filter</button>
       </form>
 
-      {list.length === 0 && <p className="mt-[30px] text-center text-muted">No agents match your search.</p>}
+      {all.length === 0 &&<p className="mt-[30px] text-center text-muted">No agents match your search.</p>}
       <ul className="mt-[30px] grid grid-cols-1 gap-x-5 gap-y-[29px] min-[480px]:grid-cols-2 lg:grid-cols-4">
         {list.map((m) => (
           <li key={m.slug}>
@@ -66,6 +73,23 @@ export default function TeamGrid({ team, roles, photos }) {
           </li>
         ))}
       </ul>
+      {pages > 1 && (
+        <nav aria-label="Team pages" className="mt-10 flex flex-wrap justify-center gap-1.5">
+          <button type="button" onClick={() => go(page - 1)} disabled={page === 1} aria-label="Previous page" className="h-10 min-w-10 border border-[#dee2e6] bg-white px-3 text-[14px] text-[#4a4a4a] hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-40">‹</button>
+          {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => go(p)}
+              aria-current={p === page ? 'page' : undefined}
+              className={`h-10 min-w-10 border px-3 text-[14px] ${p === page ? 'border-brand bg-brand text-white' : 'border-[#dee2e6] bg-white text-[#4a4a4a] hover:border-brand hover:text-brand'}`}
+            >
+              {p}
+            </button>
+          ))}
+          <button type="button" onClick={() => go(page + 1)} disabled={page === pages} aria-label="Next page" className="h-10 min-w-10 border border-[#dee2e6] bg-white px-3 text-[14px] text-[#4a4a4a] hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-40">›</button>
+        </nav>
+      )}
     </>
   );
 }

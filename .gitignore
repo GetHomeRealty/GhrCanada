@@ -12,3 +12,6 @@ media-backup
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Secrets kept as text files
+CRM INBOUND KEY.txt
