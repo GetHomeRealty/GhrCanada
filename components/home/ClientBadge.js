@@ -17,12 +17,12 @@ export default function ClientBadge({ className = '' }) {
     <Link
       href="/testimonials"
       aria-label={`${clients} happy clients. Read ${testimonials.length} client reviews`}
-      className={`rise group flex items-center gap-4 rounded-full border border-white/25 bg-black/45 py-2.5 pl-3 pr-6 text-white shadow-xl backdrop-blur-md transition hover:bg-black/60 ${className}`}
+      className={`rise group flex items-center gap-3 rounded-full border border-white/25 bg-black/45 py-2 pl-2.5 pr-5 sm:gap-4 sm:py-2.5 sm:pl-3 sm:pr-6 text-white shadow-xl backdrop-blur-md transition hover:bg-black/60 ${className}`}
       style={{ animationDelay: '2.8s' }}
     >
       <span className="flex -space-x-3" aria-hidden>
         {testimonials.slice(0, 4).map((t, i) => (
-          <span key={t.name} className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white text-[13px] font-bold" style={{ background: tints[i] }}>
+          <span key={t.name} className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[12px] font-bold sm:h-11 sm:w-11 sm:text-[13px]" style={{ background: tints[i] }}>
             {initials(t.name)}
           </span>
         ))}
@@ -38,7 +38,7 @@ export default function ClientBadge({ className = '' }) {
             {count ? <span className="text-[12px] text-white/75">({count} {source} reviews)</span> : null}
           </span>
         ) : null}
-        <span className="block text-[17px] font-bold">{clients} <span className="font-semibold">Happy Clients</span></span>
+        <span className="block whitespace-nowrap text-[15px] font-bold sm:text-[17px]">{clients} <span className="font-semibold">Happy Clients</span></span>
         <span className="block text-[12.5px] text-white/80 group-hover:underline">Read {testimonials.length} client reviews &rsaquo;</span>
       </span>
     </Link>

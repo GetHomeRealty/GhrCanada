@@ -4,6 +4,7 @@ import { LogoMark } from '../Logo';
 import HeroSkyline from '../HeroSkyline';
 import { Phone, Mail, WhatsApp } from '../Icons';
 import ClientBadge from './ClientBadge';
+import HeroRotator from './HeroRotator';
 
 // Full-screen hero like the current site: city video or photo behind big
 // shadowed headline text, and the white "WE ARE" contact strip bottom-left.
@@ -28,31 +29,42 @@ export default function Hero() {
           <HeroSkyline />
         </div>
       )}
-      <div className="absolute inset-0 bg-black/25" aria-hidden />
+      {/* Darker in the middle so the headline reads over bright skyline frames. */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(0,0,0,.55),rgba(0,0,0,.28)_70%,rgba(0,0,0,.18))]" aria-hidden />
 
-      <div className="relative z-10 -mt-16 px-4 text-center">
-        <h1 className="font-display font-bold uppercase leading-[1.05]">
-          <span className="rise hero-shadow block text-[clamp(2.4rem,6vw,5.2rem)] tracking-wide" style={{ animationDelay: '.2s' }}>
+      {/* --h is the size of the top line. It follows the screen width on phones and the
+          hero's height on short laptop screens, so the text never runs into the badge or the
+          WE ARE strip. The other lines are fixed fractions of it, so the proportions hold. */}
+      <div
+        className="relative z-10 w-full max-w-[1200px] px-5 pb-28 text-center md:pb-[120px] md:pt-[90px]"
+        style={{ '--h': 'clamp(2.2rem, min(11vw, calc((100svh - 470px) / 4.4)), 5.4rem)' }}
+      >
+        <h1 className="font-display font-bold uppercase">
+          <span className="rise hero-shadow block text-balance text-[length:var(--h)] leading-[1.05] tracking-[0.02em]" style={{ animationDelay: '.2s' }}>
             Real Estate Brokerage
           </span>
-          <span className="rise hero-shadow mt-3 block text-[clamp(2rem,5vw,4.4rem)] normal-case" style={{ animationDelay: '.9s' }}>
+          <span className="rise hero-shadow mt-[0.3em] block text-[length:calc(var(--h)*.74)] normal-case leading-[1.15]" style={{ animationDelay: '.9s' }}>
             For All Your
           </span>
-          <span className="rise hero-shadow block text-[clamp(2.2rem,5.6vw,4.9rem)] normal-case text-brand" style={{ animationDelay: '1.5s' }}>
+          <span className="rise hero-shadow block text-[length:calc(var(--h)*.89)] normal-case leading-[1.15] text-[#e3192b]" style={{ animationDelay: '1.5s' }}>
             Real Estate Needs
           </span>
         </h1>
-        <div className="rise relative mx-auto mt-6 h-12 max-w-4xl font-display text-[clamp(1.1rem,2.6vw,2.2rem)] uppercase tracking-wide" style={{ animationDelay: '2.2s' }}>
-          <div className="rot hero-shadow">
-            <p>{site.address.street}, {site.address.city}</p>
-            <p>Buy &nbsp;|&nbsp; Sell &nbsp;|&nbsp; Rent &nbsp;|&nbsp; Invest</p>
-            <p>Residential &nbsp;|&nbsp; Commercial &nbsp;|&nbsp; Pre-Construction</p>
-          </div>
+        <span className="rise mx-auto mt-[calc(var(--h)*.3)] block h-[3px] w-16 bg-brand" style={{ animationDelay: '2s' }} aria-hidden />
+        <div className="rise mx-auto mt-[calc(var(--h)*.22)] max-w-4xl font-display text-[length:clamp(1.05rem,calc(var(--h)*.4),2.1rem)] font-medium uppercase leading-snug tracking-wide" style={{ animationDelay: '2.2s' }}>
+          <HeroRotator
+            className="hero-shadow"
+            lines={[
+              'Residential\u00a0 | \u00a0Commercial\u00a0 | \u00a0Pre-Construction',
+              'Buy\u00a0 | \u00a0Sell\u00a0 | \u00a0Rent\u00a0 | \u00a0Invest',
+              `${site.address.street}, ${site.address.city}`,
+            ]}
+          />
         </div>
       </div>
 
       {/* Clients badge: top-right on desktop, bottom-centre on phones (where the WE ARE strip is hidden). */}
-      <ClientBadge className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap md:bottom-auto md:left-auto md:right-8 md:top-8 md:translate-x-0" />
+      <ClientBadge className="absolute bottom-5 left-1/2 z-10 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 md:bottom-auto md:left-auto md:right-8 md:top-8 md:translate-x-0" />
 
       {/* WE ARE strip */}
       <div
