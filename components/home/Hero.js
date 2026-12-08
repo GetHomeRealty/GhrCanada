@@ -14,7 +14,7 @@ export default function Hero() {
   const small = video('hero-mobile');
   const img = media('hero');
   return (
-    <section className="relative flex h-[calc(100svh-176px)] min-h-[480px] xl:h-[calc(100svh-227px)] items-center justify-center overflow-hidden bg-[#0d1422] text-white">
+    <section className="relative flex h-[calc(100svh-80px)] min-h-[520px] sm:h-[calc(100svh-96px)] xl:h-[calc(100svh-137px)] items-center justify-center overflow-hidden bg-[#0d1422] text-white">
       {vid ? (
         // Phones get the lighter 720p clip (hero-mobile.mp4) when it exists; larger screens get the HD one.
         <video className="hero-drift absolute inset-0 h-full w-full object-cover" poster={img || undefined} autoPlay muted loop playsInline aria-hidden>
@@ -37,7 +37,7 @@ export default function Hero() {
           WE ARE strip. The other lines are fixed fractions of it, so the proportions hold. */}
       <div
         className="relative z-10 w-full max-w-[1200px] px-5 pb-36 text-center md:pb-[120px] md:pt-[140px]"
-        style={{ '--h': 'clamp(2.2rem, min(11vw, calc((100svh - 520px) / 4.2)), 5.4rem)' }}
+        style={{ '--h': 'clamp(2.2rem, min(11vw, calc((100svh - 430px) / 4.2)), 5.4rem)' }}
       >
         <h1 className="font-display font-bold uppercase">
           <span className="rise hero-shadow block text-balance text-[length:var(--h)] leading-[1.05] tracking-[0.02em]" style={{ animationDelay: '.2s' }}>
