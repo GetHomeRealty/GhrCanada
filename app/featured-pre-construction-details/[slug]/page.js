@@ -1,0 +1,125 @@
+import { notFound } from 'next/navigation';
+import SideForm from '@/components/SideForm';
+import Bg from '@/components/Bg';
+import { Pin, Bed, Area, socialIcons } from '@/components/Icons';
+import { getPrecon, getPreconProject } from '@/lib/content';
+import { money } from '@/lib/format';
+import { media } from '@/lib/media';
+import { site } from '@/lib/site';
+
+export const generateStaticParams = () => getPrecon().map((p) => ({ slug: p.slug }));
+export const dynamicParams = false;
+
+const twins = (p) => getPrecon().filter((o) => o.slug !== p.slug && o.name === p.name && o.area === p.area);
+const clip = (t, max = 160) => (t.length <= max ? t : `${t.slice(0, t.lastIndexOf(' ', max - 1))}…`);
+
+export async function generateMetadata({ params }) {
+  const p = getPreconProject((await params).slug);
+  if (!p) return { title: 'Project not found' };
+  return {
+    // Projects that share a name and street (e.g. townhouses and detached homes in one
+    // community) get the home type, then the project code, so every title is different.
+    title: { absolute: `${p.name}${twins(p).length ? ` ${twins(p).some((o) => o.type === p.type) ? `${p.type} ${p.code.toUpperCase()}` : p.type}` : ''}|${p.area}` },
+    // Kept under about 160 characters so search results show it in full.
+    description: clip(`${p.name} by ${p.builder} in ${p.city}: ${p.type.toLowerCase()} homes, ${p.rooms} bedrooms, from ${money(p.from)}. Floor plans and pricing.`),
+    alternates: { canonical: `/featured-pre-construction-details/${p.slug}` },
+  };
+}
+
+const priceText = (p) => (p.to ? `Sales from ${money(p.from)} to over ${money(p.to)}` : `Sales from ${money(p.from)}`);
+
+function Rows({ rows }) {
+  return (
+    <dl className="grid gap-x-8 sm:grid-cols-2">
+      {rows.map(([k, v]) => (
+        <div key={k} className="py-0.5 text-[15px]"><dt className="inline">{k}:</dt> <dd className="inline font-semibold">{v}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
+const Block = ({ id, title, children }) => (
+  <section id={id} className="mt-[50px] scroll-mt-[150px]">
+    <h2 className="mb-[15px] text-[22px] font-semibold leading-[26px] text-[#212529]">{title}</h2>
+    {children}
+  </section>
+);
+
+export default async function Project({ params }) {
+  const p = getPreconProject((await params).slug);
+  if (!p) notFound();
+  // Renderings: public/images/precon-<code>.jpg, precon-<code>-2.jpg, precon-<code>-3.jpg
+  const found = [media(`precon-${p.code}`), media(`precon-${p.code}-2`), media(`precon-${p.code}-3`)].filter(Boolean);
+  // Projects with fewer than three renderings repeat them, like the current site's slider.
+  const imgs = [0, 1, 2].map((i) => (found.length ? found[i % found.length] : null));
+  const share = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${site.url}/featured-pre-construction-details/${p.slug}`)}`;
+  return (
+    <>
+      <div className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
+        {imgs.map((src, i) => (
+          <div key={i} className="relative aspect-[635/549] w-full shrink-0 snap-start md:w-1/3">
+            <Bg src={src} alt={`${p.name} rendering ${i + 1}`} fallback={['from-[#9fb3c8] to-[#4b5d70]', 'from-[#b9a48f] to-[#5e4c3c]', 'from-[#8fa5b9] to-[#3e5163]'][i]} />
+          </div>
+        ))}
+      </div>
+      <nav className="bg-black px-[15px] pb-2.5 pt-[26px] text-[13px] font-semibold uppercase text-white">
+        <a href="#overview" className="mr-6 inline-block border-b-2 border-white pb-1">Overview</a>
+        <a href="#plans" className="inline-block pb-1 hover:border-b-2 hover:border-white">Plans &amp; Pricing</a>
+      </nav>
+      <div id="overview" className="grid pb-[50px] pt-[30px] lg:grid-cols-[2fr_1fr]">
+        <div className="min-w-0 px-3">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="text-[28px] font-medium leading-tight text-[#212529]">{p.name}</h1>
+              <p className="mt-1 flex items-center gap-1 text-[14px] text-[#555]"><Pin className="h-3.5 w-3.5" />{p.address}</p>
+              <div className="mt-2 flex gap-1.5">
+                {['facebook', 'linkedin', 'instagram'].map((k) => {
+                  const I = socialIcons[k];
+                  return <a key={k} href={k === 'facebook' ? share : site.social[k]} target="_blank" rel="noopener" aria-label={`Share on ${k}`} className="flex h-6 w-6 items-center justify-center border border-ink/40 text-ink/70 hover:text-brand"><I className="h-3 w-3" /></a>;
+                })}
+              </div>
+            </div>
+            <p className="text-[20px] font-medium text-[#212529]">{priceText(p)}</p>
+          </div>
+
+          <ul className="mt-[30px] flex flex-wrap gap-x-8 gap-y-2 border border-[#dfe2e5] p-[15px] text-[14px] text-[#333]">
+            <li className="flex items-center gap-2"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M12 3 2 11h3v10h6v-6h2v6h6V11h3z" /></svg>{p.type}</li>
+            <li className="flex items-center gap-2"><Bed className="h-4 w-4" />{p.rooms.replace('-', ' - ')} Bedrooms</li>
+            {p.year && <li>Est. Compl. {p.year}</li>}
+            {p.sqft && <li className="flex items-center gap-2"><Area className="h-4 w-4" />{p.sqft} SqFt</li>}
+          </ul>
+
+          <Block title={`${p.name} Details`}>
+            <Rows rows={[
+              ['Building Type', p.type], ['Ownership', 'Freehold'], ['Estimated Completion Year', p.year || '—'],
+              ['Builder(s)', p.builder], ['Bedrooms', p.rooms], ['Size', p.sqft ? `${p.sqft} SqFt` : 'Ask us'],
+            ]} />
+          </Block>
+          <Block title="Pricing & Fees">
+            <Rows rows={[['Sale Prices - Available Units', p.to ? `From ${money(p.from)} to over ${money(p.to)}` : `From ${money(p.from)}`]]} />
+            <p className="mt-2 text-sm text-muted">Prices and availability change often and are subject to change without notice.</p>
+          </Block>
+          <Block title={`${p.name} Summary`}>
+            <p className="text-base">Source: {p.area}</p>
+          </Block>
+          <Block title="Sales Center">
+            <p className="text-base">By Appointment Only</p>
+          </Block>
+          <Block id="plans" title="Floor Plans & Pricing">
+            <p className="text-base">Floor plans and the latest price list for {p.name} are available on request. Use the form to ask and an agent will send them to you.</p>
+          </Block>
+        </div>
+        <aside className="h-fit px-3 lg:sticky lg:top-[150px]">
+          <SideForm
+            title="Ask about this property"
+            className="border border-[#dfe2e5] p-[30px]"
+            titleClass="text-[23px] font-semibold leading-7 text-[#3e3e3e]"
+            form="Pre-construction enquiry"
+            project={`${p.name} (${p.city})`}
+            defaultMessage={`I would like to know more information regarding the property ${p.name}, ${p.city}.`}
+          />
+        </aside>
+      </div>
+    </>
+  );
+}

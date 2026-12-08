@@ -1,0 +1,71 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Mail, Phone, socialIcons } from './Icons';
+import { site } from '@/lib/site';
+
+// Our Team: name search + position filter, then 4-across agent cards with
+// the red social strip on the photo, like the current site.
+export default function TeamGrid({ team, roles, photos }) {
+  const [q, setQ] = useState({ name: '', role: '' });
+  const [applied, setApplied] = useState(q);
+  const list = team.filter(
+    (m) => (!applied.name || m.name.toLowerCase().includes(applied.name.toLowerCase())) && (!applied.role || m.role === applied.role),
+  );
+  const box = 'h-[59px] w-full border border-[#ced4da] bg-white px-3 text-[13px] outline-none focus:border-brand';
+  return (
+    <>
+      <form
+        className="grid gap-x-6 gap-y-3 sm:grid-cols-[5fr_5fr_2fr]"
+        onSubmit={(e) => { e.preventDefault(); setApplied(q); }}
+      >
+        <label className="text-[13px] font-bold uppercase leading-5 text-[#4a4a4a]">
+          Quick search
+          <input value={q.name} onChange={(e) => setQ({ ...q, name: e.target.value })} placeholder="Any part of name" className={`${box} mt-0.5 font-normal normal-case`} />
+        </label>
+        <label className="text-[13px] font-bold uppercase leading-5 text-[#4a4a4a]">
+          Position
+          <select value={q.role} onChange={(e) => setQ({ ...q, role: e.target.value })} className={`${box} mt-0.5 font-normal normal-case`}>
+            <option value="">Any</option>
+            {roles.map((r) => <option key={r}>{r}</option>)}
+          </select>
+        </label>
+        <button className="h-[59px] self-end bg-brand text-[13px] font-semibold uppercase text-white hover:bg-brand-dark">Filter</button>
+      </form>
+
+      {list.length === 0 && <p className="mt-[30px] text-center text-muted">No agents match your search.</p>}
+      <ul className="mt-[30px] grid grid-cols-1 gap-x-5 gap-y-[29px] min-[480px]:grid-cols-2 lg:grid-cols-4">
+        {list.map((m) => (
+          <li key={m.slug}>
+            <div className="relative">
+              <Link href={`/profile/${m.slug}`} className="block aspect-[320/291] overflow-hidden bg-[#e8e8e8]">
+                {photos[m.slug] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photos[m.slug]} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                ) : (
+                  <span className="flex h-full items-center justify-center text-5xl font-light text-[#b5b5b5]">{m.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}</span>
+                )}
+              </Link>
+              <ul className="absolute bottom-0 left-0 w-[37px] bg-coal/90 px-[5px] py-2.5">
+                {Object.entries(site.social).map(([k, href], i, a) => {
+                  const I = socialIcons[k];
+                  return (
+                    <li key={k} className={i < a.length - 1 ? 'mb-[5px] border-b border-white pb-[5px]' : ''}>
+                      <a href={href} target="_blank" rel="noopener" aria-label={`${k}`} className="flex h-[27px] items-center justify-center text-white hover:opacity-75"><I className="h-3.5 w-3.5" /></a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className="bg-white p-[15px] shadow-[0_0_13px_1px_rgba(0,0,0,0.1)]">
+              <h2 className="text-[14px] font-semibold leading-[17px] text-[#4a4a4a]"><Link href={`/profile/${m.slug}`} className="hover:text-brand">{m.name}</Link></h2>
+              <p className="mt-1 text-[13px] leading-5 text-[#64686a]">{m.role}</p>
+              <p className="mt-1 flex items-center gap-2 truncate text-[13px] font-semibold leading-6 text-[#4a4a4a]"><Mail className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`mailto:${m.email}`} className="truncate hover:text-brand">{m.email}</a></p>
+              <p className="flex items-center gap-2 text-[13px] font-semibold leading-6 text-[#4a4a4a]"><Phone className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="hover:text-brand">{m.phone}</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

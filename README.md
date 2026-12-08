@@ -1,0 +1,58 @@
+# gethomerealty.ca: new main website
+
+Next.js 16 site that replaces the AgentRoof-hosted gethomerealty.ca. Pages are
+rendered on the server, so search engines see full content.
+
+## Run it
+
+```
+npm install
+npm run dev        # http://localhost:5190
+npm run build && npm start
+```
+
+Copy `.env.example` to `.env.local` and fill in `CRM_INBOUND_SECRET` to send
+form leads to the CRM. Without it, leads are logged but not forwarded.
+
+## Photos and video
+
+Drop files into `public/images/` with these names (`.webp`, `.jpg` or `.png`;
+the hero video as `.mp4`). Each one replaces its placeholder automatically.
+
+| File name | Where it shows |
+|---|---|
+| `logo` | Header, hero "WE ARE" strip, footer |
+| `hero.mp4` (or `hero.jpg`) | Full-screen homepage hero |
+| `tile-home-worth`, `tile-neighbourhood-alerts`, `tile-new-listing-alerts`, `tile-map-search` | Black tools band under the hero |
+| `precon-ap00262` (etc., by project code) | Pre-construction cards |
+| `reviews-house` | Picture beside the reviews |
+| `hood-toronto`, `hood-kitchener`, … (city name, lowercase) | Featured Neighbourhoods grid |
+| `team-bg`, `team-ramesh-gollu`, `team-raghu-juluri`, `team-anand-pericherla`, `team-sridevi-kallapally` | Our Team section |
+| `why-join`, `staging`, `social-1`, `social-2` | Why join us, Staging Services, footer photo tiles |
+
+## Before launch
+
+- [ ] **Logo:** put the real logo at `public/logo.png` (the header uses it automatically).
+- [ ] **Office address:** check `lib/site.js` (currently Unit 101; the PropTx vendor account says Unit 405).
+- [ ] **Social links:** real profile URLs in `lib/site.js`.
+- [ ] **MLS® data:** after PropTx approves the IDX/VOW agreement for gethomerealty.ca, replace `allListings()` in `lib/listings.js` with the PostgreSQL/RESO query and set `DATA_SOURCE = 'live'`.
+- [ ] **Content from AgentRoof export:** pre-construction projects and photos, real reviews (with permission), team bios and photos (`lib/content.js`), blog posts with the same slugs (`lib/blog.js`):
+  telugu-realtors-in-toronto, telugu-realtors-in-mississauga, your-trusted-telugu-realtors-in-durham,
+  get-home-realty-trusted-telugu-realtors-in-milton, find-the-best-telugu-realtors-near-you-get-home-realty,
+  get-home-realty-your-trusted-telugu-brokerage-in-toronto, your-trusted-indian-real-estate-brokerage-in-toronto,
+  first-time-buyers, rrsp-home-buyers-plan, mortgage-for-your-home, gsthst-new-housing-rebate.
+- [ ] **Legal:** have the privacy policy and terms reviewed.
+- [ ] **CRM:** decide how gethomerealty.ca leads are tagged in the CRM (the inbound API currently tags "GHR India").
+- [ ] **Staging:** run with `SITE_URL=https://<staging address>` so robots.txt blocks indexing.
+
+## Not built yet (phase 2–3)
+
+Map search, real listing photos, saved searches, sold data behind registration
+(needs VOW), market report and news pages, featured videos, Google Translate,
+reCAPTCHA (a hidden spam-trap field and a per-IP limit are in place).
+
+## URLs
+
+Kept the same as the old site where possible (`/properties`, `/property-details/...`,
+`/featured-pre-construction-details/...`, `/profile/...`, `/calculator/...`, alerts,
+contact, about). Old pages that changed are redirected in `next.config.mjs`.

@@ -1,0 +1,7 @@
+node_modules
+.next
+.env
+.env.local
+
+# Local backup of original downloaded images (not needed in the repo)
+media-backup

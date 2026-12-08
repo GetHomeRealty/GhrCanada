@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Red is the accent (buttons, links, badges); banners and bars use coal. */
+  --color-brand: #c41424;
+  --color-brand-dark: #a00f1c;
+  --color-coal: #1b1d22;
+  --color-coal-soft: #2a2d34;
+  --color-ink: #17181c;
+  --color-muted: #5d6170;
+  --color-soft: #f5f5f7;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-oswald), Impact, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; }
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition; }
+@utility btn-brand { @apply btn bg-brand text-white hover:bg-brand-dark; }
+@utility btn-ghost { @apply btn border border-ink/15 bg-white text-ink hover:border-brand hover:text-brand; }
+@utility input { @apply w-full rounded-md border border-ink/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted; }
+@utility eyebrow { @apply font-display text-sm uppercase tracking-[0.2em] text-brand; }
+@utility h-section { @apply font-display text-3xl uppercase tracking-wide sm:text-4xl; }
+/* Inner pages use the current site's 1340px content column (1364 with gutters). */
+@utility wrap { @apply mx-auto w-full max-w-[1364px] px-3; }
+/* Form fields as on the current site's inner pages. */
+@utility field { @apply h-[47px] w-full rounded-[4px] border border-[#e5e5e5] bg-white px-3 text-base text-[#212529] outline-none placeholder:text-[#6c757d] focus:border-brand; }
+@utility btn-red { @apply inline-flex items-center justify-center bg-brand text-white transition hover:bg-brand-dark disabled:opacity-60; }
+
+/* Guides, blog posts and legal text copied from the current site. */
+.rich { @apply text-base leading-[30px] text-[#212529]; }
+.rich p { @apply mb-4; }
+.rich h1, .rich h2 { @apply mb-2 mt-6 text-[2rem] font-medium leading-tight; }
+.rich h3 { @apply mb-2 mt-5 text-[1.75rem] font-medium leading-tight; }
+.rich h4 { @apply mb-2 mt-4 text-2xl font-medium leading-[28.8px]; }
+.rich h5 { @apply mb-2 mt-4 text-xl font-medium; }
+.rich ul { @apply mb-4 list-disc pl-8; }
+.rich ol { @apply mb-4 list-decimal pl-8; }
+.rich li { @apply mb-1; }
+.rich a { @apply text-brand hover:underline; }
+.rich strong { @apply font-bold; }
+.rich > :first-child { @apply mt-0; }
+.rich-legal h1, .rich-legal h2 { @apply mt-2 text-[calc(1.325rem+.9vw)] xl:text-[2rem]; }
+.prose-ghr p { @apply mb-4 leading-7 text-ink/80; }
+.prose-ghr h2 { @apply mb-3 mt-8 font-display text-2xl uppercase; }
+.prose-ghr ul { @apply mb-4 list-disc pl-6 text-ink/80; }
+
+/* Homepage hero text animation (same rhythm as the old hero video). */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; animation: rise .9s ease-out forwards; }
+.hero-shadow { text-shadow: 0 3px 0 rgba(0,0,0,.55), 0 8px 24px rgba(0,0,0,.6); }
+@keyframes rotate3 { 0%,28% { opacity: 1; transform: none; } 33%,100% { opacity: 0; transform: translateY(-12px); } }
+.rot > * { position: absolute; inset: 0; opacity: 0; animation: rotate3 12s infinite; }
+.rot > *:nth-child(2) { animation-delay: 4s; }
+.rot > *:nth-child(3) { animation-delay: 8s; }
+/* Hero background: a slow, level pan from left to right and back. No zoom, no vertical movement. */
+@keyframes hero-drift { from { transform: scale(1.08) translate3d(-3%, 0, 0); } to { transform: scale(1.08) translate3d(3%, 0, 0); } }
+.hero-drift { animation: hero-drift 30s ease-in-out infinite alternate; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .rise, .rot > * { animation: none; opacity: 1; } .rot > *:not(:first-child) { display: none; } .hero-drift { animation: none; } }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+
+
+
+
+
+
+
+
+
