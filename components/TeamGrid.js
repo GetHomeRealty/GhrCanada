@@ -54,11 +54,13 @@ export default function TeamGrid({ team, roles, photos }) {
                 )}
               </Link>
               <ul className="absolute bottom-0 left-0 w-[37px] bg-coal/90 px-[5px] py-2.5">
-                {Object.entries(site.social).map(([k, href], i, a) => {
+                {Object.entries(site.social).map(([k, brand], i, a) => {
+                  // The agent's own page where they have one, otherwise the brokerage's.
+                  const href = m.social?.[k] || brand;
                   const I = socialIcons[k];
                   return (
                     <li key={k} className={i < a.length - 1 ? 'mb-[5px] border-b border-white pb-[5px]' : ''}>
-                      <a href={href} target="_blank" rel="noopener" aria-label={`${k}`} className="flex h-[27px] items-center justify-center text-white hover:opacity-75"><I className="h-3.5 w-3.5" /></a>
+                      <a href={href} target="_blank" rel="noopener" aria-label={m.social?.[k] ? `${m.name} on ${k}` : `Get Home Realty on ${k}`} className="flex h-[27px] items-center justify-center text-white hover:opacity-75"><I className="h-3.5 w-3.5" /></a>
                     </li>
                   );
                 })}

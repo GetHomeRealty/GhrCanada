@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import Bg from '../Bg';
 import { Avatar } from '../Cards';
-import { team } from '@/lib/content';
+import { team, agentSocial } from '@/lib/content';
 import { media } from '@/lib/media';
-import { site } from '@/lib/site';
 import { socialIcons } from '../Icons';
 
 // Black "Our Team" band (homepage and Contact page): first four agents.
@@ -35,11 +34,11 @@ export default function TeamSection({ className = 'pb-[150px] pt-[50px]' }) {
                   {/* Red social circles over the photo, like the current site: they appear when the
                       pointer or keyboard focus is on the card, and are always shown on touch screens. */}
                   <ul className="absolute inset-x-0 bottom-[14px] flex translate-y-2 justify-center gap-[9px] opacity-0 transition duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
-                    {Object.entries(site.social).map(([k, href]) => {
+                    {agentSocial(m).map(([k, href, own]) => {
                       const I = socialIcons[k];
                       return (
                         <li key={k}>
-                          <a href={href} target="_blank" rel="noopener" aria-label={`Get Home Realty on ${k}`} className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-brand text-white shadow-md transition hover:scale-110 hover:bg-brand-dark">
+                          <a href={href} target="_blank" rel="noopener" aria-label={own ? `${m.name} on ${k}` : `Get Home Realty on ${k}`} className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-brand text-white shadow-md transition hover:scale-110 hover:bg-brand-dark">
                             <I className="h-[14px] w-[14px]" />
                           </a>
                         </li>

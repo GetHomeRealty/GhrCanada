@@ -2,8 +2,7 @@ import { notFound } from 'next/navigation';
 import QuickForm from '@/components/QuickForm';
 import Bg from '@/components/Bg';
 import { socialIcons } from '@/components/Icons';
-import { team, getMember } from '@/lib/content';
-import { site } from '@/lib/site';
+import { team, getMember, agentSocial } from '@/lib/content';
 import { media } from '@/lib/media';
 
 export const generateStaticParams = () => team.map((m) => ({ slug: m.slug }));
@@ -59,9 +58,9 @@ export default async function Profile({ params }) {
             <li className="border-l border-ink/30 px-5">
               <p className={info}>Follow me</p>
               <span className="-ml-2 flex gap-0 text-ink/80">
-                {Object.entries(site.social).map(([k, href]) => {
+                {agentSocial(m).map(([k, href, own]) => {
                   const I = socialIcons[k];
-                  return <a key={k} href={href} target="_blank" rel="noopener" aria-label={k} className="flex h-8 w-8 items-center justify-center hover:text-brand"><I className="h-3.5 w-3.5" /></a>;
+                  return <a key={k} href={href} target="_blank" rel="noopener" aria-label={own ? `${m.name} on ${k}` : `Get Home Realty on ${k}`} className="flex h-8 w-8 items-center justify-center hover:text-brand"><I className="h-3.5 w-3.5" /></a>;
                 })}
               </span>
             </li>
