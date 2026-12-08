@@ -91,7 +91,7 @@ export default async function Project({ params }) {
 
           <Block title={`${p.name} Details`}>
             <Rows rows={[
-              ['Building Type', p.type], ['Ownership', 'Freehold'], ['Estimated Completion Year', p.year || '—'],
+              ['Building Type', p.type], ['Ownership', p.type === 'Condo / Apt' ? 'Condo' : 'Freehold'], ['Estimated Completion Year', p.year || '—'],
               ['Builder(s)', p.builder], ['Bedrooms', p.rooms], ['Size', p.sqft ? `${p.sqft} SqFt` : 'Ask us'],
             ]} />
           </Block>
