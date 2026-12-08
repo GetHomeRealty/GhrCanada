@@ -1,53 +1,58 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import { testimonials, numbers } from '@/lib/content';
+import CountUp from './CountUp';
 
-// Hero badge: recent reviewers, the "Happy Clients" figure and the review count.
-// The star row and score only appear once a real rating is set in lib/site.js
-// (site.rating.score), so the site never shows a rating nobody gave.
-const tints = ['#bf0014', '#34516f', '#8a5a2b', '#2f6b4f'];
-const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+// Hero stats panel: years of experience, star rating and happy clients, side by side
+// on a dark glass panel, with the figures counting up as the hero text finishes.
+// The rating column only appears when lib/site.js has a real score (site.rating.score),
+// so the site never shows a rating nobody gave.
 const star = 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z';
 
 export default function ClientBadge({ className = '' }) {
   const clients = numbers.find((n) => n[1] === 'Happy Clients')?.[0];
   const { score, count, source } = site.rating || {};
   const pct = score ? Math.min(100, (score / 5) * 100) : 0;
+  const big = 'font-display text-[26px] font-bold leading-none sm:text-[34px]';
+  const label = 'mt-1.5 text-[10.5px] font-semibold uppercase leading-tight tracking-[0.08em] text-white/75 sm:text-[11.5px]';
+  const cell = 'flex flex-col items-center justify-center px-3 py-3 text-center sm:px-6 sm:py-4';
   return (
-    <Link
-      href="/testimonials"
-      aria-label={`${clients} happy clients. Read ${testimonials.length} client reviews`}
-      className={`rise group flex items-center gap-3 rounded-full border border-white/25 bg-black/45 py-2 pl-2.5 pr-5 sm:gap-4 sm:py-2.5 sm:pl-3 sm:pr-6 text-white shadow-xl backdrop-blur-md transition hover:bg-black/60 ${className}`}
-      style={{ animationDelay: '2.8s' }}
+    <div
+      className={`rise grid auto-cols-fr grid-flow-col divide-x divide-white/15 overflow-hidden rounded-2xl border border-white/20 bg-black/50 text-white shadow-2xl backdrop-blur-md ${className}`}
+      style={{ animationDelay: '2.6s' }}
     >
-      <span className="flex -space-x-3" aria-hidden>
-        {testimonials.slice(0, 4).map((t, i) => (
-          <span key={t.name} className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[12px] font-bold sm:h-11 sm:w-11 sm:text-[13px]" style={{ background: tints[i] }}>
-            {initials(t.name)}
+      {site.years && (
+        <div className={cell}>
+          <span className={big}><CountUp value={site.years} delay={2700} /></span>
+          <span className={label}>Years of<br />Experience</span>
+        </div>
+      )}
+
+      {score ? (
+        <Link href="/testimonials" className={`${cell} group bg-white/[0.06] transition hover:bg-white/[0.12]`} aria-label={`Rated ${score} out of 5 from ${count} ${source} reviews. Read client reviews`}>
+          <span className={`${big} flex items-center gap-1.5 text-[#ffc531]`}>
+            <CountUp value={Number(score).toFixed(1)} delay={2700} />
+            <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" aria-hidden><path d={star} /></svg>
           </span>
-        ))}
-      </span>
-      <span className="text-left leading-tight">
-        {score ? (
-          <span className="mb-1 flex items-center gap-2">
-            <span className="relative inline-block h-4 w-20" aria-hidden>
-              <Stars className="text-white/30" />
-              <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${pct}%` }}><Stars className="text-[#ffc531]" /></span>
-            </span>
-            <span className="text-[14px] font-bold">{Number(score).toFixed(1)}</span>
-            {count ? <span className="text-[12px] text-white/75">({count} {source} reviews)</span> : null}
+          <span className="relative mt-1.5 inline-block h-3 w-[66px] sm:h-3.5 sm:w-[78px]" aria-hidden>
+            <Stars className="text-white/25" />
+            <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${pct}%` }}><Stars className="text-[#ffc531]" /></span>
           </span>
-        ) : null}
-        <span className="block whitespace-nowrap text-[15px] font-bold sm:text-[17px]">{clients} <span className="font-semibold">Happy Clients</span></span>
-        <span className="block text-[12.5px] text-white/80 group-hover:underline">Read {testimonials.length} client reviews &rsaquo;</span>
-      </span>
-    </Link>
+          <span className={`${label} group-hover:text-white`}>{count ? `${count} ${source} reviews` : `${source} rating`}</span>
+        </Link>
+      ) : null}
+
+      <Link href="/testimonials" className={`${cell} group transition hover:bg-white/[0.08]`} aria-label={`${clients} happy clients. Read ${testimonials.length} client reviews`}>
+        <span className={big}><CountUp value={clients} delay={2700} /></span>
+        <span className={`${label} group-hover:text-white`}>Happy<br />Clients</span>
+      </Link>
+    </div>
   );
 }
 
 function Stars({ className }) {
   return (
-    <svg viewBox="0 0 120 24" className={`block h-4 w-20 ${className}`} fill="currentColor">
+    <svg viewBox="0 0 120 24" className={`block h-full w-[66px] sm:w-[78px] ${className}`} fill="currentColor" preserveAspectRatio="xMinYMid meet">
       {[0, 1, 2, 3, 4].map((i) => <path key={i} d={star} transform={`translate(${i * 24} 0)`} />)}
     </svg>
   );

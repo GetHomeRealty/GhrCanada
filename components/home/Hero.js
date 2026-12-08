@@ -36,8 +36,8 @@ export default function Hero() {
           hero's height on short laptop screens, so the text never runs into the badge or the
           WE ARE strip. The other lines are fixed fractions of it, so the proportions hold. */}
       <div
-        className="relative z-10 w-full max-w-[1200px] px-5 pb-28 text-center md:pb-[120px] md:pt-[90px]"
-        style={{ '--h': 'clamp(2.2rem, min(11vw, calc((100svh - 470px) / 4.4)), 5.4rem)' }}
+        className="relative z-10 w-full max-w-[1200px] px-5 pb-36 text-center md:pb-[120px] md:pt-[140px]"
+        style={{ '--h': 'clamp(2.2rem, min(11vw, calc((100svh - 520px) / 4.2)), 5.4rem)' }}
       >
         <h1 className="font-display font-bold uppercase">
           <span className="rise hero-shadow block text-balance text-[length:var(--h)] leading-[1.05] tracking-[0.02em]" style={{ animationDelay: '.2s' }}>
@@ -64,7 +64,7 @@ export default function Hero() {
       </div>
 
       {/* Clients badge: top-right on desktop, bottom-centre on phones (where the WE ARE strip is hidden). */}
-      <ClientBadge className="absolute bottom-5 left-1/2 z-10 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 md:bottom-auto md:left-auto md:right-8 md:top-8 md:translate-x-0" />
+      <ClientBadge className="absolute bottom-5 left-1/2 z-10 w-[calc(100%-2rem)] max-w-[420px] -translate-x-1/2 md:w-auto md:max-w-none md:bottom-auto md:left-auto md:right-8 md:top-8 md:translate-x-0" />
 
       {/* WE ARE strip */}
       <div
