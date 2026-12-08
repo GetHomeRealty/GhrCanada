@@ -5,3 +5,10 @@ node_modules
 
 # Local backup of original downloaded images (not needed in the repo)
 media-backup
+
+# Local env files (keep .env.example)
+.env.*
+!.env.example
+
+# Personal Claude Code settings
+.claude/settings.local.json
