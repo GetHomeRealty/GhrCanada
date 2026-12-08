@@ -29,7 +29,7 @@ export default function Carousel({ children, label, boxed = false, auto = 0, ite
   const hold = (v) => () => { paused.current = v; };
   const btn = boxed
     ? 'flex h-11 w-12 items-center justify-center border border-ink/15 hover:bg-brand hover:text-white'
-    : 'p-1 hover:text-brand';
+    : 'p-2.5 hover:text-brand';
   return (
     <div onMouseEnter={hold(true)} onMouseLeave={hold(false)} onFocus={hold(true)} onBlur={hold(false)} onTouchStart={hold(true)} onTouchEnd={hold(false)}>
       <div ref={ref} className="no-scrollbar flex snap-x snap-mandatory gap-[35px] overflow-x-auto pb-2" role="region" aria-label={label} tabIndex={0}>

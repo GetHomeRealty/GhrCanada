@@ -73,7 +73,7 @@ export function PreconCard({ p, img }) {
         </div>
         <div className="border-t-[3px] border-brand bg-coal px-3 py-2.5 text-white">
           <p className="truncate text-[17px] font-medium leading-[26px]">{p.name}</p>
-          <p className="flex items-center gap-1.5 text-[12px]"><Pin className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{p.area}, {p.city}, ON</span></p>
+          <p className="flex items-center gap-1.5 text-[12px]"><Pin className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{p.area && p.area !== p.city ? `${p.area}, ` : ''}{p.city}, ON</span></p>
         </div>
       </Link>
       {/* Same two figures as the current site's card: Bed on the left, Price on the right. */}

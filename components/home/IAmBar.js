@@ -34,9 +34,9 @@ export default function IAmBar() {
   return (
     <section className="bg-[#f8f8f8] pb-[25px] pt-[26px]" aria-label="Free consultation">
       <div className="px-3">
-        <fieldset className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[15px] leading-[22px]">
+        <fieldset className="mx-auto grid max-w-[340px] grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-[22px] sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-y-1">
           <legend className="sr-only">I am a</legend>
-          <span className="font-head text-[17px] font-bold uppercase">I am a</span>
+          <span className="col-span-2 text-center font-head text-[17px] font-bold uppercase">I am a</span>
           {Object.keys(TYPES).map((r) => (
             <label key={r} className="flex cursor-pointer items-center gap-1.5">
               <input type="radio" name="role" checked={role === r} onChange={() => setRole(r)} className="accent-brand" />

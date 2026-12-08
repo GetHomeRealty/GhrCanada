@@ -16,7 +16,7 @@ export const metadata = {
 export default function Contact() {
   return (
     <>
-      <section className="bg-gradient-to-r from-coal via-coal-soft to-coal px-4 py-14 text-center text-white md:py-[75px]">
+      <section className="bg-gradient-to-r from-coal via-coal-soft to-coal px-4 pb-[92px] pt-14 text-center text-white md:py-[75px]">
         <h1 className="text-[28px] font-semibold leading-[38px] md:text-[32px]">Get In Touch</h1>
         <p className="mt-2 text-[17px] font-semibold capitalize md:text-[20px]">
           Want to find out how Get Home Realty can solve your specific problems to your all real estate needs. Let&apos;s talk!!!

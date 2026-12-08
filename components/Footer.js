@@ -123,7 +123,7 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
       <div className="border-t border-white/10 bg-coal text-white">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-6 py-[8px] text-[14px] font-semibold">
           <div>
-            <p className="space-x-2.5">
+            <p className="space-x-2.5 [&_a]:whitespace-nowrap">
               <Link href="/terms-and-conditions" className="hover:underline">Terms of Service</Link><span>|</span>
               <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link><span>|</span>
               <Link href="/cookie-policy" className="hover:underline">Cookie Policy</Link><span>|</span>

@@ -58,10 +58,10 @@ export default async function Profile({ params }) {
             </li>
             <li className="border-l border-ink/30 px-5">
               <p className={info}>Follow me</p>
-              <span className="flex gap-3 pt-1 text-ink/80">
+              <span className="-ml-2 flex gap-0 text-ink/80">
                 {Object.entries(site.social).map(([k, href]) => {
                   const I = socialIcons[k];
-                  return <a key={k} href={href} target="_blank" rel="noopener" aria-label={k} className="hover:text-brand"><I className="h-3.5 w-3.5" /></a>;
+                  return <a key={k} href={href} target="_blank" rel="noopener" aria-label={k} className="flex h-8 w-8 items-center justify-center hover:text-brand"><I className="h-3.5 w-3.5" /></a>;
                 })}
               </span>
             </li>

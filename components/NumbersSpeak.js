@@ -15,15 +15,10 @@ const icon = {
 
 export default function NumbersSpeak() {
   // public/images/numbers-speak.png is the current site's own panel picture.
+  // On phones that picture shrinks until the text can't be read, so phones get the HTML panel.
   const picture = media('numbers-speak');
-  if (picture) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={picture} alt={`Numbers Speaks: ${numbers.map(([n, label]) => `${n} ${label}`).join(', ')}`} width={1920} height={433} loading="lazy" className="h-auto w-full" />
-    );
-  }
-  return (
-    <section className="bg-[#f4f4f4] px-4 pb-8 pt-8 md:px-[27px]">
+  const panel = (
+    <section className={`bg-[#f4f4f4] px-4 pb-8 pt-8 md:px-[27px] ${picture ? 'md:hidden' : ''}`}>
       <h2 className="mb-7 text-center text-lg font-bold text-ink">Numbers Speaks</h2>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-[24px]">
         {numbers.map(([n, label, k]) => (
@@ -33,10 +28,18 @@ export default function NumbersSpeak() {
             </svg>
             <span className="my-[7%] h-px w-3/5 bg-white/50" />
             <span className="text-[clamp(1.1rem,1.6vw,1.5rem)] font-bold leading-none">{n}</span>
-            <span className="mt-1 text-[clamp(.65rem,.85vw,.85rem)] uppercase leading-tight">{label}</span>
+            <span className="mt-1 text-[clamp(.75rem,.85vw,.85rem)] uppercase leading-tight">{label}</span>
           </li>
         ))}
       </ul>
     </section>
+  );
+  if (!picture) return panel;
+  return (
+    <>
+      {panel}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={picture} alt={`Numbers Speaks: ${numbers.map(([n, label]) => `${n} ${label}`).join(', ')}`} width={1920} height={433} loading="lazy" className="hidden h-auto w-full md:block" />
+    </>
   );
 }
