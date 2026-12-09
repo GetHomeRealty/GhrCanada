@@ -5,24 +5,25 @@ import { useSite } from '@/components/SiteProvider';
 import { Phone } from '../Icons';
 import ClientBadge from './ClientBadge';
 
-// Homepage hero: a 10 second film (AI, public/images/hero-film.mp4) that plays once.
-// A house model on blueprints, a red line leads the camera inside, out to the pool,
-// then back to the model. Captions follow the film; when it ends the brand title,
-// buttons and stats appear over the last frame, with a Replay button.
+// Homepage hero: a 10 second brand film (AI, public/images/hero-film.mp4) that plays once.
+// A family walks up to their new home in the rain under the red Get Home Realty umbrella
+// (the umbrella from the logo); the rain stops, the sun breaks through and they turn to
+// their home. Captions follow the film; when it ends the brand title, buttons and stats
+// appear over the last frame, with a Replay button.
 // The page is served in the finished state (no JavaScript or reduced motion = still
 // end frame with everything visible). A tiny inline script switches to "play" before
 // first paint, so there is no flash of the end state.
 // Stills: hero-film-start.webp (shown until the video is ready), hero-film-end.webp.
 // The previous hero is kept in SkyHero.js.
 const ID = 'home-hero';
-const FILM = '/images/hero-film.mp4';
+const FILM = '/images/hero-film.mp4?v=2';
 // 1080p for tablets and desktops; phones get the lighter 720p file (both H.264).
-const FILM_HD = '/images/hero-film-hd.mp4';
+const FILM_HD = '/images/hero-film-hd.mp4?v=2';
 const pickFilm = () => (window.innerWidth >= 768 ? FILM_HD : FILM);
 const captions = [
-  [0, 2.6, 'Every home starts with a plan.'],
-  [2.6, 5.6, 'Step inside your next chapter.'],
-  [5.6, 7.8, 'Space that follows your life.'],
+  [0, 3.4, 'Every family deserves a place to call home.'],
+  [3.4, 6.4, 'Beside you through every season.'],
+  [6.4, 9.2, 'A Tradition of Trust.'],
 ];
 const boot = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('${ID}').setAttribute('data-phase','play')}}catch(e){}})()`;
 
@@ -60,9 +61,9 @@ export default function VideoHero() {
   return (
     <section ref={ref} id={ID} suppressHydrationWarning className="vh relative h-[calc(100svh-80px)] min-h-[600px] overflow-hidden bg-[#e9e6e1] sm:h-[calc(100svh-96px)] xl:h-[calc(100svh-137px)]" aria-label="Get Home Realty">
       <script dangerouslySetInnerHTML={{ __html: boot }} />
-      <img src="/images/hero-film-start.webp" alt="" fetchPriority="high" className="vh-start absolute inset-0 h-full w-full object-cover object-[60%_50%] md:object-center" />
-      <img src="/images/hero-film-end.webp" alt="" loading="eager" className="vh-endimg absolute inset-0 h-full w-full object-cover object-[72%_50%] md:object-center" />
-      <video ref={vid} poster="/images/hero-film-start.webp" muted playsInline preload="none" onTimeUpdate={onTime} onEnded={finish} aria-hidden className="vh-video absolute inset-0 h-full w-full object-cover object-[60%_50%] md:object-center" />
+      <img src="/images/hero-film-start.webp?v=2" alt="" fetchPriority="high" className="vh-start absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-center" />
+      <img src="/images/hero-film-end.webp?v=2" alt="" loading="eager" className="vh-endimg absolute inset-0 h-full w-full object-cover object-[82%_50%] md:object-center" />
+      <video ref={vid} poster="/images/hero-film-start.webp?v=2" muted playsInline preload="none" onTimeUpdate={onTime} onEnded={finish} aria-hidden className="vh-video absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-center" />
 
       {/* Captions during the film */}
       <div className="vh-caps pointer-events-none absolute inset-x-0 top-0 z-20 bg-[linear-gradient(180deg,rgba(10,18,32,.55)_0%,rgba(10,18,32,.25)_55%,transparent_100%)] px-5 pb-[10svh] pt-[8svh] md:px-10 xl:px-20" aria-hidden>
@@ -74,35 +75,31 @@ export default function VideoHero() {
         </div>
       </div>
 
-      {/* Finished scene */}
+      {/* Finished scene. Phones: photo clear at the top (umbrella and family), text on a dark
+          panel at the bottom. Desktop: text on the left over a light wash. */}
       <div className="vh-end absolute inset-0 z-20">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,242,238,.92)_0%,rgba(244,242,238,.6)_45%,transparent_70%)] md:bg-[linear-gradient(90deg,rgba(244,242,238,.92)_0%,rgba(244,242,238,.65)_38%,transparent_62%)]" aria-hidden />
-        <div className="relative flex h-full flex-col px-5 pt-[calc(6svh+44px)] md:justify-center md:px-10 md:pb-[4svh] md:pt-0 xl:px-20">
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,transparent_36%,rgba(11,15,24,.72)_54%,#0b0f18_80%)] md:bg-[linear-gradient(90deg,rgba(244,242,238,.92)_0%,rgba(244,242,238,.65)_38%,transparent_62%)]" aria-hidden />
+        <div className="relative flex h-full flex-col justify-end px-4 pb-5 md:justify-center md:px-10 md:pb-[4svh] md:pt-0 xl:px-20">
           <h1>
-            <span className="block whitespace-nowrap text-[7.4vw] leading-none md:text-[clamp(2.6rem,min(4.3vw,9svh),5.25rem)]">
-              <span className="font-brand font-extrabold tracking-[-0.04em]"><span className="text-[#0f1d33]">GET</span> <span className="text-brand">HOME</span></span>{' '}
-              <span className="font-brand font-extrabold tracking-[-0.04em] text-[#0f1d33]">REALTY</span>
+            <span className="block whitespace-nowrap text-[8.6vw] leading-none md:text-[clamp(2.6rem,min(4.3vw,9svh),5.25rem)]">
+              <span className="font-brand font-extrabold tracking-[-0.04em]"><span className="text-white md:text-[#0f1d33]">GET</span> <span className="text-[#ff3b3b] md:text-brand">HOME</span></span>{' '}
+              <span className="font-brand font-extrabold tracking-[-0.04em] text-white md:text-[#0f1d33]">REALTY</span>
             </span>
             <span className="sr-only"> - for all your real estate needs</span>
           </h1>
-          <p className="mt-5 max-w-[480px] text-[clamp(1rem,1.4vw,1.2rem)] font-medium text-[#0f1d33]/85">
+          <p className="mt-2.5 max-w-[480px] text-[15px] font-medium leading-snug text-white/85 md:mt-5 md:text-[clamp(1rem,1.4vw,1.2rem)] md:text-[#0f1d33]/85">
             For all your real estate needs. Buy, sell, rent or invest across the GTA.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/properties" className="btn-red h-12 rounded-full px-7 text-[15px] font-medium shadow-lg">Find a Home</Link>
-            <Link href="/show-my-property-value" className="inline-flex h-12 items-center rounded-full bg-white px-7 text-[15px] font-medium text-ink shadow-lg transition hover:text-brand">What&apos;s My Home Worth?</Link>
-            <a href={site.phoneHref} className="inline-flex h-12 items-center gap-2 rounded-full border border-[#0f1d33]/25 bg-white/50 px-5 text-[15px] font-medium text-[#0f1d33] backdrop-blur transition hover:bg-white/80"><Phone className="h-4 w-4" />{site.phone}</a>
+          <div className="mt-4 flex flex-wrap gap-2.5 md:mt-6 md:gap-3">
+            <Link href="/properties" className="btn-red h-11 rounded-full px-5 text-[14px] font-medium shadow-lg md:h-12 md:px-7 md:text-[15px]">Find a Home</Link>
+            <Link href="/show-my-property-value" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-[14px] font-medium text-ink shadow-lg transition hover:text-brand md:h-12 md:px-7 md:text-[15px]">What&apos;s My Home Worth?</Link>
+            <a href={site.phoneHref} className="hidden h-12 items-center gap-2 rounded-full border border-[#0f1d33]/25 bg-white/50 px-5 text-[15px] font-medium text-[#0f1d33] backdrop-blur transition hover:bg-white/80 md:inline-flex"><Phone className="h-4 w-4" />{site.phone}</a>
           </div>
-          {/* Desktop: stats sit under the buttons, clear of the WhatsApp chat */}
-          <div className="mt-8 hidden md:block">
-            {badge > 0 && <ClientBadge key={badge} className="w-fit" delay={150} />}
-          </div>
-        </div>
-
-        {/* Phones: stats bottom-left (WhatsApp sits bottom-right) */}
-        <div className="absolute inset-x-0 bottom-5 md:hidden">
-          <div className="pl-4 pr-[84px]">
-            {badge > 0 && <ClientBadge key={badge} className="max-w-[420px]" delay={150} />}
+          {/* Phones: call link as a line of text, so the buttons fit on one row */}
+          <a href={site.phoneHref} className="mt-1 inline-flex min-h-[40px] w-fit items-center gap-2 text-[14px] font-medium text-white/90 underline-offset-4 hover:underline md:hidden"><Phone className="h-4 w-4" />Call {site.phone}</a>
+          {/* Stats under the buttons; on phones kept clear of the WhatsApp button (bottom-right) */}
+          <div className="mt-2 pr-[72px] md:mt-8 md:pr-0">
+            {badge > 0 && <ClientBadge key={badge} className="w-fit max-w-full" delay={150} />}
           </div>
         </div>
 

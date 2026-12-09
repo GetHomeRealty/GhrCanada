@@ -103,11 +103,15 @@ body { @apply bg-white text-ink antialiased; }
 .vh[data-phase='play'] .vh-endimg, .vh[data-phase='play'] .vh-end { opacity: 0; pointer-events: none; }
 .vh[data-phase='done'] .vh-video { opacity: 1; }
 
-/* Desktop: when the film ends, ease the final shot right so the house clears the left-hand text. */
+/* When the film ends, ease the final shot: on desktop a little right so the family clears the
+   left-hand text, on phones up so the umbrella and faces sit above the bottom text panel. */
+.vh .vh-video, .vh .vh-endimg { transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+@media (max-width: 767px) {
+  .vh .vh-endimg, .vh[data-phase='done'] .vh-video { transform: translateY(-14%); }
+}
 @media (min-width: 768px) {
-  .vh .vh-video, .vh .vh-endimg { transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
   .vh .vh-endimg, .vh[data-phase='done'] .vh-video {
-    transform: translateX(17%);
+    transform: translateX(8%);
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
   }
