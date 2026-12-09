@@ -1,0 +1,82 @@
+/* Homepage hero (SkyHero.js). Every element's normal style is the FINISHED
+   scene, so visitors without JavaScript or with reduced motion see it at once.
+   The animation only runs while the section has the .play class, which
+   SkyHeroPlay adds after the page loads (and again for Replay).
+   --t0 is the start time: after the logo intro on a fresh visit, 0 otherwise.
+
+   Timeline (seconds after --t0):
+   0.0  house on clouds, camera settles in        3.9  house pushes in, clouds rise over it
+   0.3  headline rises                             5.3  clear sky behind, house fades out
+   4.0  headline leaves                            5.4  big GET HOME word fills with the house
+   6.0  clouds sink back down                      6.6  tagline and buttons, 7.2 stats panel */
+
+.gh-hero { --t0: 0s; --house: url(/images/hero-house.webp); }
+@media (max-width: 767px) and (orientation: portrait) { .gh-hero { --house: url(/images/hero-house-m.webp); } }
+
+.gh-layer { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.gh-sky { background-image: url(/images/hero-sky.webp); background-position: center bottom; }
+.gh-house { background-image: var(--house); background-position: center 70%; opacity: 0; transform-origin: 50% 75%; }
+
+.gh-clouds { position: absolute; left: -10%; right: -10%; bottom: -6%; height: 62%; pointer-events: none;
+  transform: translateY(38%); transform-origin: 50% 100%; }
+.gh-clouds > div { position: absolute; inset: 0; background: url(/images/hero-clouds.webp) center bottom / 100% auto repeat-x;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%);
+  animation: gh-drift 26s ease-in-out infinite alternate; }
+
+.gh-veil { position: absolute; inset: 0; background: #f4f8fc; opacity: 0; pointer-events: none; }
+.gh-intro { opacity: 0; visibility: hidden; }
+
+/* Brand word in the logo's colours: GET in near-black, HOME in Get Home red,
+   with the house photo multiplied in underneath as a subtle texture. */
+.gh-word { background-size: 100% 100%, 100% 100%, 230% auto; background-position: center, center, 50% 78%; background-blend-mode: multiply, normal;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 14px 28px rgba(15, 29, 51, .3)); }
+.gh-word-dark { background-image: linear-gradient(160deg, #3a3f4a, #121418 70%), linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)), url(/images/hero-house.webp); }
+.gh-word-red { background-image: linear-gradient(160deg, #ff3b47, #c41424 55%, #8e0d19), linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)), url(/images/hero-house.webp); }
+
+@keyframes gh-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+
+.gh-hero.play .gh-house { animation: gh-house 6s calc(var(--t0)) both; }
+@keyframes gh-house {
+  0% { opacity: 1; transform: scale(1.14); animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+  42% { opacity: 1; transform: scale(1); }
+  65% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.55,0,.35,1); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.4) translateY(6%); }
+}
+
+.gh-hero.play .gh-sky { animation: gh-fade-in .9s calc(var(--t0) + 5.2s) both; }
+@keyframes gh-fade-in { from { opacity: 0; } }
+
+.gh-hero.play .gh-clouds { animation: gh-clouds 7.6s calc(var(--t0)) both; }
+@keyframes gh-clouds {
+  0% { transform: translateY(44%) scale(1); animation-timing-function: linear; }
+  51% { transform: translateY(44%) scale(1); animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  72% { transform: translateY(-6%) scale(1.9); }
+  78% { transform: translateY(-6%) scale(1.9); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  100% { transform: translateY(38%) scale(1); }
+}
+
+.gh-hero.play .gh-veil { animation: gh-veil 6.6s calc(var(--t0)) both; }
+@keyframes gh-veil { 0%, 72% { opacity: 0; } 83% { opacity: .8; } 100% { opacity: 0; } }
+
+.gh-hero.play .gh-intro { animation: gh-intro 4.6s calc(var(--t0)) both; }
+@keyframes gh-intro {
+  0% { opacity: 1; visibility: visible; }
+  86% { opacity: 1; visibility: visible; transform: none; }
+  100% { opacity: 0; visibility: hidden; transform: translateY(-24px); }
+}
+.gh-hero.play .gh-intro .gh-rise { animation: gh-rise 1s cubic-bezier(.2,.7,.2,1) both; }
+
+.gh-hero.play .gh-wordwrap { animation: gh-word 1.6s cubic-bezier(.2,.7,.2,1) calc(var(--t0) + 5.4s) both; }
+@keyframes gh-word { from { opacity: 0; transform: scale(1.35); filter: blur(14px); letter-spacing: .12em; } }
+
+.gh-hero.play .gh-after { animation: gh-rise 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes gh-rise { from { opacity: 0; transform: translateY(26px); } }
+
+.gh-hero.play .gh-replay { animation: gh-fade-in .6s calc(var(--t0) + 8s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-hero.play *, .gh-clouds > div { animation: none !important; }
+  .gh-replay { display: none; }
+}

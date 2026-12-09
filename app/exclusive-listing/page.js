@@ -1,11 +1,12 @@
 import Landing from '@/components/Landing';
 import LandingForm from '@/components/LandingForm';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
+export const generateMetadata = withKeywords('exclusive', {
   title: { absolute: 'Find Your Dream Home in Our Exclusive Real Estate Listings | Get Home Realty' },
   description: 'Discover unique properties in our real estate listings. Find homes tailored to your taste and lifestyle. Let us help you find your dream home.',
   alternates: { canonical: '/exclusive-listing' },
-};
+});
 
 // Same full-screen "Get Exclusive Listing" request screen as the current site.
 export default function ExclusiveListing() {

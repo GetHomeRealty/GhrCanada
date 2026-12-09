@@ -8,7 +8,7 @@ const TYPES = {
   Renter: ['Apartment/Condo Renter', 'House Renter', 'Basement Renter', 'Commercial Lease'],
 };
 
-const field = 'h-[54px] w-full rounded border border-ink/40 bg-white px-4 text-[15px] outline-none focus:border-brand';
+const field = 'h-[54px] w-full rounded-full border border-[#111]/15 bg-white px-5 text-[15px] outline-none focus:border-brand';
 
 // The "I AM A" strip under the hero: one-line free consultation request.
 export default function IAmBar() {
@@ -32,14 +32,14 @@ export default function IAmBar() {
   }
 
   return (
-    <section className="bg-[#f8f8f8] pb-[25px] pt-[26px]" aria-label="Free consultation">
+    <section className="bg-[#f4f2ee] pb-[28px] pt-[28px]" aria-label="Free consultation">
       <div className="px-3">
         <fieldset className="mx-auto grid max-w-[340px] grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-[22px] sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-y-1">
           <legend className="sr-only">I am a</legend>
           <span className="col-span-2 text-center font-head text-[17px] font-bold uppercase">I am a</span>
           {Object.keys(TYPES).map((r) => (
-            <label key={r} className="flex cursor-pointer items-center gap-1.5">
-              <input type="radio" name="role" checked={role === r} onChange={() => setRole(r)} className="accent-brand" />
+            <label key={r} className="flex min-h-[40px] cursor-pointer items-center gap-2 sm:min-h-[32px]">
+              <input type="radio" name="role" checked={role === r} onChange={() => setRole(r)} className="h-[18px] w-[18px] shrink-0 accent-brand" />
               {r}
             </label>
           ))}
@@ -57,7 +57,7 @@ export default function IAmBar() {
             <input name="name" aria-label="Full name" placeholder="Full name" autoComplete="name" className={field} />
             <input name="phone" aria-label="Phone" placeholder="(555) 555-5555" type="tel" autoComplete="tel" className={field} />
             <input name="email" aria-label="Email" placeholder="Email" type="email" autoComplete="email" className={field} />
-            <button disabled={state === 'sending'} className="h-[54px] rounded bg-brand px-4 text-[14px] font-semibold uppercase text-white hover:bg-brand-dark">
+            <button disabled={state === 'sending'} className="h-[54px] rounded-full bg-brand px-5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-brand-dark">
               {state === 'sending' ? 'Sending…' : 'Get a free consultation'}
             </button>
             {error && <p role="alert" className="text-sm text-brand sm:col-span-2 lg:col-span-5">{error}</p>}

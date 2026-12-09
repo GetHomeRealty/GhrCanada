@@ -1,4 +1,4 @@
-import { site } from '@/lib/site';
+import { getSite } from '@/lib/content';
 import { media, video } from '@/lib/media';
 import { LogoMark } from '../Logo';
 import HeroSkyline from '../HeroSkyline';
@@ -10,6 +10,7 @@ import HeroRotator from './HeroRotator';
 // shadowed headline text, and the white "WE ARE" contact strip bottom-left.
 // Media: public/images/hero.mp4 (video) or public/images/hero.jpg (photo).
 export default function Hero() {
+  const site = getSite();
   const vid = video('hero');
   const small = video('hero-mobile');
   const img = media('hero');

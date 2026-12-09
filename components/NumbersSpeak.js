@@ -1,4 +1,4 @@
-import { numbers } from '@/lib/content';
+import { getNumbers } from '@/lib/content';
 import { media } from '@/lib/media';
 
 // "Numbers Speaks" panel (About and Franchise pages). The current site shows
@@ -14,6 +14,7 @@ const icon = {
 };
 
 export default function NumbersSpeak() {
+  const numbers = getNumbers();
   // public/images/numbers-speak.png is the current site's own panel picture.
   // On phones that picture shrinks until the text can't be read, so phones get the HTML panel.
   const picture = media('numbers-speak');

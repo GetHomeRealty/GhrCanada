@@ -20,29 +20,31 @@ const fields = [
 export default function HomeValueForm({ defaultPlace = 'Mississauga, ON' }) {
   const [place, setPlace] = useState(defaultPlace);
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-10 md:grid-cols-2 md:gap-12">
       <div>
-        <h2 className="mb-6 text-[19px] font-medium text-[#4b5a6a]">Your Home Details</h2>
+        <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-muted">Step 1</p>
+        <h2 className="mb-6 mt-2 font-modern text-[clamp(1.6rem,2.6vw,2.2rem)] font-light tracking-tight text-[#111]">Your home details</h2>
         <QuickForm
           form="Home evaluation"
           cols={2}
-          fieldClass="h-[47px] w-full bg-[#efefef] p-2.5 text-[15px] text-[#888796] outline-none placeholder:text-[#888796] focus:ring-1 focus:ring-brand"
+          fieldClass="h-12 w-full rounded-full border border-transparent bg-[#f4f2ee] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white"
           fields={fields}
           onAddress={(v) => v.trim() && setPlace(v)}
           submitLabel="Continue"
-          submitClass="btn-red h-[47px] w-[192px] text-[15px] font-medium"
+          submitClass="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
         />
       </div>
       <div>
-        <h2 className="mb-6 text-[19px] font-medium text-[#4b5a6a]">Your Home&apos;s Location</h2>
+        <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-muted">On the map</p>
+        <h2 className="mb-6 mt-2 font-modern text-[clamp(1.6rem,2.6vw,2.2rem)] font-light tracking-tight text-[#111]">Your home&apos;s location</h2>
         <iframe
           title="Map of your home"
-          className="h-[337px] w-full border-0"
+          className="h-[360px] w-full rounded-2xl border-0"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           src={`https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`}
         />
-        <p className="mt-[15px] text-[15px] font-medium text-[#002753]">📍 Type your address on the left to update the map.</p>
+        <p className="mt-4 text-[14px] text-muted">Type your address on the left to update the map.</p>
       </div>
     </div>
   );

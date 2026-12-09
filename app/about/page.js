@@ -1,11 +1,12 @@
 import PageBanner from '@/components/PageBanner';
 import NumbersSpeak from '@/components/NumbersSpeak';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
+export const generateMetadata = withKeywords('about', {
   title: { absolute: 'Get Home Realty | Your Trusted Realtor in GTA' },
   description: 'Unlock your real estate dreams with Get Home Realty, your trusted guide in buying or selling. Expertise meets personal attention for a seamless experience.',
   alternates: { canonical: '/about' },
-};
+});
 
 // Same text as the current About page.
 const sections = [
@@ -19,7 +20,7 @@ const sections = [
 export default function About() {
   return (
     <>
-      <PageBanner title="Who We Are" />
+      <PageBanner kicker="About us" title="Who we are" image="/images/tile-neighbourhood-alerts.webp" position="50% 55%" />
       <div className="wrap py-[50px]">
         <div className="mx-auto max-w-[885px] text-base leading-6 text-[#212529]">
           {sections.map(([h, t]) => (

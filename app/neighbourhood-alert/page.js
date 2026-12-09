@@ -1,10 +1,11 @@
 import AlertLanding from '@/components/AlertLanding';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Neighbourhood Alert | Get instant updates when your neighbours are selling' },
+export const generateMetadata = withKeywords('alerts', {
+  title: 'Neighbourhood Alert | Get instant updates when your neighbours are selling',
   description: 'Get instant updates when your neighbours are selling! Sign up for Neighbourhood Alerts with Get Home Realty and stay in the know about real estate opportunities.',
   alternates: { canonical: '/neighbourhood-alert' },
-};
+});
 
 // Same full-screen alert screen as the current site.
 export default function Alert() {

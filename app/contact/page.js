@@ -1,66 +1,81 @@
-import QuickForm from '@/components/QuickForm';
-import TeamSection from '@/components/home/TeamSection';
-import { media } from '@/lib/media';
-import { LogoMark } from '@/components/Logo';
-import { Phone, Mail, WhatsApp } from '@/components/Icons';
-import { site, fullAddress } from '@/lib/site';
+import QuickForm, { formSubmit } from '@/components/QuickForm';
+import PageBanner from '@/components/PageBanner';
+import { Team } from '@/components/home/Modern';
+import { Phone, Mail, WhatsApp, Pin } from '@/components/Icons';
+import { getSite, getFullAddress } from '@/lib/content';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
+export const generateMetadata = withKeywords('contact', {
   title: { absolute: 'Contact Real Estate Agent in GTA | Get Home Realty' },
   description: 'Get in touch with Get Home Realty for all your real estate needs in Mississauga. Whether buying or selling, Get Home Realty is ready to provide personalized service.',
   alternates: { canonical: '/contact' },
-};
+});
 
-// Layout of the current Contact page: red "Get In Touch" band, round logo,
-// phone/mobile/email row, the enquiry form, the black team band and a map.
+
+// Contact page in the homepage style: photo banner, contact cards beside the
+// enquiry form, the agents row and the office map.
 export default function Contact() {
+  const site = getSite();
+  const fullAddress = getFullAddress();
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Get Home Realty, ${fullAddress}`)}`;
+  const ways = [
+    { icon: Phone, label: 'Call us', value: site.phone, href: site.phoneHref },
+    { icon: WhatsApp, label: 'WhatsApp', value: site.mobile, href: site.whatsapp },
+    { icon: Mail, label: 'Email', value: site.emailLabel, href: `mailto:${site.email}` },
+    { icon: Pin, label: 'Office', value: fullAddress, href: mapsUrl, external: true },
+  ];
   return (
     <>
-      <section className="bg-gradient-to-r from-coal via-coal-soft to-coal px-4 pb-[92px] pt-14 text-center text-white md:py-[75px]">
-        <h1 className="text-[28px] font-semibold leading-[38px] md:text-[32px]">Get In Touch</h1>
-        <p className="mt-2 text-[17px] font-semibold capitalize md:text-[20px]">
-          Want to find out how Get Home Realty can solve your specific problems to your all real estate needs. Let&apos;s talk!!!
+      <PageBanner kicker="Contact" title="Get in touch">
+        <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-7 text-white/80 md:text-[17px]">
+          Buying, selling or investing? Tell us what you need and we will connect you with the right agent.
         </p>
-      </section>
+      </PageBanner>
 
-      <section className="wrap relative pb-12 text-center">
-        {media('contact-logo') ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={media('contact-logo')} alt={site.name} width={140} height={140} className="relative z-10 mx-auto -mt-[70px] h-[140px] w-[140px]" />
-        ) : (
-          <div className="relative z-10 mx-auto -mt-[50px] flex h-[140px] w-[140px] items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white shadow-md">
-            <div className="shrink-0 scale-[0.5] xl:scale-[0.45]"><LogoMark /></div>
-          </div>
-        )}
-        <h2 className="mt-2.5 text-[25px] font-medium leading-[30px] text-[#393939]">Get Home Realty</h2>
-        <ul className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[16px] font-semibold text-black">
-          <li><a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-brand"><Phone className="h-4 w-4" />{site.phone}</a></li>
-          <li><a href={site.whatsapp} className="flex items-center gap-1.5 hover:text-brand"><WhatsApp className="h-4 w-4" />{site.mobile}</a></li>
-          <li><a href={`mailto:${site.email}`} className="flex items-center gap-1.5 hover:text-brand"><Mail className="h-4 w-4" />{site.emailLabel}</a></li>
-        </ul>
-        <div className="mx-auto mt-[50px] max-w-[954px] text-left">
+      <section className="mx-auto grid w-full max-w-[1400px] gap-10 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[400px_1fr] lg:gap-14">
+        <div>
+          <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-muted">Reach us directly</p>
+          <h2 className="mt-3 font-modern text-[clamp(1.8rem,3vw,2.6rem)] font-light leading-[1.1] tracking-tight text-[#111]">We are here to help</h2>
+          <ul className="mt-8 grid gap-3">
+            {ways.map(({ icon: Icon, label, value, href, external }) => (
+              <li key={label}>
+                <a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})} className="group flex items-center gap-4 rounded-2xl bg-[#f4f2ee] p-4 transition hover:bg-[#111] hover:text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"><Icon className="h-5 w-5" /></span>
+                  <span className="min-w-0">
+                    <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-muted group-hover:text-white/60">{label}</span>
+                    <span className="mt-0.5 block text-[15px] font-medium text-[#111] group-hover:text-white">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-2xl border border-[#111]/10 bg-white p-6 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.25)] md:p-9">
+          <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-brand">Send a message</p>
+          <h2 className="mb-6 mt-2 font-modern text-[28px] font-light tracking-tight text-[#111]">How can we help?</h2>
           <QuickForm
             form="Contact"
-            cols={3}
-            gap="gap-x-[23px] gap-y-[30px]"
-            fieldClass="h-[51px] w-full border border-[#ced4da] bg-white px-3 text-base outline-none focus:border-brand"
+            cols={2}
             fields={[
               { name: 'name', placeholder: 'Name', required: true },
-              { name: 'email', type: 'email', placeholder: 'Email Address', required: true },
-              { name: 'phone', type: 'tel', placeholder: '(555) 555-5555' },
-              { name: 'message', type: 'textarea', placeholder: 'Message', rows: 5, span: 3, wrapClass: '-mb-[30px]' },
+              { name: 'email', type: 'email', placeholder: 'Email address', required: true },
+              { name: 'phone', type: 'tel', placeholder: '(555) 555-5555', span: 2 },
+              { name: 'message', type: 'textarea', placeholder: 'Message', rows: 5, span: 2 },
             ]}
             consent
             iam={['Buyer & Seller', 'Seller', 'Buyer', 'Renter', 'Staging Service']}
-            iamLabel="I AM A"
-            iamClass="[&_legend]:float-left [&_legend]:mr-6 [&_legend]:mb-0 [&_legend]:font-bold [&_legend]:text-[#393939] [&_label]:text-[17px] [&_label]:font-normal [&_label]:text-[#393939]"
-            submitLabel="SUBMIT"
-            submitClass="btn-red h-[40px] w-[150px] rounded-[3px] text-[15px] font-semibold"
+            iamLabel="I am a"
+            iamClass="order-first [&_legend]:mb-3 [&_legend]:text-[11px] [&_legend]:font-medium [&_legend]:uppercase [&_legend]:tracking-[0.18em] [&_legend]:text-muted [&>div]:gap-2 [&_label]:rounded-full [&_label]:border [&_label]:border-[#111]/15 [&_label]:px-4 [&_label]:py-2 [&_label]:text-[14px] [&_label]:text-[#111] [&_label]:transition [&_label:hover]:border-[#111]/40 [&_label:has(:checked)]:border-brand [&_label:has(:checked)]:bg-brand [&_label:has(:checked)]:text-white [&_label:has(:focus-visible)]:ring-2 [&_label:has(:focus-visible)]:ring-brand/40 [&_input]:sr-only"
+            submitLabel="Send message"
+            submitClass={formSubmit}
           />
         </div>
       </section>
 
-      <TeamSection className="pb-[150px] pt-[50px]" />
+      <div className="border-t border-[#111]/10">
+        <Team />
+      </div>
 
       <iframe
         title={`Map: ${fullAddress}`}

@@ -1,15 +1,14 @@
-import data from '@/lib/data/privacy-policy.json';
+import { getPage } from '@/lib/content';
 
 export const metadata = {
-  title: { absolute: 'Privacy Policy' },
+  title: 'Privacy Policy',
   description: 'How Get Home Realty collects, uses and protects your personal information.',
   alternates: { canonical: '/privacy-policy' },
 };
 
-// Same text and plain layout as the current Privacy Policy page (no title banner).
+// Text is edited in the admin (Pages). Plain layout, no title banner, like the old site.
 // The first heading is the page's main heading (h1); it keeps the h2 look.
-const html = data.html.replace(/^<h2>(.*?)<\/h2>/, '<h1>$1</h1>');
-
-export default function Privacy() {
+export default function LegalPage() {
+  const html = (getPage('privacy-policy')?.html || '').replace(/^<h2>(.*?)<\/h2>/, '<h1>$1</h1>');
   return <article className="rich rich-legal px-3 pb-[50px] pt-6 text-[15px] leading-6" dangerouslySetInnerHTML={{ __html: html }} />;
 }

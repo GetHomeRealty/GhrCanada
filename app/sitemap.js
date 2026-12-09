@@ -1,7 +1,7 @@
-import { site } from '@/lib/site';
+import { siteDefaults as site } from '@/lib/site';
 import { allListingSlugs } from '@/lib/listings';
-import { getPrecon, team } from '@/lib/content';
-import { posts } from '@/lib/blog';
+import { getPrecon, getTeam } from '@/lib/content';
+import { getPosts } from '@/lib/blog';
 
 export const revalidate = 3600;
 
@@ -18,7 +18,7 @@ export default async function sitemap() {
   ].map((p) => ({ url: u(p), lastModified: now, changeFrequency: p === '/' ? 'daily' : 'weekly', priority: p === '/' ? 1 : 0.7 }));
   const listings = (await allListingSlugs()).map((s) => ({ url: u(`/property-details/${s}`), lastModified: now, changeFrequency: 'daily', priority: 0.6 }));
   const precon = getPrecon().map((p) => ({ url: u(`/featured-pre-construction-details/${p.slug}`), lastModified: now, priority: 0.6 }));
-  const people = team.map((m) => ({ url: u(`/profile/${m.slug}`), lastModified: now, priority: 0.5 }));
-  const blog = posts.map((p) => ({ url: u(`/blog/${p.slug}`), lastModified: now, priority: 0.6 }));
+  const people = getTeam().map((m) => ({ url: u(`/profile/${m.slug}`), lastModified: now, priority: 0.5 }));
+  const blog = getPosts().map((p) => ({ url: u(`/blog/${p.slug}`), lastModified: now, priority: 0.6 }));
   return [...fixed, ...listings, ...precon, ...people, ...blog];
 }

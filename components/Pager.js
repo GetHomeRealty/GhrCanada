@@ -9,21 +9,21 @@ export default function Pager({ page, pages, base, params = {} }) {
     if (n > 1) p.set('page', String(n));
     return p.size ? `${base}?${p}` : base;
   };
-  const cell = 'flex h-[38px] min-w-[38px] items-center justify-center border border-[#dee2e6] px-3 text-base';
+  const cell = 'flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-[14px] font-medium transition';
   return (
     <nav aria-label="Pages" className="mt-6 flex justify-center">
-      <ul className="flex flex-wrap justify-center -space-x-px">
-        <li>{page > 1 ? <Link href={href(page - 1)} className={`${cell} rounded-l text-brand hover:bg-[#e9ecef]`} aria-label="Previous">‹</Link> : <span className={`${cell} rounded-l text-[#6c757d]`}>‹</span>}</li>
+      <ul className="flex flex-wrap justify-center gap-1.5">
+        <li>{page > 1 ? <Link href={href(page - 1)} className={`${cell} border border-[#111]/15 text-[#111] hover:border-[#111]`} aria-label="Previous">‹</Link> : <span className={`${cell} border border-[#111]/10 text-[#111]/30`}>‹</span>}</li>
         {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
           <li key={n}>
             {n === page ? (
-              <span aria-current="page" className={`${cell} relative z-10 border-brand bg-brand text-white`}>{n}</span>
+              <span aria-current="page" className={`${cell} bg-[#111] text-white`}>{n}</span>
             ) : (
-              <Link href={href(n)} className={`${cell} text-brand hover:bg-[#e9ecef]`}>{n}</Link>
+              <Link href={href(n)} className={`${cell} text-[#111] hover:bg-[#f4f2ee]`}>{n}</Link>
             )}
           </li>
         ))}
-        <li>{page < pages ? <Link href={href(page + 1)} className={`${cell} rounded-r text-brand hover:bg-[#e9ecef]`} aria-label="Next">›</Link> : <span className={`${cell} rounded-r text-[#6c757d]`}>›</span>}</li>
+        <li>{page < pages ? <Link href={href(page + 1)} className={`${cell} border border-[#111]/15 text-[#111] hover:border-[#111]`} aria-label="Next">›</Link> : <span className={`${cell} border border-[#111]/10 text-[#111]/30`}>›</span>}</li>
       </ul>
     </nav>
   );
@@ -38,13 +38,14 @@ export function pageOf(searchParams, total, per) {
 // Page metadata for a paginated list. Page 1 keeps the given title, description and
 // address; later pages say "Page N" and point to themselves, so each page in search
 // results is distinct. `sep` is what goes before the brand part of the title.
-export function pagedMeta(searchParams, { title, description, path }) {
+export function pagedMeta(searchParams, { title, description, path, keywords }) {
   const n = Math.max(1, parseInt(searchParams?.page, 10) || 1);
-  if (n === 1) return { title: { absolute: title }, description, alternates: { canonical: path } };
+  if (n === 1) return { title: { absolute: title }, description, keywords, alternates: { canonical: path } };
   const [head, ...brand] = title.split(' | ');
   return {
     title: { absolute: [`${head} - Page ${n}`, ...brand].join(' | ') },
     description: `Page ${n}. ${description}`,
+    keywords,
     alternates: { canonical: `${path}?page=${n}` },
   };
 }

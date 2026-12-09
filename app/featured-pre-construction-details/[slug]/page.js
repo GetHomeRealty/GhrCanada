@@ -2,13 +2,14 @@ import { notFound } from 'next/navigation';
 import SideForm from '@/components/SideForm';
 import Bg from '@/components/Bg';
 import { Pin, Bed, Area, socialIcons } from '@/components/Icons';
-import { getPrecon, getPreconProject } from '@/lib/content';
+import { getPrecon, getPreconProject, getSite } from '@/lib/content';
 import { money } from '@/lib/format';
 import { media } from '@/lib/media';
-import { site } from '@/lib/site';
+import { keywordsFor, JsonLd, breadcrumbLd } from '@/lib/seo';
+import { siteDefaults } from '@/lib/site';
 
 export const generateStaticParams = () => getPrecon().map((p) => ({ slug: p.slug }));
-export const dynamicParams = false;
+export const dynamicParams = true; // projects added in the admin render on first visit
 
 const twins = (p) => getPrecon().filter((o) => o.slug !== p.slug && o.name === p.name && o.area === p.area);
 const clip = (t, max = 160) => (t.length <= max ? t : `${t.slice(0, t.lastIndexOf(' ', max - 1))}…`);
@@ -19,10 +20,12 @@ export async function generateMetadata({ params }) {
   return {
     // Projects that share a name and street (e.g. townhouses and detached homes in one
     // community) get the home type, then the project code, so every title is different.
-    title: { absolute: `${p.name}${twins(p).length ? ` ${twins(p).some((o) => o.type === p.type) ? `${p.type} ${p.code.toUpperCase()}` : p.type}` : ''}|${p.area}` },
+    title: `${p.name}${twins(p).length ? ` ${twins(p).some((o) => o.type === p.type) ? `${p.type} ${p.code.toUpperCase()}` : p.type}` : ''} | ${p.area}`,
     // Kept under about 160 characters so search results show it in full.
     description: clip(`${p.name} by ${p.builder} in ${p.city}: ${p.type.toLowerCase()} homes, ${p.rooms} bedrooms, from ${money(p.from)}. Floor plans and pricing.`),
+    keywords: keywordsFor('precon', [p.name, `${p.name} ${p.city}`, p.builder && `${p.builder} new homes`, `pre-construction ${p.city}`, `new ${String(p.type || 'homes').toLowerCase()} ${p.city}`].filter(Boolean).join(',')),
     alternates: { canonical: `/featured-pre-construction-details/${p.slug}` },
+    ...(media(`precon-${p.code}`) ? { openGraph: { images: [{ url: media(`precon-${p.code}`), alt: `${p.name} by ${p.builder}` }] } } : {}),
   };
 }
 
@@ -46,6 +49,7 @@ const Block = ({ id, title, children }) => (
 );
 
 export default async function Project({ params }) {
+  const site = getSite();
   const p = getPreconProject((await params).slug);
   if (!p) notFound();
   // Renderings: public/images/precon-<code>.jpg, precon-<code>-2.jpg, precon-<code>-3.jpg
@@ -53,8 +57,21 @@ export default async function Project({ params }) {
   // Projects with fewer than three renderings repeat them, like the current site's slider.
   const imgs = [0, 1, 2].map((i) => (found.length ? found[i % found.length] : null));
   const share = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${site.url}/featured-pre-construction-details/${p.slug}`)}`;
+  const url = siteDefaults.url;
   return (
     <>
+      <JsonLd data={[
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Residence',
+          name: p.name,
+          url: `${url}/featured-pre-construction-details/${p.slug}`,
+          ...(found[0] ? { image: found.map((src) => `${url}${src}`) } : {}),
+          address: { '@type': 'PostalAddress', streetAddress: p.area, addressLocality: p.city, addressRegion: 'ON', addressCountry: 'CA' },
+          description: `${p.type} by ${p.builder} in ${p.city}. ${priceText(p)}.`,
+        },
+        breadcrumbLd(url, [['Pre-Construction', '/pre-construction'], [p.name, `/featured-pre-construction-details/${p.slug}`]]),
+      ]} />
       <div className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
         {imgs.map((src, i) => (
           <div key={i} className="relative aspect-[635/549] w-full shrink-0 snap-start md:w-1/3">

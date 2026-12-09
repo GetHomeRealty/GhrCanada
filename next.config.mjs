@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Admin forms send photos (resized in the browser first); allow up to 20 MB per save.
+  experimental: { serverActions: { bodySizeLimit: '100mb' } },
   async headers() {
     return [{
       source: '/:path*',
@@ -9,6 +11,13 @@ const nextConfig = {
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      ],
+    }, {
+      // The admin is private: never indexed, never cached.
+      source: '/admin/:path*',
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Cache-Control', value: 'no-store' },
       ],
     }, {
       // Pictures and the hero video: browsers keep them for a day, then refresh in the background.

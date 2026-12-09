@@ -20,6 +20,25 @@ also be on the CRM server, in `INBOUND_LEADS_SITES`, as `GHR Canada=<key>`
 (entries separated by `;`). Leads then arrive as unassigned brokerage leads,
 Lead Source "Website", tagged **GHR Canada**.
 
+## Admin (website backend)
+
+Private area at `/admin` to edit the site without code: team members,
+testimonials, pre-construction projects, blog posts, featured videos, legal
+pages, neighbourhoods, key numbers, brokerage settings (phone, address, social
+links, badge), site pictures, and the **leads inbox** (every form submission is
+saved here first, then sent to the CRM; failed ones can be resent). Changes show
+on the site right away.
+
+- Needs Node **22.13+** (uses the built-in `node:sqlite`).
+- Data lives in `.data/` (or `GHR_DATA_DIR`): `site.db` plus `uploads/`. It is
+  filled from the built-in content on first start. Not in git; back it up.
+- First login: `node scripts/create-admin.mjs you@example.com "Your Name"`
+  (add `--editor` for a non-admin). Admins can add users and reset passwords
+  under **Users**; editors can't manage users or delete leads.
+- Set `ADMIN_SECRET` (random, 32+ chars) on the live server.
+- Still edited in code: page wording/marketing copy, the menu, the home hero
+  film captions. MLS® listings and open houses come from the PropTx feed.
+
 ## Photos and video
 
 Drop files into `public/images/` with these names (`.webp`, `.jpg` or `.png`;
@@ -39,8 +58,8 @@ the hero video as `.mp4`). Each one replaces its placeholder automatically.
 ## Before launch
 
 - [ ] **Logo:** put the real logo at `public/logo.png` (the header uses it automatically).
-- [ ] **Office address:** check `lib/site.js` (currently Unit 101; the PropTx vendor account says Unit 405).
-- [ ] **Social links:** real profile URLs in `lib/site.js`.
+- [ ] **Office address:** check in Admin → Settings.
+- [ ] **Social links:** real profile URLs in Admin → Settings.
 - [ ] **MLS® data:** after PropTx approves the IDX/VOW agreement for gethomerealty.ca, replace `allListings()` in `lib/listings.js` with the PostgreSQL/RESO query and set `DATA_SOURCE = 'live'`.
 - [ ] **Content from AgentRoof export:** pre-construction projects and photos, real reviews (with permission), team bios and photos (`lib/content.js`), blog posts with the same slugs (`lib/blog.js`):
   telugu-realtors-in-toronto, telugu-realtors-in-mississauga, your-trusted-telugu-realtors-in-durham,

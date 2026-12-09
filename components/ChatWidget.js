@@ -1,16 +1,21 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { site } from '@/lib/site';
+import { useSite } from '@/components/SiteProvider';
 import { WhatsApp } from './Icons';
+import { usePathname } from 'next/navigation';
+import { LANDING_PATHS } from '@/lib/landing';
 
 // "Hi, there! How can I help you?" bubble like the current site; opens WhatsApp.
 export default function ChatWidget() {
+  const site = useSite();
   const [open, setOpen] = useState(false);
+  const path = usePathname();
   useEffect(() => {
-    if (sessionStorage.getItem('chat-closed') || window.innerWidth < 768) return;
+    // Don't pop up over the lead forms on the landing pages.
+    if (sessionStorage.getItem('chat-closed') || window.innerWidth < 768 || LANDING_PATHS.includes(path)) return;
     const t = setTimeout(() => setOpen(true), 2500);
     return () => clearTimeout(t);
-  }, []);
+  }, [path]);
   const close = () => { setOpen(false); sessionStorage.setItem('chat-closed', '1'); };
 
   return (
@@ -18,7 +23,7 @@ export default function ChatWidget() {
       {open && (
         <div className="w-72 overflow-hidden rounded-xl bg-white shadow-2xl" role="dialog" aria-label="Chat with us">
           <div className="flex items-center gap-3 bg-[#0b6e4f] px-4 py-3 text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white font-serif text-lg font-black text-brand">G</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lg font-extrabold text-brand">G</span>
             <p className="text-sm font-semibold">{site.name}</p>
             <button onClick={close} className="ml-auto text-lg leading-none text-white/80 hover:text-white" aria-label="Close chat">×</button>
           </div>

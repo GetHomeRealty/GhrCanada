@@ -2,21 +2,22 @@ import PageBanner from '@/components/PageBanner';
 import QuickForm from '@/components/QuickForm';
 import Bg from '@/components/Bg';
 import { media } from '@/lib/media';
-import { site } from '@/lib/site';
+import { getSite } from '@/lib/content';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Careers' },
+export const generateMetadata = withKeywords('careers', {
+  title: 'Careers',
   description: 'Build your career with Get Home Realty. We are hiring photographers, content writers, video editors, office admin, an office accountant and a brand marketing associate.',
   alternates: { canonical: '/careers' },
-};
+});
 
 const roles = ['Professional Photographers', 'Content Writers / Blogs Writers', 'Video Editors', 'Office Admin', 'Office Accountant', 'Brand Marketing Associate'];
-const field = 'h-14 w-full rounded-[5px] border border-[#d5d5d5] bg-white p-[15px] text-base outline-none focus:border-brand';
 
 export default function Careers() {
+  const site = getSite();
   return (
     <>
-      <PageBanner title="BUILD YOUR CAREER WITH GET HOME REALTY" />
+      <PageBanner kicker="Careers" title="Build your career with Get Home Realty" image="/images/why-join.webp" position="50% 30%" />
       <div className="wrap py-[50px] text-base leading-[30px] text-[#212529]">
         <p className="mb-4">Welcome to Get Home Realty, a rapidly expanding global Real Estate Brokerage with a strong presence in both Canada and India. Leveraging cutting-edge digital technologies, alongside proven techniques, and human expertise, we are dedicated to simplifying the real estate experience for our valued clients, partners, and team members.</p>
         <p className="mb-4">At Get Home Realty, we firmly believe that our people are our greatest assets. We are deeply committed to nurturing the well-being and professional growth of every member of our team. We&apos;re on the lookout for individuals like you who embody the qualities that fit seamlessly into our positive work culture, characterized by collaboration, empowerment, and continuous development.</p>
@@ -37,7 +38,6 @@ export default function Careers() {
             <QuickForm
               form="Careers application"
               cols={2}
-              fieldClass={field}
               fields={[
                 { name: 'name', placeholder: 'Your name*', required: true },
                 { name: 'position', label: 'Position', type: 'select', placeholder: 'Position applying for', options: roles, required: true },
@@ -47,9 +47,9 @@ export default function Careers() {
                 { name: 'message', type: 'textarea', placeholder: 'A Brief About Your Profile*', span: 2, rows: 8, className: '!h-[222px]', required: true },
               ]}
               submitLabel="Submit"
-              submitClass="h-[58px] w-[169px] rounded-[5px] bg-brand-dark text-[17px] font-medium text-white hover:bg-brand"
+              submitClass="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
             />
-            <p className="mt-3 text-sm text-muted">You can also email your resume to <a className="text-brand" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+            <p className="mt-3 text-sm text-muted">You can also email your resume to <a className="inline-block py-1.5 text-brand" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           </div>
           <div className="relative aspect-[430/300] overflow-hidden">
             <Bg src={media('careers')} alt="The Get Home Realty team" fallback="from-[#6b5a4a] to-[#2a231c]" />

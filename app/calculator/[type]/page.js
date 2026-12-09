@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageBanner from '@/components/PageBanner';
 import Calculator from '@/components/Calculators';
 import QuickForm from '@/components/QuickForm';
+import { keywordsFor } from '@/lib/seo';
 
 // Banner titles and search titles from the current calculator pages.
 const CALCS = {
@@ -18,7 +19,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const { type } = await params;
   const c = CALCS[type];
-  return c ? { title: { absolute: c.meta }, description: c.desc, alternates: { canonical: `/calculator/${type}` } } : {};
+  return c ? { title: { absolute: c.meta }, description: c.desc, keywords: keywordsFor('calculators'), alternates: { canonical: `/calculator/${type}` } } : {};
 }
 
 export default async function CalcPage({ params }) {
@@ -27,7 +28,7 @@ export default async function CalcPage({ params }) {
   if (!c) notFound();
   return (
     <>
-      <PageBanner title={c.title} />
+      <PageBanner kicker="Calculators" title={c.title} image="/images/tile-map-search.webp" position="50% 50%" />
       <div className="wrap grid gap-6 pb-[50px] pt-10 lg:grid-cols-[1fr_431px]">
         <div className="lg:max-w-[885px]">
           <Calculator kind={c.kind} />
@@ -45,14 +46,13 @@ export default async function CalcPage({ params }) {
             <QuickForm
               form={`Calculator consultation: ${c.nav}`}
               gap="gap-[10px]"
-              fieldClass="h-[50px] w-full bg-[#efefef] px-3 text-[15px] outline-none placeholder:text-[#888796] focus:ring-1 focus:ring-brand"
               fields={[
                 { name: 'name', placeholder: 'Full name', required: true },
                 { name: 'email', type: 'email', placeholder: 'Email', required: true },
                 { name: 'phone', type: 'tel', placeholder: '(555) 555-5555' },
               ]}
               submitLabel="GET A FREE CONSULTATION"
-              submitClass="btn-red h-[50px] w-full text-[13px] font-medium"
+              submitClass="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60 w-full"
             />
           </div>
         </aside>

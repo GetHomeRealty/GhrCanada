@@ -1,11 +1,12 @@
 import Landing from '@/components/Landing';
 import LandingForm from '@/components/LandingForm';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
+export const generateMetadata = withKeywords('foreclosure', {
   title: { absolute: 'Foreclosure Homes in Mississauga | Expert Real Estate Services Get Home Realty' },
   description: 'Find foreclosure homes and investment opportunities in Mississauga with Get Home Realty. Our expert real estate services help you navigate the foreclosure market.',
   alternates: { canonical: '/foreclosure' },
-};
+});
 
 // Same full-screen "Just Listed" alert screen as the current site.
 export default function JustListed() {

@@ -2,19 +2,23 @@ import { notFound } from 'next/navigation';
 import QuickForm from '@/components/QuickForm';
 import Bg from '@/components/Bg';
 import { socialIcons } from '@/components/Icons';
-import { team, getMember, agentSocial } from '@/lib/content';
+import { getTeam, getMember, agentSocial } from '@/lib/content';
 import { media } from '@/lib/media';
+import { keywordsFor, JsonLd, breadcrumbLd } from '@/lib/seo';
+import { siteDefaults } from '@/lib/site';
 
-export const generateStaticParams = () => team.map((m) => ({ slug: m.slug }));
-export const dynamicParams = false;
+export const generateStaticParams = () => getTeam().map((m) => ({ slug: m.slug }));
+export const dynamicParams = true; // agents added in the admin render on first visit
 
 export async function generateMetadata({ params }) {
   const m = getMember((await params).slug);
   if (!m) return { title: 'Agent not found' };
   return {
-    title: { absolute: m.name },
+    title: `${m.name} | Real Estate Agent`,
     description: `${m.name}, ${m.role} at Get Home Realty. ${m.bio[1]?.slice(0, 120) || ''}`,
+    keywords: keywordsFor('team', [`${m.name}`, `${m.name} realtor`, `${m.name} Get Home Realty`, `${m.role} Mississauga`]),
     alternates: { canonical: `/profile/${m.slug}` },
+    openGraph: { type: 'profile', title: `${m.name}, ${m.role}`, ...(media(`team-${m.slug}`) ? { images: [{ url: media(`team-${m.slug}`), alt: m.name }] } : {}) },
   };
 }
 
@@ -23,8 +27,24 @@ export default async function Profile({ params }) {
   if (!m) notFound();
   const photo = media(`team-${m.slug}`);
   const info = 'text-[11px] uppercase text-[#8a8a8a]';
+  const url = siteDefaults.url;
   return (
     <>
+      <JsonLd data={[
+        {
+          '@context': 'https://schema.org',
+          '@type': 'RealEstateAgent',
+          name: m.name,
+          jobTitle: m.role,
+          url: `${url}/profile/${m.slug}`,
+          ...(photo ? { image: `${url}${photo}` } : {}),
+          ...(m.phone ? { telephone: m.phone } : {}),
+          ...(m.email ? { email: m.email } : {}),
+          parentOrganization: { '@id': `${url}/#organization` },
+          areaServed: 'Greater Toronto Area',
+        },
+        breadcrumbLd(url, [['Our Team', '/our-team'], [m.name, `/profile/${m.slug}`]]),
+      ]} />
       <div className="relative h-[180px] overflow-hidden sm:h-auto sm:aspect-[1905/445]">
         <Bg src={media('profile-banner')} fallback="from-[#1d3a4a] via-[#0f2230] to-[#060d14]" />
       </div>
@@ -49,11 +69,11 @@ export default async function Profile({ params }) {
           <ul className="flex flex-wrap items-center gap-y-3 py-2 text-[15px] text-ink">
             <li className="pr-5">
               <p className={info}>Call</p>
-              <a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="hover:text-brand">{m.phone}</a>
+              <a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="inline-block py-1.5 hover:text-brand">{m.phone}</a>
             </li>
             <li className="border-l border-ink/30 px-5">
               <p className={info}>Email</p>
-              <a href={`mailto:${m.email}`} className="hover:text-brand">{m.email}</a>
+              <a href={`mailto:${m.email}`} className="inline-block py-1.5 hover:text-brand">{m.email}</a>
             </li>
             <li className="border-l border-ink/30 px-5">
               <p className={info}>Follow me</p>
@@ -74,7 +94,6 @@ export default async function Profile({ params }) {
             form={`Agent contact: ${m.name}`}
             project={m.name}
             cols={2}
-            fieldClass="h-[50px] w-full rounded-[3px] border border-[#ced4da] bg-white px-3 text-base outline-none focus:border-brand"
             fields={[
               { name: 'name', placeholder: 'Your name*', required: true, wrapClass: 'sm:col-start-1' },
               { name: 'phone', type: 'tel', placeholder: '(555)-555-5555', wrapClass: 'sm:col-start-1' },
@@ -86,7 +105,7 @@ export default async function Profile({ params }) {
             iamClass="order-first"
             consent
             submitLabel="SUBMIT"
-            submitClass="btn-red h-[50px] w-[194px] rounded-[3px] text-[15px] font-semibold"
+            submitClass="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
           />
         </div>
       </div>

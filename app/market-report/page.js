@@ -1,11 +1,12 @@
 import Landing from '@/components/Landing';
 import LandingForm from '@/components/LandingForm';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
+export const generateMetadata = withKeywords('report', {
   title: { absolute: 'Ontario Real Estate Market Report | Insights & Trends | Get Home Realty' },
   description: 'Stay informed about the latest trends and insights in the Ontario real estate market with Get Home Realty. Our comprehensive market reports provide valuable data.',
   alternates: { canonical: '/market-report' },
-};
+});
 
 // Same full-screen "Real Estate Guides" request screen as the current site.
 export default function MarketReport() {

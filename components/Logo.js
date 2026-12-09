@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { site } from '@/lib/site';
+import { getSite } from '@/lib/content';
 import { media, mediaSize } from '@/lib/media';
 
 // Uses public/images/logo.(png|webp|jpg) when present; otherwise a drawn
 // version in the same style (red lettering with the umbrella over the "H").
 export function LogoMark({ light = false, size = 'md' }) {
+  const site = getSite();
   // logo-light is the same artwork with white lettering, for dark backgrounds.
   const src = (light && media('logo-light')) || media('logo');
   const big = size === 'lg';
@@ -31,6 +32,7 @@ export function LogoMark({ light = false, size = 'md' }) {
 }
 
 export default function Logo(props) {
+  const site = getSite();
   return (
     <Link href="/" className={`flex items-center ${media('logo') ? '' : 'pt-5'}`} aria-label={`${site.name} home`}>
       <LogoMark {...props} />

@@ -1,12 +1,13 @@
 import PageBanner from '@/components/PageBanner';
 import QuickForm from '@/components/QuickForm';
 import { media, mediaSize } from '@/lib/media';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Join Us' },
+export const generateMetadata = withKeywords('join', {
+  title: 'Join Us',
   description: 'Join the Get Home Realty team: personalized mentoring, sales training, competitive commission, in-house mortgage and lawyer services, lead generation and admin support.',
   alternates: { canonical: '/join-now' },
-};
+});
 
 // Line icons standing in for the current site's PNG icons. To use the
 // originals, save them as public/images/join-<key>.png (e.g. join-mentoring.png).
@@ -41,10 +42,10 @@ function Icon({ k }) {
   const src = media(`join-${k}`);
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" {...mediaSize(src)} className="mx-auto h-[91px] w-auto" />;
+    return <img src={src} alt="" {...mediaSize(src)} className="h-9 w-auto" />;
   }
   return (
-    <svg viewBox="0 0 24 24" className="mx-auto h-[91px] w-[91px] p-3 text-ink" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-7 w-7 text-brand" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={paths[k]} />
     </svg>
   );
@@ -53,39 +54,41 @@ function Icon({ k }) {
 export default function Join() {
   return (
     <>
-      <PageBanner title="JOIN THE “GET HOME REALTY” TEAM TODAY!" />
-      <div className="wrap grid gap-6 py-[50px] lg:grid-cols-[1fr_431px]">
+      <PageBanner kicker="Join us" title="Join the Get Home Realty team today" image="/images/profile-banner.webp" position="50% 50%" />
+      <div className="mx-auto grid w-full max-w-[1400px] gap-10 px-5 py-14 md:px-10 md:py-16 lg:grid-cols-[1fr_420px]">
         <div className="lg:max-w-[885px]">
-          <div className="text-base leading-6 text-black">
+          <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-muted">Why agents choose us</p>
+          <h2 className="mb-5 mt-3 font-modern text-[clamp(1.8rem,3vw,2.6rem)] font-light leading-[1.1] tracking-tight text-[#111]">Everything you need to grow your business</h2>
+          <div className="text-[16px] leading-7 text-ink/80">
             <p className="mb-4">If you&apos;re ready to experience the Get Home Realty difference and embark on a rewarding real estate journey, we invite you to join our team. Whether you&apos;re a seasoned professional or just starting your career, we offer the resources, support, and opportunities you need to thrive in this dynamic industry.</p>
             <p className="mb-4">Where tradition meets innovation, and dreams find their home. Let us be your trusted partner in achieving your real estate aspirations.</p>
           </div>
-          <ul className="mt-[30px] grid gap-x-6 gap-y-[30px] sm:grid-cols-2">
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
             {blocks.map(([k, title, paras, list]) => (
-              <li key={k} className="bg-[#f7f7f5] px-6 py-[30px] text-base leading-6 text-black sm:px-[50px]">
-                <Icon k={k} />
-                <h2 className="mb-2 mt-[45px] text-xl font-medium leading-6">{title}</h2>
+              <li key={k} className="rounded-2xl border border-[#111]/10 bg-white p-7 text-[15px] leading-6 text-ink/75 transition hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f4f2ee]"><Icon k={k} /></span>
+                <h3 className="mb-2 mt-5 font-modern text-[21px] font-normal leading-snug tracking-tight text-[#111]">{title}</h3>
                 {paras?.map((p) => <p key={p} className="mb-4">{p}</p>)}
-                {list && <ul className="mb-4 list-disc pl-5">{list.map((x) => <li key={x}>{x}</li>)}</ul>}
+                {list && <ul className="mb-1 space-y-1.5">{list.map((x) => <li key={x} className="flex gap-2.5 before:mt-[9px] before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand before:content-['']">{x}</li>)}</ul>}
               </li>
             ))}
           </ul>
         </div>
-        <aside className="h-fit bg-white p-[30px] shadow-[0_0_15px_rgba(0,0,0,0.12)] lg:sticky lg:top-[150px]">
-          <h2 className="font-serif text-[27px] font-medium leading-8 text-black">Get Started Today!</h2>
-          <p className="mb-[15px] mt-2 text-lg text-black">Talk to Our Agent Success Team</p>
+        <aside className="h-fit rounded-2xl border border-[#111]/10 bg-white p-7 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.25)] lg:sticky lg:top-[150px]">
+          <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-brand">Get started today</p>
+          <h2 className="mt-2 font-modern text-[28px] font-light leading-tight tracking-tight text-[#111]">Talk to our Agent Success Team</h2>
+          <p className="mb-6 mt-2 text-[14px] text-muted">Tell us a little about you and we will be in touch.</p>
           <QuickForm
             form="Join us (agent recruiting)"
-            fieldClass="h-[54px] w-full rounded-[5px] border border-[#d5d5d5] bg-white px-3 text-base outline-none focus:border-brand"
+            cols={2}
             fields={[
               { name: 'first_name', placeholder: 'First name', required: true },
               { name: 'last_name', placeholder: 'Last name' },
-              { name: 'email', type: 'email', placeholder: 'Email', required: true },
-              { name: 'phone', type: 'tel', placeholder: '(555) 555-5555' },
-              { name: 'message', type: 'textarea', placeholder: 'Message', rows: 3, className: '!h-[100px]' },
+              { name: 'email', type: 'email', placeholder: 'Email', required: true, span: 2 },
+              { name: 'phone', type: 'tel', placeholder: '(555) 555-5555', span: 2 },
+              { name: 'message', type: 'textarea', placeholder: 'Message', rows: 3, className: '!h-[110px]', span: 2 },
             ]}
-            submitLabel="SUBMIT"
-            submitClass="h-[54px] w-full rounded-[5px] bg-brand-dark text-[17px] font-medium text-white hover:bg-brand"
+            submitLabel="Send"
           />
         </aside>
       </div>

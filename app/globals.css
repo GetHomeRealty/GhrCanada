@@ -9,9 +9,14 @@
   --color-ink: #17181c;
   --color-muted: #5d6170;
   --color-soft: #f5f5f7;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-head: var(--font-montserrat), system-ui, sans-serif;
-  --font-display: var(--font-oswald), Impact, sans-serif;
+  /* One typeface across the site: Inter Tight. Montserrat (font-brand) is kept
+     only for the big "GET HOME" word in the hero, to match the logo lettering. */
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+  --font-brand: var(--font-montserrat), system-ui, sans-serif;
+  /* Homepage (modern layout): light, tight headings. */
+  --font-modern: var(--font-inter-tight), system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -34,14 +39,14 @@ body { @apply bg-white text-ink antialiased; }
 /* Guides, blog posts and legal text copied from the current site. */
 .rich { @apply text-base leading-[30px] text-[#212529]; }
 .rich p { @apply mb-4; }
-.rich h1, .rich h2 { @apply mb-2 mt-6 text-[2rem] font-medium leading-tight; }
-.rich h3 { @apply mb-2 mt-5 text-[1.75rem] font-medium leading-tight; }
-.rich h4 { @apply mb-2 mt-4 text-2xl font-medium leading-[28.8px]; }
+.rich h1, .rich h2 { @apply mb-3 mt-8 font-modern text-[2rem] font-light leading-tight tracking-tight text-[#111]; }
+.rich h3 { @apply mb-2 mt-6 font-modern text-[1.6rem] font-normal leading-tight tracking-tight text-[#111]; }
+.rich h4 { @apply mb-2 mt-5 font-modern text-[1.35rem] font-medium leading-snug tracking-tight text-[#111]; }
 .rich h5 { @apply mb-2 mt-4 text-xl font-medium; }
 .rich ul { @apply mb-4 list-disc pl-8; }
 .rich ol { @apply mb-4 list-decimal pl-8; }
 .rich li { @apply mb-1; }
-.rich a { @apply text-brand hover:underline; }
+.rich a { @apply text-brand hover:underline; padding-block: .4em; overflow-wrap: anywhere; } /* taller tap area without changing line spacing */
 .rich strong { @apply font-bold; }
 .rich > :first-child { @apply mt-0; }
 .rich-legal h1, .rich-legal h2 { @apply mt-2 text-[calc(1.325rem+.9vw)] xl:text-[2rem]; }
@@ -69,3 +74,59 @@ body { @apply bg-white text-ink antialiased; }
 
 
 
+
+/* Homepage build hero: people who prefer less motion see the finished house. */
+@media (prefers-reduced-motion: reduce) {
+  .build-hero { --p: 1 !important; }
+  .build-hero [data-cta] { pointer-events: auto !important; }
+}
+
+/* Homepage intro: the logo fades in over the sky, then the page shows.
+   IntroDone adds .intro-seen afterwards, so it doesn't replay within the visit. */
+.intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none;
+  background: linear-gradient(#a9cdea, #eef5fa); animation: intro-out .6s ease 1.15s forwards; }
+.intro-word { animation: intro-in 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes intro-in { from { opacity: 0; letter-spacing: .35em; filter: blur(10px); } to { opacity: 1; letter-spacing: -.03em; filter: blur(0); } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+.intro-seen .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* Inner-page banners: the photo settles in with a slow zoom. */
+@keyframes banner-zoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.banner-zoom { transform: scale(1.02); }
+@media (prefers-reduced-motion: no-preference) { .banner-zoom { animation: banner-zoom 14s cubic-bezier(.2,.6,.2,1) both; } }
+
+/* Home video hero (components/home/VideoHero.js): served finished, switched to "play" before paint */
+.vh .vh-start, .vh .vh-video, .vh .vh-caps { opacity: 0; }
+.vh .vh-end { transition: opacity .9s ease; }
+.vh[data-phase='play'] .vh-start, .vh[data-phase='play'] .vh-video, .vh[data-phase='play'] .vh-caps { opacity: 1; }
+.vh[data-phase='play'] .vh-endimg, .vh[data-phase='play'] .vh-end { opacity: 0; pointer-events: none; }
+.vh[data-phase='done'] .vh-video { opacity: 1; }
+
+/* Desktop: when the film ends, ease the final shot right so the house clears the left-hand text. */
+@media (min-width: 768px) {
+  .vh .vh-video, .vh .vh-endimg { transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .vh .vh-endimg, .vh[data-phase='done'] .vh-video {
+    transform: translateX(17%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .vh .vh-video, .vh .vh-endimg { transition: none; } }
+
+/* Home reviews: two rows of cards drifting sideways, pause on hover */
+@keyframes rv-marquee { to { transform: translateX(-50%); } }
+.rv-track { width: max-content; animation: rv-marquee 90s linear infinite; }
+.rv-rev .rv-track { animation-direction: reverse; animation-duration: 105s; }
+.rv-row:hover .rv-track, .rv-row:focus-within .rv-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-track { animation: none; }
+  .rv-row { overflow-x: auto; }
+}
+
+/* Keyboard users: a clear red ring on whatever has focus (mouse clicks don't show it). */
+:where(a, button, summary, input[type='radio'], input[type='checkbox'], [tabindex]):focus-visible {
+  outline: 2px solid #d2161e;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

@@ -1,20 +1,22 @@
 import PageBanner from '@/components/PageBanner';
 import Pager, { pageOf } from '@/components/Pager';
-import { videos } from '@/lib/content';
+import { getVideos } from '@/lib/content';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Featured Videos' },
+export const generateMetadata = withKeywords('videos', {
+  title: 'Featured Videos',
   description: 'Real estate tips, market updates and home tours from the Get Home Realty YouTube channel.',
   alternates: { canonical: '/featured-videos' },
-};
+});
 
 const PER = 10;
 
 export default async function Videos({ searchParams }) {
+  const videos = getVideos();
   const { page, pages, start } = pageOf(await searchParams, videos.length, PER);
   return (
     <>
-      <PageBanner title="Featured Videos" />
+      <PageBanner kicker="Watch" title="Featured videos" image="/images/landing-exclusive.webp" position="50% 40%" />
       <div className="wrap pb-[50px] pt-10">
         <div className="grid gap-x-6 gap-y-6 md:grid-cols-2">
           {videos.slice(start, start + PER).map((v) => (

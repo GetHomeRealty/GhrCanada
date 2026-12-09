@@ -3,12 +3,13 @@ import QuickForm from '@/components/QuickForm';
 import NumbersSpeak from '@/components/NumbersSpeak';
 import Bg from '@/components/Bg';
 import { media } from '@/lib/media';
+import { withKeywords } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Franchise' },
+export const generateMetadata = withKeywords('franchise', {
+  title: 'Franchise',
   description: 'Own a GET HOME REALTY real estate franchise: proven business model, comprehensive support, brand recognition and innovative technology.',
   alternates: { canonical: '/franchise' },
-};
+});
 
 const why = [
   ['Proven Success:', 'With years of experience and a solid reputation in the real estate market, GET HOME REALTY has established itself as a trusted brokerage firm. Joining our franchise network means stepping into a proven business model backed by a successful track record.'],
@@ -25,7 +26,7 @@ const H = ({ children }) => <h2 className="mb-[15px] mt-6 text-[19px] font-semib
 export default function Franchise() {
   return (
     <>
-      <PageBanner capitalize lines={['Are you driven by the spirit of Entrepreneurship?', 'Seize the opportunity to own your very own GET HOME REALTY Real Estate franchise today']} />
+      <PageBanner kicker="Franchise" image="/images/franchise.webp" position="50% 40%" capitalize lines={['Are you driven by the spirit of Entrepreneurship?', 'Seize the opportunity to own your very own GET HOME REALTY Real Estate franchise today']} />
       <div className="wrap pb-[50px] pt-[50px]">
         <div className="grid gap-6 lg:grid-cols-[1fr_431px]">
           <div className="text-base leading-[30px] text-[#212529] lg:max-w-[885px]">

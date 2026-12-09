@@ -7,6 +7,10 @@ import { sendLead } from '@/lib/lead-client';
 // name / email / phone / message go to the CRM as-is; any other field is
 // added to the message as "Label: value".
 //
+// Homepage form style: rounded warm fields and a red pill button (the defaults).
+export const formField = 'h-12 w-full rounded-full border border-transparent bg-[#f4f2ee] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white';
+export const formSubmit = 'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60';
+
 // field: { name, placeholder, type, options, span (1-3 grid columns), rows, required }
 export default function QuickForm({
   form,
@@ -14,13 +18,13 @@ export default function QuickForm({
   fields,
   cols = 1,
   gap = 'gap-[15px]',
-  fieldClass = 'field',
+  fieldClass = formField,
   iam,
   iamLabel = 'I am a',
   iamClass = '',
   consent = false,
   submitLabel = 'Submit',
-  submitClass = 'btn-red h-[47px] w-full text-[17px] font-medium',
+  submitClass = `${formSubmit} w-full`,
   submitWrap = '',
   defaultMessage = '',
   onAddress,
@@ -79,7 +83,7 @@ export default function QuickForm({
         return (
           <div key={f.name} className={`${span[f.span || 1]} ${f.wrapClass || ''}`}>
             {f.type === 'textarea' ? (
-              <textarea {...common} rows={f.rows || 4} placeholder={f.placeholder} defaultValue={f.name === 'message' ? defaultMessage : undefined} className={`${cls} h-auto py-2`} />
+              <textarea {...common} rows={f.rows || 4} placeholder={f.placeholder} defaultValue={f.name === 'message' ? defaultMessage : undefined} className={`${cls.replace('rounded-full', 'rounded-3xl')} h-auto py-3`} />
             ) : f.type === 'select' ? (
               <select {...common} defaultValue="">
                 <option value="" disabled>{f.placeholder}</option>

@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { nav, site } from '@/lib/site';
+import { nav } from '@/lib/site';
+import { useSite } from '@/components/SiteProvider';
 import { Phone, Mail, Chevron, Arrow, socialIcons, menuIcons } from './Icons';
 
 // Internal links use next/link; external ones open in a new tab.
@@ -19,6 +20,7 @@ function MenuLink({ l, className, onClick }) {
 // Same layout as the current site: logo on the left; social icons, phone,
 // email and LOG IN on the top row; the menu on the row below.
 export default function Header({ logo }) {
+  const site = useSite();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)]">

@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import SimpleLeadPage from '@/components/SimpleLeadPage';
+import { withKeywords } from '@/lib/seo';
 
 // Same address, title and description as the current site's sign-up page.
-export const metadata = {
-  title: { absolute: 'Registration' },
+export const generateMetadata = withKeywords('sold', {
+  title: 'Registration',
   description: 'Register to see sold properties',
   alternates: { canonical: '/registration' },
-};
+});
 
 // Sign-up without a password for now: the details go to the CRM as a lead.
 // Online sign-in (needed to show sold prices on the site) comes with the PropTx feed.

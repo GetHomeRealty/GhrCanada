@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import Bg from '../Bg';
 import { Avatar } from '../Cards';
-import { team, agentSocial } from '@/lib/content';
+import { getTeam, agentSocial } from '@/lib/content';
 import { media } from '@/lib/media';
 import { socialIcons } from '../Icons';
 
 // Black "Our Team" band (homepage and Contact page): first four agents.
 export default function TeamSection({ className = 'pb-[150px] pt-[50px]' }) {
+  const team = getTeam();
   return (
     <section className={`relative overflow-hidden bg-[#131212] text-white ${className}`}>
       <div className="absolute inset-y-0 left-0 w-[40%]">

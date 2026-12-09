@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const l = await getListing((await params).slug);
   if (!l) return { title: 'Listing not found' };
   return {
-    title: { absolute: `${l.address} | ${l.price}` },
+    title: `${l.address} | ${l.price}`,
     description: `Address:${l.street} | Beds:${l.beds} | Bath:${l.baths} | ${l.style} ${l.transaction === 'Lease' ? 'for rent' : 'for sale'} in ${l.city}. MLS® ${l.mls}.`,
     alternates: { canonical: `/property-details/${l.slug}` },
   };

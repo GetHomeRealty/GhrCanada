@@ -1,7 +1,7 @@
 import QuickForm from './QuickForm';
 
 // Right-hand enquiry box used on guides, listings and project pages.
-export default function SideForm({ title = 'Contact Us', form, project, defaultMessage, submitLabel = 'Submit', className = 'p-[30px] shadow-[0_0_10px_rgba(0,0,0,0.1)]', titleClass = 'text-xl font-semibold leading-6 text-[#4b5a6a]' }) {
+export default function SideForm({ title = 'Contact Us', form, project, defaultMessage, submitLabel = 'Submit', className = 'rounded-2xl border border-[#111]/10 bg-white p-7 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.18)]', titleClass = 'font-modern text-[26px] font-light tracking-tight text-[#111]', fieldClass = 'h-12 w-full rounded-3xl border border-transparent bg-[#f4f2ee] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white', submitClass = 'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand w-full px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60' }) {
   return (
     <div className={className}>
       <h2 className={`mb-[15px] ${titleClass}`}>{title}</h2>
@@ -16,6 +16,8 @@ export default function SideForm({ title = 'Contact Us', form, project, defaultM
           { name: 'message', type: 'textarea', placeholder: 'Message', rows: 4, className: '!h-[108px]' },
         ]}
         submitLabel={submitLabel}
+        fieldClass={fieldClass}
+        submitClass={submitClass}
       />
     </div>
   );

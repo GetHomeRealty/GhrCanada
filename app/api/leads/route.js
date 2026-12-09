@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
 import { sendLeadToCrm } from '@/lib/crm';
+import { saveLead, markLeadCrm } from '@/lib/leads';
 
 const clean = (v, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : undefined) || undefined;
 
@@ -60,7 +61,17 @@ export async function POST(req) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }
 
+  // Keep a copy in the site's own database (admin > Leads) before sending it to the CRM,
+  // so a lead is never lost if the CRM is down.
+  try {
+    saveLead(lead);
+  } catch (e) {
+    console.error('[leads] could not save lead locally:', e.message);
+  }
   const r = await sendLeadToCrm(lead);
+  try {
+    markLeadCrm(lead.submission_id, !r.ok ? 'failed' : r.forwarded === false ? 'not configured' : 'sent');
+  } catch { /* already logged above */ }
   if (!r.ok) return NextResponse.json({ error: 'We could not send your message. Please call us instead.' }, { status: 502 });
   return NextResponse.json({ ok: true });
 }

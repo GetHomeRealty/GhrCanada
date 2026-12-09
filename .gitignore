@@ -15,3 +15,6 @@ media-backup
 
 # Secrets kept as text files
 CRM INBOUND KEY.txt
+
+# Admin database and uploaded photos (back this folder up; never commit it)
+.data
