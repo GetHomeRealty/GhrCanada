@@ -18,7 +18,6 @@ export const WhatsApp = (p) => <S {...p}><path d="M12 2a10 10 0 0 0-8.6 15.1L2 2
 export const Facebook = (p) => <S {...p}><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.7 10 6.4V8H8v3h2v11h4V11h2.7l.3-3z" /></S>;
 export const Instagram = (p) => <S {...p} fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></S>;
 export const LinkedIn = (p) => <S {...p}><path d="M4 9h3.6v12H4zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM9.8 9h3.4v1.7h.1A3.8 3.8 0 0 1 16.7 9c3.6 0 4.3 2.4 4.3 5.4V21h-3.6v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H9.8z" /></S>;
-export const TikTok = (p) => <S {...p}><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6A8 8 0 0 0 21 10V6.6A4.6 4.6 0 0 1 16.6 2Z" /></S>;
 export const YouTube = (p) => <S {...p}><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3z" /></S>;
 
 // Icons for the Visitor's Tools menu (lib/site.js `icon`).
@@ -29,4 +28,4 @@ export const News = (p) => <S {...p}><path d="M4 4h13v14a1 1 0 0 0 2 0V8h2v10a3 
 export const School = (p) => <S {...p}><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" /></S>;
 export const menuIcons = { bell: Bell, pin: Pin, tag: Tag, key: Key, chart: Chart, news: News, school: School };
 
-export const socialIcons = { facebook: Facebook, instagram: Instagram, linkedin: LinkedIn, tiktok: TikTok, youtube: YouTube };
+export const socialIcons = { facebook: Facebook, instagram: Instagram, linkedin: LinkedIn, youtube: YouTube };

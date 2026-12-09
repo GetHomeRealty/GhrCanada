@@ -41,16 +41,16 @@ function Newsletter() {
 }
 
 const colTitles = ['Cities', 'Calculators', 'Property Types'];
-const socialNames = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
+const socialNames = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', youtube: 'YouTube' };
 
 // Same arrangement as the current site. Tile row: Instagram, LinkedIn, photo,
-// Facebook, photo, TikTok, YouTube, sitting half over the black band.
+// Facebook, photo, YouTube (no TikTok), sitting half over the black band.
 // Below it: logo | newsletter on the first row, contact | three link columns on the second.
 export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
-  const row = ['instagram', 'linkedin', socialPhotos[0] ?? 'photo', 'facebook', socialPhotos[1] ?? 'photo', 'tiktok', 'youtube'];
+  const row = ['instagram', 'linkedin', socialPhotos[0] ?? 'photo', 'facebook', socialPhotos[1] ?? 'photo', 'youtube'];
   return (
     <footer className="mt-[90px]">
-      <ul className="relative z-10 -mb-[9vw] grid grid-cols-5 px-3 md:-mb-[6vw] md:grid-cols-7">
+      <ul className="relative z-10 -mb-[11vw] grid grid-cols-4 px-3 md:-mb-[7.4vw] md:grid-cols-6">
         {row.map((t, i) => {
           if (!(t in site.social)) {
             return (
@@ -74,7 +74,7 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
         })}
       </ul>
       <div className="bg-gradient-to-b from-black via-[#0b0c0f] to-coal text-white">
-        <div className="mx-auto max-w-[1320px] px-6 pb-10 pt-[calc(9vw+2rem)] md:pt-[calc(6vw+3.6rem)]">
+        <div className="mx-auto max-w-[1320px] px-6 pb-10 pt-[calc(11vw+2rem)] md:pt-[calc(7.4vw+3.6rem)]">
           {/* Newsletter panel */}
           <div className="grid items-center gap-x-10 gap-y-6 rounded-xl border border-white/10 bg-white/[0.04] p-6 lg:grid-cols-[1fr_2fr] lg:p-8">
             <div>
@@ -95,7 +95,7 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
                 <li><a href={`mailto:${site.email}`} className="group/c flex items-center gap-3 font-semibold hover:text-brand"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand transition group-hover/c:bg-brand group-hover/c:text-white"><Mail className="h-4 w-4" /></span>{site.emailLabel}</a></li>
               </ul>
               <div className="mt-6 flex gap-2.5">
-                {['facebook', 'linkedin', 'instagram', 'tiktok', 'youtube'].map((k) => {
+                {['facebook', 'linkedin', 'instagram', 'youtube'].map((k) => {
                   const I = socialIcons[k];
                   return <a key={k} href={site.social[k]} target="_blank" rel="noopener" aria-label={socialNames[k]} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand"><I className="h-4 w-4" /></a>;
                 })}
