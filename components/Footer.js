@@ -80,7 +80,8 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
               <Link href="/terms-and-conditions" className="hover:underline">Terms of Service</Link><span>|</span>
               <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link><span>|</span>
               <Link href="/cookie-policy" className="hover:underline">Cookie Policy</Link><span>|</span>
-              <a href={site.crmLogin} className="hover:underline">CRM Login</a>
+              <a href={site.crmLogin} className="hover:underline">CRM Login</a><span>|</span>
+              <a href="/admin" rel="nofollow" className="hover:underline">Manage Website</a>
             </p>
             <p>©{new Date().getFullYear()} www.gethomerealty.ca. All rights reserved</p>
           </div>
