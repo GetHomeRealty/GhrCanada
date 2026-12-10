@@ -5,24 +5,30 @@ import { Pin, Bed, Area, socialIcons } from '@/components/Icons';
 import { getPrecon, getPreconProject, getSite } from '@/lib/content';
 import { money } from '@/lib/format';
 import { media } from '@/lib/media';
-import { keywordsFor, JsonLd, breadcrumbLd } from '@/lib/seo';
+import { keywordsFor, JsonLd, breadcrumbLd, clipText, fitsWithBrand } from '@/lib/seo';
 import { siteDefaults } from '@/lib/site';
 
 export const generateStaticParams = () => getPrecon().map((p) => ({ slug: p.slug }));
 export const dynamicParams = true; // projects added in the admin render on first visit
 
-const twins = (p) => getPrecon().filter((o) => o.slug !== p.slug && o.name === p.name && o.area === p.area);
-const clip = (t, max = 160) => (t.length <= max ? t : `${t.slice(0, t.lastIndexOf(' ', max - 1))}…`);
+const twins = (p) => getPrecon().filter((o) => o.slug !== p.slug && o.name === p.name && o.city === p.city);
+const cleanName = (n) => String(n || '').trim().replace(/\.+$/, '');
+// "Single Family Home" -> "single family homes", "Townhouse" -> "townhomes", "Condo / Apt" -> "condos"
+const homesOf = (type) => ({ 'single family home': 'single family homes', townhouse: 'townhomes', 'condo / apt': 'condos' })[String(type || '').toLowerCase()] || `${String(type || 'new').toLowerCase()} homes`;
 
 export async function generateMetadata({ params }) {
   const p = getPreconProject((await params).slug);
   if (!p) return { title: 'Project not found' };
   return {
-    // Projects that share a name and street (e.g. townhouses and detached homes in one
-    // community) get the home type, then the project code, so every title is different.
-    title: `${p.name}${twins(p).length ? ` ${twins(p).some((o) => o.type === p.type) ? `${p.type} ${p.code.toUpperCase()}` : p.type}` : ''} | ${p.area}`,
-    // Kept under about 160 characters so search results show it in full.
-    description: clip(`${p.name} by ${p.builder} in ${p.city}: ${p.type.toLowerCase()} homes, ${p.rooms} bedrooms, from ${money(p.from)}. Floor plans and pricing.`),
+    // "Project, City". Projects that share a name and city (e.g. townhouses and detached
+    // homes in one community) get the home type, then the project code, so every title is
+    // different. Long titles drop the brand suffix so search results show the project name.
+    title: (() => {
+      const t = `${cleanName(p.name)}${twins(p).length ? ` ${twins(p).some((o) => o.type === p.type) ? `${p.type} ${p.code.toUpperCase()}` : p.type}` : ''}, ${p.city}`;
+      return fitsWithBrand(t) ? t : { absolute: t };
+    })(),
+    // Street included so projects with the same name still read differently.
+    description: clipText(`${cleanName(p.name)} by ${p.builder} at ${p.area}, ${p.city}${twins(p).some((o) => o.type === p.type) ? ` (${p.code.toUpperCase()})` : ''}: ${homesOf(p.type)}, ${p.rooms} bedrooms, from ${money(p.from)}. Floor plans and pricing.`),
     keywords: keywordsFor('precon', [p.name, `${p.name} ${p.city}`, p.builder && `${p.builder} new homes`, `pre-construction ${p.city}`, `new ${String(p.type || 'homes').toLowerCase()} ${p.city}`].filter(Boolean).join(',')),
     alternates: { canonical: `/featured-pre-construction-details/${p.slug}` },
     ...(media(`precon-${p.code}`) ? { openGraph: { images: [{ url: media(`precon-${p.code}`), alt: `${p.name} by ${p.builder}` }] } } : {}),

@@ -3,11 +3,10 @@ import ScrollVar from './ScrollVar';
 import RevealOnView from './RevealOnView';
 import { Arrow, Phone, Mail, Pin, WhatsApp } from '../Icons';
 import { media, video } from '@/lib/media';
-import { getSite, getFullAddress, getTeam, getTestimonials, getVideos, getReviewVideos, agentSocial } from '@/lib/content';
+import { getSite, getFullAddress, getTeam, getTestimonials, getReviewVideos, agentSocial } from '@/lib/content';
 import AgentPhoto from './AgentPhoto';
 import Carousel from './Carousel';
 import ReviewVideoCard from './ReviewVideoCard';
-import VideoCard from './VideoCard';
 import LazyVideo from '../LazyVideo';
 
 // Sections of the modern homepage: light statement blocks, a dark services
@@ -455,15 +454,10 @@ export function Resources() {
   );
 }
 
-// YouTube videos: one large, three smaller beside it. They only load the
-// YouTube player when someone presses play (VideoCard).
-const featuredVideos = () => ['ErtUciG4afs', 'L4H_cvuBkKQ', 'BcREq2qKGOU', 'b7PwzUQTTqg'].map((id) => getVideos().find((v) => v.id === id)).filter(Boolean);
-
-// Client review videos (admin > Review videos). Until some are added, the YouTube
-// "Featured videos" block below is shown instead.
+// Client review videos (admin > Client review videos). Hidden until some are added.
 export function ReviewVideos() {
   const list = getReviewVideos();
-  if (!list.length) return <Videos />;
+  if (!list.length) return null;
   const site = getSite();
   const points = [
     ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75', 'Real clients', 'Families we have helped across the GTA'],
@@ -480,6 +474,7 @@ export function ReviewVideos() {
         <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-relaxed text-muted">Real families sharing the moment they got their keys or sold their home with Get Home Realty.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href="/contact" className={pillRed}>Book a free consultation <Arrow className="h-4 w-4" /></Link>
+          <Link href="/featured-videos" className={`${pill} border border-[#111]/15 bg-white text-[#111] hover:border-brand hover:text-brand`}>All client videos</Link>
           {site.social.instagram && (
             <a href={site.social.instagram} target="_blank" rel="noopener" className={`${pill} border border-[#111]/15 bg-white text-[#111] hover:border-brand hover:text-brand`}>More on Instagram</a>
           )}
@@ -503,30 +498,6 @@ export function ReviewVideos() {
           {list.map((v, i) => <ReviewVideoCard key={i} v={v} />)}
         </Carousel>
       </div>
-    </section>
-  );
-}
-
-export function Videos() {
-  const site = getSite();
-  const [main, ...rest] = featuredVideos();
-  return (
-    <section id="videos" className="scroll-mt-40 bg-[#111] py-16 text-white md:py-24">
-      <SectionHead kicker="Watch & learn" title="Featured videos" href="/featured-videos" linkLabel="All videos" dark />
-      <div className={`${wrap} grid gap-8 lg:grid-cols-[1.7fr_1fr]`}>
-        <VideoCard id={main.id} title={main.title} big />
-        <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
-          {rest.map((v) => (
-            <div key={v.id} className="lg:grid lg:grid-cols-[180px_1fr] lg:items-center lg:gap-4 [&_figcaption]:lg:mt-0 [&_figure]:contents">
-              <VideoCard id={v.id} title={v.title} />
-            </div>
-          ))}
-        </div>
-      </div>
-      <p className={`${wrap} mt-10 text-[14px] text-white/60`}>
-        More tips and market updates on our{' '}
-        <a href={site.social.youtube} target="_blank" rel="noopener" className="font-medium text-white underline-offset-4 hover:text-brand hover:underline">YouTube channel</a>.
-      </p>
     </section>
   );
 }

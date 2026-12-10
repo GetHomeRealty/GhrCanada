@@ -4,7 +4,7 @@ import Bg from '@/components/Bg';
 import { socialIcons } from '@/components/Icons';
 import { getTeam, getMember, agentSocial } from '@/lib/content';
 import { media } from '@/lib/media';
-import { keywordsFor, JsonLd, breadcrumbLd } from '@/lib/seo';
+import { keywordsFor, JsonLd, breadcrumbLd, clipText, fitsWithBrand } from '@/lib/seo';
 import { siteDefaults } from '@/lib/site';
 
 export const generateStaticParams = () => getTeam().map((m) => ({ slug: m.slug }));
@@ -14,8 +14,12 @@ export async function generateMetadata({ params }) {
   const m = getMember((await params).slug);
   if (!m) return { title: 'Agent not found' };
   return {
-    title: `${m.name} | Real Estate Agent`,
-    description: `${m.name}, ${m.role} at Get Home Realty. ${m.bio[1]?.slice(0, 120) || ''}`,
+    title: fitsWithBrand(`${m.name} | Real Estate Agent`) ? `${m.name} | Real Estate Agent` : `${m.name} | Realtor`,
+    // Full sentences up to about 158 characters; short bios get a closing line.
+    description: (() => {
+      const d = `${m.name}, ${m.role} at Get Home Realty. ${m.bio[1] || m.bio[0] || ''}`.trim();
+      return clipText(d.length < 110 ? `${d} Buy, sell or invest across the GTA with Get Home Realty.` : d);
+    })(),
     keywords: keywordsFor('team', [`${m.name}`, `${m.name} realtor`, `${m.name} Get Home Realty`, `${m.role} Mississauga`]),
     alternates: { canonical: `/profile/${m.slug}` },
     openGraph: { type: 'profile', title: `${m.name}, ${m.role}`, ...(media(`team-${m.slug}`) ? { images: [{ url: media(`team-${m.slug}`), alt: m.name }] } : {}) },

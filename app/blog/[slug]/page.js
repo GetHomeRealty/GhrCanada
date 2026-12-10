@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import PageBanner from '@/components/PageBanner';
 import SideForm from '@/components/SideForm';
 import { getPosts, getPost } from '@/lib/blog';
-import { keywordsFor, JsonLd, breadcrumbLd } from '@/lib/seo';
+import { keywordsFor, JsonLd, breadcrumbLd, clipText } from '@/lib/seo';
 import { siteDefaults } from '@/lib/site';
 
 export const generateStaticParams = () => getPosts().map((p) => ({ slug: p.slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   if (!p) return {};
   return {
     title: { absolute: p.metaTitle || p.title },
-    description: p.description || excerpt(p.html),
+    description: clipText(p.description || excerpt(p.html)),
     keywords: keywordsFor('news', [p.keywords, p.title].filter(Boolean).join(',')),
     alternates: { canonical: `/blog/${p.slug}` },
     // Only set when the post has its own picture; otherwise the site-wide share picture is used.

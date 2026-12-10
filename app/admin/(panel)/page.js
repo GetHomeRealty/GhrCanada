@@ -23,7 +23,7 @@ export default async function Dashboard({ searchParams }) {
   const s = leadStats();
   const recent = findLeads({ limit: 8 }).rows;
   const activity = getDb().prepare('SELECT * FROM activity ORDER BY id DESC LIMIT 10').all();
-  const content = ['team', 'precon', 'testimonials', 'posts', 'videos'].map((k) => [k, collections[k].label, count(k)]);
+  const content = ['team', 'precon', 'testimonials', 'reviewVideos', 'posts'].map((k) => [k, collections[k].label, count(k)]);
   return (
     <>
       <PageHead title={`Welcome${user.name ? `, ${user.name.split(' ')[0]}` : ''}`} sub="What is happening on gethomerealty.ca" />
