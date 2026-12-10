@@ -22,15 +22,15 @@ export default async function Users() {
                   <p className="text-[14px] font-semibold">{u.name || u.email} {u.id === me.id && <span className="font-normal text-[#9a9eab]">(you)</span>}</p>
                   <p className="text-[13px] text-[#6b7080]">{u.email} · last sign-in {u.last_login ? when(u.last_login) : 'never'}</p>
                 </div>
-                <Pill>{u.role}</Pill>
+                <Pill>{u.role === 'designer' ? 'web designer' : u.role}</Pill>
                 {!u.active && <Pill>hidden</Pill>}
               </div>
               {u.id !== me.id && (
                 <div className="flex flex-wrap items-center gap-3">
                   <form action={updateUserAction} className="flex items-center gap-2">
                     <input type="hidden" name="id" value={u.id} />
-                    <select name="role" defaultValue={u.role} className={`${input} h-9 w-[120px] py-1.5`} aria-label="Role">
-                      {Object.keys(ROLES).map((r) => <option key={r} value={r}>{r[0].toUpperCase() + r.slice(1)}</option>)}
+                    <select name="role" defaultValue={u.role} className={`${input} h-9 w-[140px] py-1.5`} aria-label="Role">
+                      {Object.keys(ROLES).map((r) => <option key={r} value={r}>{r === 'designer' ? 'Web designer' : r[0].toUpperCase() + r.slice(1)}</option>)}
                     </select>
                     <select name="active" defaultValue={u.active ? '1' : '0'} className={`${input} h-9 w-[120px] py-1.5`} aria-label="Access">
                       <option value="1">Can sign in</option>

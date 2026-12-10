@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { requireUser } from '@/lib/auth';
+import { requireUser, canSeeLeads } from '@/lib/auth';
 import { leadStats, findLeads } from '@/lib/leads';
 import { count, list } from '@/lib/store';
 import { getDb } from '@/lib/db';
@@ -20,26 +20,28 @@ function Stat({ label, value, href, accent }) {
 export default async function Dashboard({ searchParams }) {
   const user = await requireUser();
   const { denied } = await searchParams;
-  const s = leadStats();
-  const recent = findLeads({ limit: 8 }).rows;
-  const activity = getDb().prepare('SELECT * FROM activity ORDER BY id DESC LIMIT 10').all();
+  // Web designers don't see leads (customer contact details).
+  const leads = canSeeLeads(user);
+  const s = leads ? leadStats() : {};
+  const recent = leads ? findLeads({ limit: 8 }).rows : [];
+  const activity = getDb().prepare(`SELECT * FROM activity ${leads ? '' : "WHERE action NOT LIKE '%lead%' AND IFNULL(user, '') NOT LIKE 'website (%'"} ORDER BY id DESC LIMIT 10`).all();
   const content = ['team', 'precon', 'testimonials', 'reviewVideos', 'posts'].map((k) => [k, collections[k].label, count(k)]);
   return (
     <>
       <PageHead title={`Welcome${user.name ? `, ${user.name.split(' ')[0]}` : ''}`} sub="What is happening on gethomerealty.ca" />
       {denied && <Notice kind="warn">Only admins can open that page.</Notice>}
       {(() => { const n = list('testimonials').filter((t) => t.pending).length; return n > 0 && <Notice kind="warn">{n} new review{n > 1 ? 's' : ''} from the website waiting for approval. <Link className="font-semibold underline" href="/admin/c/testimonials">Review now</Link></Notice>; })()}
-      {s.failed > 0 && <Notice kind="error">{s.failed} lead{s.failed > 1 ? 's' : ''} could not be sent to the CRM. <Link className="font-semibold underline" href="/admin/leads?crm=failed">Review and resend</Link></Notice>}
+      {leads && s.failed > 0 && <Notice kind="error">{s.failed} lead{s.failed > 1 ? 's' : ''} could not be sent to the CRM. <Link className="font-semibold underline" href="/admin/leads?crm=failed">Review and resend</Link></Notice>}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {leads && <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Leads today" value={s.today} href="/admin/leads" accent />
         <Stat label="Last 7 days" value={s.week} href="/admin/leads" />
         <Stat label="New, not handled" value={s.open} href="/admin/leads?status=new" accent={s.open > 0} />
         <Stat label="All leads" value={s.total} href="/admin/leads" />
-      </div>
+      </div>}
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <section className={`${card} overflow-hidden`}>
+      <div className={`grid gap-6 ${leads ? 'xl:grid-cols-[minmax(0,1fr)_340px]' : 'lg:grid-cols-2'}`}>
+        {leads && <section className={`${card} overflow-hidden`}>
           <div className="flex items-center justify-between px-5 py-4">
             <h2 className="text-[16px] font-semibold">Recent leads</h2>
             <Link href="/admin/leads" className="text-[13px] font-medium text-[#d2161e] hover:underline">All leads →</Link>
@@ -61,9 +63,9 @@ export default async function Dashboard({ searchParams }) {
               </tbody>
             </table>
           </div>
-        </section>
+        </section>}
 
-        <div className="space-y-6">
+        <div className={leads ? 'space-y-6' : 'contents'}>
           <section className={`${card} p-5`}>
             <h2 className="mb-3 text-[16px] font-semibold">Website content</h2>
             <ul className="divide-y divide-[#f0f0f3]">

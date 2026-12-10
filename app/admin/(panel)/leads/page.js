@@ -7,7 +7,7 @@ export const metadata = { title: 'Leads' };
 const PER = 50;
 
 export default async function Leads({ searchParams }) {
-  await requireUser();
+  await requireUser('leads');
   const sp = await searchParams;
   const q = sp.q || '';
   const status = sp.status || '';
@@ -22,7 +22,7 @@ export default async function Leads({ searchParams }) {
       <PageHead title="Leads" sub="Every form sent from the website. Each one is also delivered to the CRM.">
         <a href={`/admin/leads/export?${qs({})}`} className={btnLine}>Export CSV</a>
       </PageHead>
-      {sp.deleted && <Notice>Lead deleted.</Notice>}
+      {sp.deleted && <Notice>Lead moved to the trash. <a href="/admin/trash" className="font-semibold underline">Undo in Trash</a></Notice>}
 
       <form className={`${card} mb-4 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_170px_220px_160px_auto]`}>
         <input name="q" defaultValue={q} placeholder="Search name, e-mail, phone, message…" className={input} />

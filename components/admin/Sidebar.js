@@ -13,22 +13,22 @@ const I = {
   videos: 'M23 7l-7 5 7 5zM1 5h15v14H1z',
   reviewVideos: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM10 8l5 3-5 3z',
   pages: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5',
-  neighbourhoods: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   numbers: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   media: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
   settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6',
+  trash: 'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6',
   site: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3',
 };
 const Icon = ({ d }) => (
   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 
-export default function Sidebar({ logo, groups, isAdmin, newLeads, pendingReviews }) {
+export default function Sidebar({ logo, groups, isAdmin, showLeads = true, newLeads, pendingReviews, trashCount }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const active = (href) => (href === '/admin' ? path === '/admin' : path === href || path.startsWith(`${href}/`));
-  const link = (href, label, icon, badge) => (
+  const link = (href, label, icon, badge, count) => (
     <Link
       key={href}
       href={href}
@@ -39,6 +39,7 @@ export default function Sidebar({ logo, groups, isAdmin, newLeads, pendingReview
       <Icon d={I[icon] || I.pages} />
       <span className="flex-1">{label}</span>
       {badge ? <span className="rounded-full bg-[#d2161e] px-1.5 text-[11px] font-semibold leading-5 text-white">{badge}</span> : null}
+      {count ? <span className="rounded-full bg-[#ececf0] px-1.5 text-[11px] font-semibold leading-5 text-[#5b6070]">{count}</span> : null}
     </Link>
   );
   return (
@@ -53,7 +54,7 @@ export default function Sidebar({ logo, groups, isAdmin, newLeads, pendingReview
         </Link>
         <nav className="space-y-0.5" aria-label="Admin">
           {link('/admin', 'Dashboard', 'dash')}
-          {link('/admin/leads', 'Leads', 'leads', newLeads)}
+          {showLeads && link('/admin/leads', 'Leads', 'leads', newLeads)}
           {groups.map(([group, items]) => (
             <div key={group} className="pt-4">
               <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9a9eab]">{group}</p>
@@ -65,6 +66,7 @@ export default function Sidebar({ logo, groups, isAdmin, newLeads, pendingReview
             {link('/admin/media', 'Media', 'media')}
             {link('/admin/settings', 'Settings', 'settings')}
             {isAdmin && link('/admin/users', 'Users', 'users')}
+            {link('/admin/trash', 'Trash', 'trash', 0, trashCount)}
             <a href="/" target="_blank" rel="noopener" className="flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] text-[#3a3f4c] hover:bg-[#f4f4f6]">
               <Icon d={I.site} /> View website
             </a>

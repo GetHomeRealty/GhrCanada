@@ -104,6 +104,56 @@ export function VideoInput({ name, src, label, helpText, error }) {
   );
 }
 
+// Floor plan: a name plus a PDF or picture. value = { title, file }.
+export function PlanInput({ name, value, label, helpText }) {
+  const [file, setFile] = useState(value?.file || null);
+  const [isPdf, setIsPdf] = useState(/\.pdf$/i.test(value?.file || ''));
+  const [busy, setBusy] = useState(false);
+  const [remove, setRemove] = useState(false);
+  const ref = useRef(null);
+  const onChange = async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (f.size > 20 * 1024 * 1024) { alert('That floor plan is larger than 20 MB. Please use a smaller file.'); e.target.value = ''; return; }
+    const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    setBusy(true);
+    const small = pdf ? f : await shrink(f, 2400); // plans need to stay readable
+    const dt = new DataTransfer();
+    dt.items.add(small);
+    ref.current.files = dt.files;
+    setIsPdf(pdf);
+    setFile(URL.createObjectURL(small));
+    setRemove(false);
+    setBusy(false);
+  };
+  const shown = file && !remove;
+  return (
+    <div className="rounded-lg border border-[#ececf0] bg-[#fafafb] p-3">
+      <label htmlFor={`f-${name}`} className={labelCls}>{label}</label>
+      <input id={`f-${name}`} name={`${name}__title`} defaultValue={value?.title || ''} placeholder="Plan name, e.g. The Aspen – 3 bed, 1,850 sq ft" className={input} />
+      <div className="mt-3 flex items-center gap-3">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border border-dashed border-[#d0d0d6] bg-white">
+          {shown ? (isPdf ? <span className="text-[12px] font-bold text-[#c0161d]">PDF</span> : <img src={file} alt="" className="h-full w-full object-contain" />) : <span className="text-[10px] text-[#9a9eab]">No file</span>}
+        </div>
+        <div className="space-y-1.5">
+          <label className={`${btnLine} cursor-pointer`}>
+            {busy ? 'Preparing…' : shown ? 'Replace file' : 'Upload PDF or picture'}
+            <input ref={ref} type="file" name={`file__${name}`} accept="application/pdf,image/jpeg,image/png,image/webp,.pdf" className="sr-only" onChange={onChange} />
+          </label>
+          {shown && (
+            <div className="flex gap-3 text-[13px]">
+              <a href={file} target="_blank" rel="noopener" className="text-[#2c56c8] hover:underline">Open</a>
+              <button type="button" className="text-[#c0161d] hover:underline" onClick={() => { setRemove(true); if (ref.current) ref.current.value = ''; }}>Remove file</button>
+            </div>
+          )}
+          {remove && <input type="hidden" name={`${name}__remove`} value="1" />}
+        </div>
+      </div>
+      {helpText && <p className={helpCls}>{helpText}</p>}
+    </div>
+  );
+}
+
 const TOOLS = [
   ['formatBlock', 'p', 'P'], ['formatBlock', 'h2', 'H2'], ['formatBlock', 'h3', 'H3'],
   ['bold', null, 'B'], ['italic', null, 'I'], ['insertUnorderedList', null, '• List'], ['insertOrderedList', null, '1. List'],
@@ -178,6 +228,8 @@ function Field({ f, value, error }) {
       break;
     case 'video':
       return <VideoInput name={f.name} src={value || null} label={f.label} helpText={f.help} error={error} />;
+    case 'plan':
+      return <PlanInput name={f.name} value={value} label={f.label} helpText={f.help} />;
     case 'photo':
     case 'cover':
       return <PhotoInput name={f.name} src={f.src || (f.type === 'cover' ? value : null)} label={f.label} helpText={f.help} />;
@@ -201,7 +253,10 @@ function Field({ f, value, error }) {
 // fields: [{ name, label, type, value, src, ... }] prepared on the server.
 export default function ItemForm({ action, hidden, fields, cancelHref, submitLabel = 'Save', side }) {
   const [state, formAction] = useActionState(action, {});
-  const val = (f) => (state?.values && f.name in state.values ? state.values[f.name] : f.value);
+  const val = (f) => {
+    if (f.type === 'plan' && state?.values && `${f.name}__title` in state.values) return { ...f.value, title: state.values[`${f.name}__title`] };
+    return state?.values && f.name in state.values ? state.values[f.name] : f.value;
+  };
   const wide = (f) => ['html', 'paragraphs', 'textarea', 'video'].includes(f.type);
   return (
     <form action={formAction} key={JSON.stringify(state?.values || null)} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">

@@ -7,15 +7,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   requireUser, startSession, endSession, findUserByEmail, checkPassword, hashPassword,
-  passwordProblem, loginBlocked, ROLES,
+  passwordProblem, loginBlocked, ROLES, canSeeLeads,
 } from '@/lib/auth';
 import { getDb, logActivity, UPLOAD_DIR } from '@/lib/db';
 import * as store from '@/lib/store';
 import { collections, settingsFields } from '@/lib/admin/schema';
 import { readForm } from '@/lib/admin/form';
-import { saveUpload, saveLooseUpload, saveVideoUpload, removeLooseUpload, removeUpload, safeName } from '@/lib/admin/uploads';
+import { saveUpload, saveLooseUpload, saveVideoUpload, savePlanUpload, removeLooseUpload, removeUpload, safeName } from '@/lib/admin/uploads';
 import { updateLead, deleteLead, getLead, markLeadCrm, LEAD_STATUSES } from '@/lib/leads';
 import { sendLeadToCrm } from '@/lib/crm';
+import { trashItem, trashLead, trashMedia, restore, destroy, emptyTrash, trashKind } from '@/lib/trash';
 
 const refreshSite = () => revalidatePath('/', 'layout');
 const formValues = (fd) => Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === 'string'));
@@ -94,6 +95,14 @@ export async function saveItemAction(prev, fd) {
           if (old) removeLooseUpload(old);
         } else if (fd.get(`${f.name}__remove`) === '1' && old) removeLooseUpload(old);
       }
+      if (f.type === 'plan') {
+        const file = fd.get(`file__${f.name}`);
+        const old = existing?.[f.name]?.file;
+        if (file && file.size) {
+          data[f.name] = { ...data[f.name], file: await savePlanUpload(`${key}-plan`, file) };
+          if (old) removeLooseUpload(old);
+        } else if (fd.get(`${f.name}__remove`) === '1' && old) removeLooseUpload(old);
+      }
     }
   } catch (e) {
     return { values: formValues(fd), error: e.message };
@@ -121,8 +130,9 @@ export async function deleteItemAction(fd) {
   const def = collections[key];
   if (!def || def.fixed) return;
   const item = store.get(key, String(fd.get('_id')));
-  for (const f of def.fields) if (f.type === 'video' && item?.[f.name]) removeLooseUpload(item[f.name]);
-  store.remove(key, String(fd.get('_id')), user.email);
+  if (!item) return;
+  // Moved to the trash (restorable); its video file is only removed when the trash is emptied.
+  trashItem(key, item._id, def.title(item) || item._id, user.email);
   refreshSite();
   redirect(`/admin/c/${key}?deleted=1`);
 }
@@ -191,15 +201,14 @@ export async function uploadMediaAction(prev, fd) {
 export async function deleteMediaAction(fd) {
   const user = await requireUser();
   const name = safeName(fd.get('name'));
-  removeUpload(name);
-  logActivity(user.email, 'deleted picture', name);
+  trashMedia(name, user.email);
   refreshSite();
   revalidatePath('/admin/media');
 }
 
 // ---------- leads ----------
 export async function updateLeadAction(fd) {
-  const user = await requireUser();
+  const user = await requireUser('leads');
   const id = String(fd.get('id'));
   const status = String(fd.get('status') || '');
   updateLead(id, { status: LEAD_STATUSES.includes(status) ? status : null, notes: fd.has('notes') ? String(fd.get('notes')) : null });
@@ -211,13 +220,12 @@ export async function updateLeadAction(fd) {
 export async function deleteLeadAction(fd) {
   const user = await requireUser('admin');
   const id = String(fd.get('id'));
-  deleteLead(id);
-  logActivity(user.email, 'deleted lead', id);
+  trashLead(id, user.email);
   redirect('/admin/leads?deleted=1');
 }
 
 export async function resendLeadAction(fd) {
-  const user = await requireUser();
+  const user = await requireUser('leads');
   const lead = getLead(String(fd.get('id')));
   if (!lead) return;
   const r = await sendLeadToCrm(lead.data);
@@ -289,3 +297,27 @@ export async function changeOwnPasswordAction(prev, fd) {
   return { ok: 'Password changed.' };
 }
 
+
+// ---------- trash ----------
+export async function restoreTrashAction(fd) {
+  const user = await requireUser();
+  if (!canSeeLeads(user) && trashKind(String(fd.get('id'))) === 'lead') redirect('/admin?denied=1');
+  const problem = restore(String(fd.get('id')), user.email);
+  refreshSite();
+  revalidatePath('/admin', 'layout');
+  redirect(problem ? `/admin/trash?error=${encodeURIComponent(problem)}` : '/admin/trash?restored=1');
+}
+
+export async function destroyTrashAction(fd) {
+  const user = await requireUser('admin');
+  destroy(String(fd.get('id')), user.email);
+  revalidatePath('/admin', 'layout');
+  redirect('/admin/trash?deleted=1');
+}
+
+export async function emptyTrashAction() {
+  const user = await requireUser('admin');
+  emptyTrash(user.email);
+  revalidatePath('/admin', 'layout');
+  redirect('/admin/trash?emptied=1');
+}

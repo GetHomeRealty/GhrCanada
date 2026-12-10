@@ -29,7 +29,7 @@ export default async function EditItem({ params }) {
 
   const roles = key === 'team' ? [...new Set(list('team').map((m) => m.role).filter(Boolean))] : null;
   // Only plain values go to the browser form (no functions).
-  const fields = def.fields.map((f) => ({
+  const fields = def.fields.map((f) => f.section ? { section: f.section } : ({
     name: f.name,
     label: f.label,
     type: f.type,
@@ -73,7 +73,7 @@ export default async function EditItem({ params }) {
         <form action={deleteItemAction} className="mt-6">
           <input type="hidden" name="_collection" value={key} />
           <input type="hidden" name="_id" value={id} />
-          <ConfirmButton message={`Delete "${title}"? This cannot be undone.`} className="rounded-lg px-3 py-2 text-[13px] font-medium text-[#c0161d] hover:bg-[#fdf0f0]">Delete this {def.singular}</ConfirmButton>
+          <ConfirmButton message={`Move "${title}" to the trash? You can restore it from Trash for 30 days.`} className="rounded-lg px-3 py-2 text-[13px] font-medium text-[#c0161d] hover:bg-[#fdf0f0]">Delete this {def.singular}</ConfirmButton>
         </form>
       )}
     </>

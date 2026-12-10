@@ -64,6 +64,8 @@ export default async function Project({ params }) {
   const imgs = [0, 1, 2].map((i) => (found.length ? found[i % found.length] : null));
   const share = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${site.url}/featured-pre-construction-details/${p.slug}`)}`;
   const url = siteDefaults.url;
+  // Floor plans uploaded in the admin (plan1..plan6 = { title, file }); slots without a file are skipped.
+  const plans = [1, 2, 3, 4, 5, 6].map((n) => p[`plan${n}`]).filter((pl) => pl?.file);
   return (
     <>
       <JsonLd data={[
@@ -129,7 +131,35 @@ export default async function Project({ params }) {
             <p className="text-base">By Appointment Only</p>
           </Block>
           <Block id="plans" title="Floor Plans & Pricing">
-            <p className="text-base">Floor plans and the latest price list for {p.name} are available on request. Use the form to ask and an agent will send them to you.</p>
+            {plans.length > 0 && (
+              <ul className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {plans.map((pl, i) => {
+                  const pdf = /\.pdf$/i.test(pl.file);
+                  const name = pl.title || `Floor plan ${i + 1}`;
+                  return (
+                    <li key={pl.file}>
+                      <a href={pl.file} target="_blank" rel="noopener" className="group block border border-[#dfe2e5] transition hover:border-brand">
+                        <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f7f7f9]">
+                          {pdf ? (
+                            <span className="flex flex-col items-center gap-2 text-[#c0161d]">
+                              <svg viewBox="0 0 24 24" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" /><path d="M14 3v5h5" /></svg>
+                              <span className="text-[13px] font-semibold uppercase tracking-wide">PDF floor plan</span>
+                            </span>
+                          ) : (
+                            <img src={pl.file} alt={`${name}, ${p.name} floor plan`} loading="lazy" className="h-full w-full object-contain p-2 transition group-hover:scale-[1.03]" />
+                          )}
+                        </div>
+                        <p className="flex items-center justify-between gap-2 border-t border-[#dfe2e5] px-3 py-2.5 text-[14px] font-semibold text-[#212529]">
+                          <span>{name}</span>
+                          <span className="shrink-0 text-[12px] font-medium text-brand">{pdf ? 'Download' : 'View'} ↗</span>
+                        </p>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <p className="text-base">{plans.length ? `For the latest price list and availability at ${p.name}, use the form and an agent will send them to you.` : `Floor plans and the latest price list for ${p.name} are available on request. Use the form to ask and an agent will send them to you.`}</p>
           </Block>
         </div>
         <aside className="h-fit px-3 lg:sticky lg:top-[150px]">

@@ -16,7 +16,7 @@ export default async function Media() {
   const uploads = listUploads();
   return (
     <>
-      <PageHead title="Media" sub="Pictures used around the website. Agent, project and neighbourhood photos are on their own edit pages." />
+      <PageHead title="Media" sub="Pictures used around the website. Agent and project photos are on their own edit pages." />
 
       <h2 className="mb-3 text-[16px] font-semibold">Site pictures</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -41,7 +41,7 @@ export default async function Media() {
                 </div>
                 <form action={deleteMediaAction}>
                   <input type="hidden" name="name" value={u.name} />
-                  <ConfirmButton message={`Delete "${u.name}"? Pages using it go back to the original picture (or a placeholder).`} className="rounded px-2 py-1.5 text-[12px] font-medium text-[#c0161d] hover:bg-[#fdf0f0]">Delete</ConfirmButton>
+                  <ConfirmButton message={`Move "${u.name}" to the trash? Pages using it go back to the original picture (or a placeholder) until you restore it.`} className="rounded px-2 py-1.5 text-[12px] font-medium text-[#c0161d] hover:bg-[#fdf0f0]">Delete</ConfirmButton>
                 </form>
               </div>
             ))}

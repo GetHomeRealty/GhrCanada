@@ -39,7 +39,7 @@ export default async function CollectionList({ params, searchParams }) {
         {!def.fixed && <Link href={`/admin/c/${key}/new`} className={btnRed}>+ Add {def.singular}</Link>}
       </PageHead>
       {sp.saved && <Notice>Saved. The website is updated.</Notice>}
-      {sp.deleted && <Notice>Deleted.</Notice>}
+      {sp.deleted && <Notice>Moved to the trash. <a href="/admin/trash" className="font-semibold underline">Undo in Trash</a></Notice>}
       {waiting > 0 && <Notice kind="warn">{waiting} review{waiting === 1 ? '' : 's'} sent from the website {waiting === 1 ? 'is' : 'are'} waiting for approval (at the top of the list). Approve to publish, or delete.</Notice>}
 
       {all.length > 8 && (
@@ -83,7 +83,7 @@ export default async function CollectionList({ params, searchParams }) {
                 {def.public && !d.hidden && <a href={def.public(d)} target="_blank" rel="noopener" className="rounded px-2 py-1.5 text-[12px] font-medium text-[#4a5060] hover:bg-[#f1f1f4]">View</a>}
                 <Link href={`/admin/c/${key}/${encodeURIComponent(d._id)}`} className="rounded px-2 py-1.5 text-[12px] font-semibold text-[#d2161e] hover:bg-[#fdf0f0]">Edit</Link>
                 {!def.fixed && (
-                  <form action={deleteItemAction}>{hidden(d._id)}<ConfirmButton message={`Delete "${def.title(d)}"? This cannot be undone.`} title="Delete" className="rounded p-1.5 text-[#9a9eab] hover:bg-[#fdf0f0] hover:text-[#c0161d]"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg></ConfirmButton></form>
+                  <form action={deleteItemAction}>{hidden(d._id)}<ConfirmButton message={`Move "${def.title(d)}" to the trash? You can restore it from Trash for 30 days.`} title="Delete" className="rounded p-1.5 text-[#9a9eab] hover:bg-[#fdf0f0] hover:text-[#c0161d]"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg></ConfirmButton></form>
                 )}
               </div>
             </div>

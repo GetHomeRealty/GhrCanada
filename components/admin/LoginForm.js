@@ -3,6 +3,7 @@ import { useActionState } from 'react';
 import { loginAction } from '@/app/admin/actions';
 import { input, labelCls, btnRed, Notice } from './ui';
 import { SubmitButton } from './Confirm';
+import PasswordInput from './PasswordInput';
 
 export default function LoginForm({ next }) {
   const [state, action] = useActionState(loginAction, {});
@@ -16,7 +17,7 @@ export default function LoginForm({ next }) {
       </div>
       <div>
         <label htmlFor="password" className={labelCls}>Password</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required className={input} />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required />
       </div>
       <SubmitButton className={`${btnRed} w-full`} pendingText="Signing in…">Sign in</SubmitButton>
     </form>

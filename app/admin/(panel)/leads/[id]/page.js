@@ -11,7 +11,7 @@ export const metadata = { title: 'Lead' };
 const Row = ({ k, children }) => (children ? <div className="grid grid-cols-[130px_minmax(0,1fr)] gap-3 border-b border-[#f0f0f3] py-2.5 text-[14px] last:border-0"><dt className="text-[#6b7080]">{k}</dt><dd className="break-words">{children}</dd></div> : null);
 
 export default async function Lead({ params }) {
-  const user = await requireUser();
+  const user = await requireUser('leads');
   const lead = getLead((await params).id);
   if (!lead) notFound();
   const d = lead.data || {};
@@ -60,7 +60,7 @@ export default async function Lead({ params }) {
             {user.role === 'admin' && (
               <form action={deleteLeadAction}>
                 <input type="hidden" name="id" value={lead.id} />
-                <ConfirmButton message="Delete this lead from the website admin? (It stays in the CRM.)" className="w-full rounded-lg py-2 text-[13px] font-medium text-[#c0161d] hover:bg-[#fdf0f0]">Delete lead</ConfirmButton>
+                <ConfirmButton message="Move this lead to the trash? You can restore it from Trash for 30 days. (It stays in the CRM.)" className="w-full rounded-lg py-2 text-[13px] font-medium text-[#c0161d] hover:bg-[#fdf0f0]">Delete lead</ConfirmButton>
               </form>
             )}
           </div>
