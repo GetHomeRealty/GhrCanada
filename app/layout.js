@@ -9,7 +9,7 @@ import { media } from '@/lib/media';
 import { siteDefaults } from '@/lib/site';
 import { getSite, getFullAddress, getNumbers, getTestimonials } from '@/lib/content';
 import SiteProvider from '@/components/SiteProvider';
-import { siteKeywords, JsonLd } from '@/lib/seo';
+import { siteKeywords, JsonLd, HOME_TITLE, HOME_DESCRIPTION } from '@/lib/seo';
 
 // Inter Tight is the site font; Montserrat is only for the hero's "GET HOME" word.
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat', weight: ['800'], display: 'swap' });
@@ -22,11 +22,10 @@ export function generateMetadata() {
     metadataBase: new URL(siteDefaults.url),
     title: {
       // Same home page title and description as the old site, to protect search ranking after the switch.
-      default: 'Best Real Estate Agents in Ontario Homes for Sale & Rent',
+      default: HOME_TITLE,
       template: '%s | Get Home Realty',
     },
-    description:
-      'Looking to buy or sell a home in GTA? Get Home Realty offers top real estate brokerage services, expert agents, and exclusive property listings. Contact us!',
+    description: HOME_DESCRIPTION,
     // Site-wide keywords (admin > Settings > SEO). Pages add their own on top.
     keywords: siteKeywords(),
     applicationName: site.name,

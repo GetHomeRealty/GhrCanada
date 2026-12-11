@@ -4,7 +4,7 @@ import { media, mediaSize } from '@/lib/media';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('join', {
-  title: 'Join Us',
+  title: 'Join Our Real Estate Brokerage',
   description: 'Join the Get Home Realty team: personalized mentoring, sales training, competitive commission, in-house mortgage and lawyer services, lead generation and admin support.',
   alternates: { canonical: '/join-now' },
 });

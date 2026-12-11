@@ -3,7 +3,7 @@ import LandingForm from '@/components/LandingForm';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('report', {
-  title: { absolute: 'Ontario Real Estate Market Report | Insights & Trends | Get Home Realty' },
+  title: { absolute: 'Ontario Real Estate Market Report & Trends | Get Home Realty' },
   description: 'Stay informed about the latest trends and insights in the Ontario real estate market with Get Home Realty. Our comprehensive market reports provide valuable data.',
   alternates: { canonical: '/market-report' },
 });

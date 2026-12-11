@@ -2,7 +2,7 @@ import AlertLanding from '@/components/AlertLanding';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('alerts', {
-  title: 'Neighbourhood Alert | Get instant updates when your neighbours are selling',
+  title: 'Neighbourhood Alerts for Homes Near You',
   description: 'Get instant updates when your neighbours are selling! Sign up for Neighbourhood Alerts with Get Home Realty and stay in the know about real estate opportunities.',
   alternates: { canonical: '/neighbourhood-alert' },
 });

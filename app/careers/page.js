@@ -6,7 +6,7 @@ import { getSite } from '@/lib/content';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('careers', {
-  title: 'Careers',
+  title: 'Real Estate Careers in Mississauga',
   description: 'Build your career with Get Home Realty. We are hiring photographers, content writers, video editors, office admin, an office accountant and a brand marketing associate.',
   alternates: { canonical: '/careers' },
 });

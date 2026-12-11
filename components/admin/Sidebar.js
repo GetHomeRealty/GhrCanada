@@ -18,6 +18,7 @@ const I = {
   settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6',
   trash: 'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6',
+  seo: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35M8 11l2 2 4-4',
   site: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3',
 };
 const Icon = ({ d }) => (
@@ -61,14 +62,15 @@ export default function Sidebar({ logo, logoLight, groups, isAdmin, showLeads = 
           {link('/admin', 'Dashboard', 'dash')}
           {showLeads && link('/admin/leads', 'Leads', 'leads', newLeads)}
           {groups.map(([group, items]) => (
-            <div key={group} className="pt-1.5">
+            <div key={group} className="pt-1">
               <p className="flex items-center gap-2 px-2 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35 after:h-px after:flex-1 after:bg-white/10">{group}</p>
               {items.map(([key, label]) => link(`/admin/c/${key}`, label, key, key === 'testimonials' ? pendingReviews : 0))}
             </div>
           ))}
-          <div className="pt-1.5">
+          <div className="pt-1">
             <p className="flex items-center gap-2 px-2 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35 after:h-px after:flex-1 after:bg-white/10">Site</p>
             {link('/admin/media', 'Media', 'media')}
+            {link('/admin/seo', 'SEO', 'seo')}
             {link('/admin/settings', 'Settings', 'settings')}
             {isAdmin && link('/admin/users', 'Users', 'users')}
             {link('/admin/trash', 'Trash', 'trash', 0, trashCount)}

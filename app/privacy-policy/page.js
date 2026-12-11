@@ -1,10 +1,11 @@
+import { applySeo } from '@/lib/seo';
 import { getPage } from '@/lib/content';
 
-export const metadata = {
+export const generateMetadata = () => applySeo('/privacy-policy', {
   title: 'Privacy Policy',
   description: 'How Get Home Realty collects, uses and protects your personal information.',
   alternates: { canonical: '/privacy-policy' },
-};
+});
 
 // Text is edited in the admin (Pages). Plain layout, no title banner, like the old site.
 // The first heading is the page's main heading (h1); it keeps the h2 look.

@@ -4,8 +4,8 @@ import { withKeywords } from '@/lib/seo';
 
 // Same address, title and description as the current site's sign-up page.
 export const generateMetadata = withKeywords('sold', {
-  title: 'Registration',
-  description: 'Register to see sold properties',
+  title: 'Register to See Sold Prices',
+  description: 'Register free with Get Home Realty to see sold prices and recent home sales in Mississauga and across the GTA, and get new listings sent to you.',
   alternates: { canonical: '/registration' },
 });
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { applySeo } from '@/lib/seo';
 
 // Numbered pages (‹ 1 2 3 ›) like the current site's lists. Page 1 has no ?page.
 export default function Pager({ page, pages, base, params = {} }) {
@@ -40,12 +41,12 @@ export function pageOf(searchParams, total, per) {
 // results is distinct. `sep` is what goes before the brand part of the title.
 export function pagedMeta(searchParams, { title, description, path, keywords }) {
   const n = Math.max(1, parseInt(searchParams?.page, 10) || 1);
-  if (n === 1) return { title: { absolute: title }, description, keywords, alternates: { canonical: path } };
+  if (n === 1) return applySeo(path, { title: { absolute: title }, description, keywords, alternates: { canonical: path } });
   const [head, ...brand] = title.split(' | ');
-  return {
+  return applySeo(path, {
     title: { absolute: [`${head} - Page ${n}`, ...brand].join(' | ') },
     description: `Page ${n}. ${description}`,
     keywords,
     alternates: { canonical: `${path}?page=${n}` },
-  };
+  }, { robotsOnly: true });
 }

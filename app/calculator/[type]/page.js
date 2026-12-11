@@ -3,7 +3,7 @@ import Link from 'next/link';
 import PageBanner from '@/components/PageBanner';
 import Calculator from '@/components/Calculators';
 import QuickForm from '@/components/QuickForm';
-import { keywordsFor } from '@/lib/seo';
+import { keywordsFor, applySeo } from '@/lib/seo';
 
 // Banner titles and search titles from the current calculator pages.
 const CALCS = {
@@ -19,7 +19,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const { type } = await params;
   const c = CALCS[type];
-  return c ? { title: { absolute: c.meta }, description: c.desc, keywords: keywordsFor('calculators'), alternates: { canonical: `/calculator/${type}` } } : {};
+  return c ? applySeo(`/calculator/${type}`, { title: { absolute: c.meta }, description: c.desc, keywords: keywordsFor('calculators'), alternates: { canonical: `/calculator/${type}` } }) : {};
 }
 
 export default async function CalcPage({ params }) {

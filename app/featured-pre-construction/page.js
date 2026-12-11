@@ -7,7 +7,7 @@ import { keywordsFor } from '@/lib/seo';
 
 export async function generateMetadata({ searchParams }) {
   return pagedMeta(await searchParams, {
-    title: 'Exclusive Featured Pre-construction Listings in Mississauga | Get Home Realty',
+    title: 'Featured Pre-construction in Mississauga | Get Home Realty',
     description: 'Explore our exclusive featured pre-construction listings with Get Home Realty. Gain access to premier properties and projects curated by our experts.',
     path: '/featured-pre-construction',
     keywords: keywordsFor('precon'),

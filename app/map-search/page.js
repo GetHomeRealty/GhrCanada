@@ -6,7 +6,7 @@ import { searchListings, LISTINGS_LIVE } from '@/lib/listings';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('map', {
-  title: { absolute: 'Properties in Map view | Interactive Map Search Feature | Get Home Realty' },
+  title: { absolute: 'Map Search: Homes for Sale on the Map | Get Home Realty' },
   description: 'Explore properties with the interactive Get Home Realty Map Search feature. Find your dream home in the perfect location. Browse real estate listings on the map.',
   alternates: { canonical: '/map-search' },
 });

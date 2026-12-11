@@ -3,8 +3,8 @@ import HomeValueForm from '@/components/HomeValueForm';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('valuation', {
-  title: 'Looking to sell your home? | Get An Instant Home Valuation',
-  description: 'Are you looking to sell your home? Well, you are in the right place. Enter your details, We will contact you asap',
+  title: 'What Is My Home Worth? Free Home Valuation',
+  description: 'Thinking of selling? Get a free home valuation from a local Get Home Realty agent. Enter your details and we will get back to you quickly.',
   alternates: { canonical: '/show-my-property-value' },
 });
 

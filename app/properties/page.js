@@ -5,19 +5,20 @@ import { ListingCard } from '@/components/Cards';
 import CreaNotice from '@/components/CreaNotice';
 import ListingsComingSoon from '@/components/ListingsComingSoon';
 import { searchListings, DATA_SOURCE, LISTINGS_LIVE } from '@/lib/listings';
-import { keywordsFor } from '@/lib/seo';
+import { keywordsFor, applySeo } from '@/lib/seo';
 
 export async function generateMetadata({ searchParams }) {
   const q = await searchParams;
   const where = q.place ? q.place.split(',')[0] : 'Mississauga';
   const what = q.transaction === 'Lease' ? 'for Rent' : 'for Sale';
   const type = q.property_type ? `${q.property_type} Properties` : 'Properties';
-  return {
+  // The SEO page's text applies to the plain /properties page; searches keep their own titles.
+  return applySeo('/properties', {
     title: { absolute: `Explore ${type} ${what} in ${where} | Get Home Realty` },
     description: `Discover a wide range of properties ${what.toLowerCase()} in ${where} with Get Home Realty. From houses to condos, find your perfect home with our expert guidance.`,
     keywords: keywordsFor('properties', [`homes ${what.toLowerCase()} ${where}`, `${type.toLowerCase()} ${what.toLowerCase()} ${where}`, `${where} real estate`].join(',')),
     alternates: { canonical: '/properties' },
-  };
+  }, { robotsOnly: Object.keys(q).length > 0 });
 }
 
 const PER = 24;

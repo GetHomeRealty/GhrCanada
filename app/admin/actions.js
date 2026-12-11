@@ -16,6 +16,7 @@ import { readForm } from '@/lib/admin/form';
 import { saveUpload, saveLooseUpload, saveVideoUpload, savePlanUpload, removeLooseUpload, removeUpload, safeName } from '@/lib/admin/uploads';
 import { updateLead, deleteLead, getLead, markLeadCrm, LEAD_STATUSES } from '@/lib/leads';
 import { sendLeadToCrm } from '@/lib/crm';
+import { seoPaths } from '@/lib/admin/seo-pages';
 import { trashItem, trashLead, trashMedia, restore, destroy, emptyTrash, trashKind } from '@/lib/trash';
 
 const refreshSite = () => revalidatePath('/', 'layout');
@@ -180,6 +181,29 @@ export async function saveSettingsAction(prev, fd) {
   store.save('settings', 'site', data, user.email);
   refreshSite();
   return { ok: 'Saved. The website now shows the new details.' };
+}
+
+// ---------- SEO (one website page at a time) ----------
+export async function saveSeoAction(prev, fd) {
+  const user = await requireUser();
+  const path = String(fd.get('path') || '');
+  if (!seoPaths.has(path)) return { error: 'Unknown page.' };
+  const clean = (k, max) => String(fd.get(k) || '').replace(/\s+/g, ' ').trim().slice(0, max);
+  const entry = fd.get('reset') ? {} : {
+    title: clean('title', 200),
+    description: clean('description', 400),
+    keywords: clean('keywords', 600),
+    noindex: fd.get('noindex') === 'on',
+  };
+  const seo = store.getSettings('seo');
+  const pages = { ...(seo.pages || {}) };
+  if (entry.title || entry.description || entry.keywords || entry.noindex) pages[path] = entry;
+  else delete pages[path];
+  store.save('settings', 'seo', { ...seo, pages }, user.email);
+  refreshSite();
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/admin/seo');
+  return { ok: fd.get('reset') ? 'Back to the built-in text.' : 'Saved. Google will pick it up on its next visit.', at: Date.now() };
 }
 
 // ---------- media ----------

@@ -6,7 +6,7 @@ import { media } from '@/lib/media';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('franchise', {
-  title: 'Franchise',
+  title: 'Real Estate Franchise Opportunity',
   description: 'Own a GET HOME REALTY real estate franchise: proven business model, comprehensive support, brand recognition and innovative technology.',
   alternates: { canonical: '/franchise' },
 });

@@ -2,7 +2,7 @@ import AlertLanding from '@/components/AlertLanding';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('alerts', {
-  title: 'New Listings Alert | Latest Listed Properties in Your Area',
+  title: 'New Listing Alerts for Homes in Your Area',
   description: 'Sign up for New Listing Alerts with Get Home Realty. Receive timely notifications about the latest properties for sale in your preferred location.',
   alternates: { canonical: '/new-listing-alert' },
 });

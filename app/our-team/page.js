@@ -5,7 +5,7 @@ import { media } from '@/lib/media';
 import { withKeywords } from '@/lib/seo';
 
 export const generateMetadata = withKeywords('team', {
-  title: 'Our Team',
+  title: 'Our Real Estate Agents in Mississauga',
   description: 'Meet the Get Home Realty brokers and REALTORS® serving buyers, sellers and investors across Mississauga, Brampton, Toronto and the GTA.',
   alternates: { canonical: '/our-team' },
 });
