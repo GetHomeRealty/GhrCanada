@@ -21,7 +21,7 @@ export default async function AdminLayout({ children }) {
   const { open } = canSeeLeads(user) ? leadStats() : {};
   return (
     <div className="min-h-screen bg-[#f6f6f8] text-[#1f2430]">
-      <Sidebar pendingReviews={list('testimonials').filter((t) => t.pending).length} logo={media('logo')} groups={groups} isAdmin={user.role === 'admin'} showLeads={canSeeLeads(user)} newLeads={open} trashCount={trashCount()} />
+      <Sidebar pendingReviews={list('testimonials').filter((t) => t.pending).length} logo={media('logo')} logoLight={media('logo-light')} groups={groups} isAdmin={user.role === 'admin'} showLeads={canSeeLeads(user)} newLeads={open} trashCount={trashCount()} />
       <div className="lg:pl-[248px]">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-end gap-3 border-b border-[#ececf0] bg-white/90 px-5 backdrop-blur">
           <a href="/admin/account" className="flex items-center gap-2.5 rounded-lg px-2 py-1 hover:bg-[#f4f4f6]">

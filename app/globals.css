@@ -107,11 +107,11 @@ body { @apply bg-white text-ink antialiased; }
    left-hand text, on phones up so the umbrella and faces sit above the bottom text panel. */
 .vh .vh-video, .vh .vh-endimg { transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
 @media (max-width: 767px) {
-  .vh .vh-endimg, .vh[data-phase='done'] .vh-video { transform: translateY(-14%); }
+  .vh .vh-endimg, .vh[data-phase='done'] .vh-video { transform: translateY(-3%); }
 }
 @media (min-width: 768px) {
   .vh .vh-endimg, .vh[data-phase='done'] .vh-video {
-    transform: translateX(8%);
+    transform: translateX(4%);
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
   }
@@ -129,7 +129,7 @@ body { @apply bg-white text-ink antialiased; }
 }
 
 /* Keyboard users: a clear red ring on whatever has focus (mouse clicks don't show it). */
-:where(a, button, summary, input[type='radio'], input[type='checkbox'], [tabindex]):focus-visible {
+:where(a, button, summary, input[type='radio'], input[type='checkbox'], [tabindex]:not([tabindex='-1'])):focus-visible {
   outline: 2px solid #d2161e;
   outline-offset: 2px;
   border-radius: 4px;
@@ -137,3 +137,17 @@ body { @apply bg-white text-ink antialiased; }
 
 /* Admin password boxes have their own show/hide eye; hide Edge's built-in one. */
 input::-ms-reveal, input::-ms-clear { display: none; }
+
+/* Soft brand gradient behind every inner page (not the home page, which has its own
+   coloured sections): rose glow top-left, blue glow right, warm gold glow lower-left.
+   White sections and cards still sit on top of it. */
+body:not(:has(.vh)) {
+  background:
+    radial-gradient(38rem 30rem at 0% 10%, rgba(210, 22, 30, .14), transparent 70%),
+    radial-gradient(42rem 34rem at 100% 50%, rgba(44, 86, 200, .13), transparent 70%),
+    radial-gradient(34rem 26rem at 18% 95%, rgba(245, 179, 1, .11), transparent 70%),
+    linear-gradient(135deg, #fdeceb 0%, #fbf4ee 35%, #f1f3f9 70%, #e5eaf5 100%);
+}
+@media (min-width: 768px) {
+  body:not(:has(.vh)) { background-attachment: fixed; }
+}

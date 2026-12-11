@@ -21,10 +21,10 @@ const I = {
   site: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3',
 };
 const Icon = ({ d }) => (
-  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 
-export default function Sidebar({ logo, groups, isAdmin, showLeads = true, newLeads, pendingReviews, trashCount }) {
+export default function Sidebar({ logo, logoLight, groups, isAdmin, showLeads = true, newLeads, pendingReviews, trashCount }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const active = (href) => (href === '/admin' ? path === '/admin' : path === href || path.startsWith(`${href}/`));
@@ -33,13 +33,14 @@ export default function Sidebar({ logo, groups, isAdmin, showLeads = true, newLe
       key={href}
       href={href}
       onClick={() => setOpen(false)}
-      className={`relative flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] transition ${active(href) ? 'bg-[#fdecec] font-semibold text-[#c0161d]' : 'text-[#3a3f4c] hover:bg-[#f4f4f6]'}`}
+      className={`group relative flex items-center gap-2.5 rounded-lg px-2 py-[2px] text-[13.5px] transition ${active(href) ? 'bg-[linear-gradient(135deg,#e01b24,#a3121a)] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(210,22,30,.8)]' : 'text-white/70 hover:bg-white/[0.06] hover:text-white'}`}
     >
-      {active(href) && <span className="absolute -left-3 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#d2161e]" aria-hidden />}
-      <Icon d={I[icon] || I.pages} />
+      <span className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-md transition ${active(href) ? 'bg-white/20' : 'bg-white/[0.06] group-hover:bg-white/10'}`}>
+        <Icon d={I[icon] || I.pages} />
+      </span>
       <span className="flex-1">{label}</span>
-      {badge ? <span className="rounded-full bg-[#d2161e] px-1.5 text-[11px] font-semibold leading-5 text-white">{badge}</span> : null}
-      {count ? <span className="rounded-full bg-[#ececf0] px-1.5 text-[11px] font-semibold leading-5 text-[#5b6070]">{count}</span> : null}
+      {badge ? <span className={`rounded-full px-1.5 text-[11px] font-semibold leading-5 ${active(href) ? 'bg-white text-[#c0161d]' : 'bg-[#e01b24] text-white'}`}>{badge}</span> : null}
+      {count ? <span className="rounded-full bg-white/10 px-1.5 text-[11px] font-semibold leading-5 text-white/80">{count}</span> : null}
     </Link>
   );
   return (
@@ -47,28 +48,34 @@ export default function Sidebar({ logo, groups, isAdmin, showLeads = true, newLe
       <button type="button" onClick={() => setOpen(!open)} className="fixed left-3 top-3 z-50 rounded-lg border border-[#e2e2e6] bg-white p-2 lg:hidden" aria-label="Menu" aria-expanded={open}>
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
       </button>
-      <aside className={`fixed inset-y-0 left-0 z-40 w-[248px] overflow-y-auto border-r border-[#ececf0] bg-white px-3 pb-6 pt-5 transition-transform lg:translate-x-0 ${open ? 'translate-x-0 shadow-xl' : '-translate-x-full'}`}>
-        <Link href="/admin" className="mb-6 block px-3">
-          <img src={logo} alt="Get Home Realty" className="h-auto w-full max-w-[190px]" />
-          <span className="mt-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7a7f8c]">Website admin</span>
+      <aside className={`fixed inset-y-0 left-0 z-40 w-[248px] flex flex-col overflow-hidden bg-[linear-gradient(180deg,#0f1d33_0%,#14243f_55%,#1c1630_100%)] px-3 pb-2.5 pt-2.5 transition-transform lg:translate-x-0 ${open ? 'translate-x-0 shadow-xl' : '-translate-x-full'}`}>
+        <span aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#d2161e]/25 blur-[60px]" />
+        <Link href="/admin" className="relative mb-2 block shrink-0 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 [@media(max-height:720px)]:py-1.5">
+          <img src={logoLight || logo} alt="Get Home Realty" className="h-auto w-full max-w-[150px]" />
+          <span className="mt-1 flex items-center gap-1.5 text-[10px] [@media(max-height:720px)]:hidden font-semibold uppercase tracking-[0.16em] text-white/55">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e] shadow-[0_0_8px_#22c55e]" aria-hidden />Website admin
+          </span>
         </Link>
-        <nav className="space-y-0.5" aria-label="Admin">
+        {/* Logo stays put; only the menu scrolls */}
+        <nav className="no-scrollbar relative -mx-3 min-h-0 flex-1 space-y-px overflow-y-auto px-3 pb-1" aria-label="Admin">
           {link('/admin', 'Dashboard', 'dash')}
           {showLeads && link('/admin/leads', 'Leads', 'leads', newLeads)}
           {groups.map(([group, items]) => (
-            <div key={group} className="pt-4">
-              <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9a9eab]">{group}</p>
+            <div key={group} className="pt-1.5">
+              <p className="flex items-center gap-2 px-2 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35 after:h-px after:flex-1 after:bg-white/10">{group}</p>
               {items.map(([key, label]) => link(`/admin/c/${key}`, label, key, key === 'testimonials' ? pendingReviews : 0))}
             </div>
           ))}
-          <div className="pt-4">
-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9a9eab]">Site</p>
+          <div className="pt-1.5">
+            <p className="flex items-center gap-2 px-2 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35 after:h-px after:flex-1 after:bg-white/10">Site</p>
             {link('/admin/media', 'Media', 'media')}
             {link('/admin/settings', 'Settings', 'settings')}
             {isAdmin && link('/admin/users', 'Users', 'users')}
             {link('/admin/trash', 'Trash', 'trash', 0, trashCount)}
-            <a href="/" target="_blank" rel="noopener" className="flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] text-[#3a3f4c] hover:bg-[#f4f4f6]">
-              <Icon d={I.site} /> View website
+            <a href="/" target="_blank" rel="noopener" className="mt-1.5 flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.05] px-2 py-1 text-[13.5px] font-medium text-white transition hover:border-white/20 hover:bg-white/10">
+              <span className="flex h-[26px] w-[26px] items-center justify-center rounded-md bg-white text-[#0f1d33]"><Icon d={I.site} /></span>
+              <span className="flex-1">View website</span>
+              <span aria-hidden className="text-white/50">↗</span>
             </a>
           </div>
         </nav>

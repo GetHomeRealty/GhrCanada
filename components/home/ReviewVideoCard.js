@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const reelId = (url) => String(url || '').match(/instagram\.com\/(?:[^/]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/)?.[1];
 
@@ -8,6 +9,8 @@ const Star = () => (
 );
 
 // Full-screen player: the uploaded video, or the Instagram reel, in a portrait frame.
+// Rendered into <body>: inside the card (which lifts on hover) it would be trapped
+// in the card and jump every time the mouse moved on or off it.
 function Player({ v, onClose }) {
   const box = useRef(null);
   const id = !v.video && reelId(v.instagram);
@@ -19,7 +22,7 @@ function Player({ v, onClose }) {
     box.current?.focus();
     return () => { document.removeEventListener('keydown', key); document.body.style.overflow = prev; };
   }, [onClose]);
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Review video: ${v.name}`}>
       <div ref={box} tabIndex={-1} className="relative h-[min(86vh,820px)] aspect-[9/16] max-w-full overflow-hidden rounded-2xl bg-black shadow-2xl outline-none" onClick={(e) => e.stopPropagation()}>
         {v.video ? (
@@ -31,7 +34,8 @@ function Player({ v, onClose }) {
       <button type="button" onClick={onClose} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/30" aria-label="Close video">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

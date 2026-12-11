@@ -261,7 +261,7 @@ export function Team() {
   const withPhoto = team.map((m) => ({ m, photo: media(`team-${m.slug}`) }));
   const shown = [...withPhoto.filter((x) => x.photo), ...withPhoto.filter((x) => !x.photo)].slice(0, 24);
   return (
-    <section id="team" className="bg-white py-16 md:py-24">
+    <section id="team" className="py-16 md:py-24">
       <SectionHead kicker="Meet the team" title="Our agents" href="/our-team" linkLabel={`All ${team.length} agents`} />
       {/* Sliding row: moves on its own, arrows below, swipe on phones. Agents with a photo first. */}
       <div className={wrap}>
@@ -397,7 +397,7 @@ export function Reviews() {
 }
 
 const resources = [
-  { slug: 'sellers-guide', title: "Seller's Guide", img: 'landing-just-listed', text: 'Common selling mistakes and how to avoid them.' },
+  { slug: 'sellers-guide', title: "Seller's Guide", img: 'guide-sellers', text: 'Common selling mistakes and how to avoid them.' },
   { slug: 'first-time-buyers', title: 'First Time Buyers', img: 'precon-ap00020', text: 'What to know before buying your first home in Ontario.' },
   { slug: 'mortgage-for-your-home', title: 'Mortgage For Your Home', img: 'tile-home-worth', text: 'Compare mortgage options and plan your budget.' },
 ];
@@ -493,8 +493,9 @@ export function ReviewVideos() {
           ))}
         </ul>
       </div>
-      <div className={`${wrap} mt-10`}>
-        <Carousel label="client review videos" boxed itemClass="w-[82%] sm:w-[calc((100%-35px)/2)] lg:w-[calc((100%-70px)/3)] xl:w-[calc((100%-105px)/4)]">
+      {/* Wider than the rest of the page so 6 cards fit in one row on large screens */}
+      <div className="mx-auto mt-10 w-full max-w-[1760px] px-5 md:px-10">
+        <Carousel label="client review videos" boxed itemClass="w-[82%] sm:w-[calc((100%-35px)/2)] lg:w-[calc((100%-105px)/4)] xl:w-[calc((100%-140px)/5)] 2xl:w-[calc((100%-175px)/6)]">
           {list.map((v, i) => <ReviewVideoCard key={i} v={v} />)}
         </Carousel>
       </div>

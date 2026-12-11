@@ -9,16 +9,16 @@ import ClientBadge from './ClientBadge';
 // A family walks up to their new home in the rain under the red Get Home Realty umbrella
 // (the umbrella from the logo); the rain stops, the sun breaks through and they turn to
 // their home. Captions follow the film; when it ends the brand title, buttons and stats
-// appear over the last frame, with a Replay button.
+// appear over the last frame. (No replay button.)
 // The page is served in the finished state (no JavaScript or reduced motion = still
 // end frame with everything visible). A tiny inline script switches to "play" before
 // first paint, so there is no flash of the end state.
 // Stills: hero-film-start.webp (shown until the video is ready), hero-film-end.webp.
 // The previous hero is kept in SkyHero.js.
 const ID = 'home-hero';
-const FILM = '/images/hero-film.mp4?v=2';
+const FILM = '/images/hero-film.mp4?v=3';
 // 1080p for tablets and desktops; phones get the lighter 720p file (both H.264).
-const FILM_HD = '/images/hero-film-hd.mp4?v=2';
+const FILM_HD = '/images/hero-film-hd.mp4?v=3';
 const pickFilm = () => (window.innerWidth >= 768 ? FILM_HD : FILM);
 const captions = [
   [0, 3.4, 'Every family deserves a place to call home.'],
@@ -61,9 +61,9 @@ export default function VideoHero() {
   return (
     <section ref={ref} id={ID} suppressHydrationWarning className="vh relative h-[calc(100svh-80px)] min-h-[600px] overflow-hidden bg-[#e9e6e1] sm:h-[calc(100svh-96px)] xl:h-[calc(100svh-137px)]" aria-label="Get Home Realty">
       <script dangerouslySetInnerHTML={{ __html: boot }} />
-      <img src="/images/hero-film-start.webp?v=2" alt="" fetchPriority="high" className="vh-start absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-center" />
-      <img src="/images/hero-film-end.webp?v=2" alt="" loading="eager" className="vh-endimg absolute inset-0 h-full w-full object-cover object-[82%_50%] md:object-center" />
-      <video ref={vid} poster="/images/hero-film-start.webp?v=2" muted playsInline preload="none" onTimeUpdate={onTime} onEnded={finish} aria-hidden className="vh-video absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-center" />
+      <img src="/images/hero-film-start.webp?v=3" alt="" fetchPriority="high" className="vh-start absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[50%_0%]" />
+      <img src="/images/hero-film-end.webp?v=3" alt="" loading="eager" className="vh-endimg absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[50%_0%]" />
+      <video ref={vid} poster="/images/hero-film-start.webp?v=3" muted playsInline preload="none" onTimeUpdate={onTime} onEnded={finish} aria-hidden className="vh-video absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[50%_0%]" />
 
       {/* Captions during the film */}
       <div className="vh-caps pointer-events-none absolute inset-x-0 top-0 z-20 bg-[linear-gradient(180deg,rgba(10,18,32,.55)_0%,rgba(10,18,32,.25)_55%,transparent_100%)] px-5 pb-[10svh] pt-[8svh] md:px-10 xl:px-20" aria-hidden>
@@ -103,10 +103,6 @@ export default function VideoHero() {
           </div>
         </div>
 
-        <button type="button" onClick={play} className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full border border-[#0f1d33]/20 bg-white/60 px-4 py-2 text-[13px] font-medium text-[#0f1d33] backdrop-blur transition hover:bg-white/90">
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-          Replay
-        </button>
       </div>
     </section>
   );

@@ -81,7 +81,7 @@ export default function Sold() {
       </section>
 
       {/* Sold prices by city: photo tiles with the price hidden until registration. */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <div className={`${wrap} mb-10 flex flex-wrap items-end justify-between gap-6`}>
           <div>
             <p className={`${label} text-muted`}>Sold prices by city</p>
@@ -138,7 +138,7 @@ export default function Sold() {
       </section>
 
       {/* Why sold prices matter */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <div className={wrap}>
           <p className={`${label} text-muted`}>Why it matters</p>
           <h2 className={`mt-3 max-w-[760px] ${h2} text-[#111]`}>Make your next move with real numbers</h2>
@@ -178,7 +178,7 @@ export default function Sold() {
                 { name: 'phone', type: 'tel', placeholder: '(555) 555-5555' },
                 { name: 'city', label: 'Area', placeholder: 'City / neighbourhood' },
               ]}
-              fieldClass="h-12 w-full rounded-full border border-transparent bg-[#f4f2ee] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white"
+              fieldClass="h-12 w-full rounded-full border border-[#111]/15 bg-white shadow-[0_1px_2px_rgba(17,17,17,.06)] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white"
               submitClass="inline-flex h-12 w-full items-center justify-center rounded-full bg-brand text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
               submitLabel="Send me sold prices"
             />

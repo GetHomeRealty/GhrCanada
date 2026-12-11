@@ -20,7 +20,7 @@ export default function TeamGrid({ team, roles, photos }) {
   const pages = Math.max(1, Math.ceil(all.length / PER));
   const list = all.slice((page - 1) * PER, page * PER);
   const go = (p) => { setPage(p); document.getElementById('team-top')?.scrollIntoView({ behavior: 'smooth' }); };
-  const box = 'h-12 w-full rounded-full border border-transparent bg-[#f4f2ee] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white';
+  const box = 'h-12 w-full rounded-full border border-[#111]/15 bg-white shadow-[0_1px_2px_rgba(17,17,17,.06)] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white';
   const lab = 'mb-1.5 block pl-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted';
   return (
     <>

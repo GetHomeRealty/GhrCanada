@@ -8,7 +8,7 @@ import { sendLead } from '@/lib/lead-client';
 // added to the message as "Label: value".
 //
 // Homepage form style: rounded warm fields and a red pill button (the defaults).
-export const formField = 'h-12 w-full rounded-full border border-transparent bg-[#f4f2ee] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white';
+export const formField = 'h-12 w-full rounded-full border border-[#111]/15 bg-white shadow-[0_1px_2px_rgba(17,17,17,.06)] px-5 text-[15px] text-[#111] outline-none transition placeholder:text-[#111]/45 focus:border-[#111]/30 focus:bg-white';
 export const formSubmit = 'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-8 text-[15px] font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60';
 
 // field: { name, placeholder, type, options, span (1-3 grid columns), rows, required }
