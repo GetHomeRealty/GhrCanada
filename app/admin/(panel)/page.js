@@ -78,8 +78,9 @@ export default async function Dashboard({ searchParams }) {
   const contentTone = { team: 'blue', precon: 'amber', testimonials: 'green', reviewVideos: 'violet', posts: 'red' };
   return (
     <>
-      {/* Welcome banner */}
-      <section className="relative mb-6 overflow-hidden rounded-2xl bg-[linear-gradient(120deg,#0f1d33_0%,#1b2f52_55%,#7a1220_100%)] px-6 py-7 text-white shadow-[0_20px_50px_-28px_rgba(15,29,51,.8)] sm:px-8">
+      {/* Welcome banner: stays pinned under the top bar while the dashboard scrolls (desktop). */}
+      <div className="mb-6 lg:sticky lg:top-14 lg:z-10 lg:-mx-8 lg:-mt-8 lg:bg-[#f6f6f8] lg:px-8 lg:pb-4 lg:pt-8 lg:mb-2">
+      <section className="relative overflow-hidden rounded-2xl bg-[linear-gradient(120deg,#0f1d33_0%,#1b2f52_55%,#7a1220_100%)] px-6 py-7 text-white shadow-[0_20px_50px_-28px_rgba(15,29,51,.8)] sm:px-8">
         <span aria-hidden className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-[#d2161e]/40 blur-[70px]" />
         <span aria-hidden className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-[#2c56c8]/30 blur-[70px]" />
         <div className="relative flex flex-wrap items-end justify-between gap-5">
@@ -94,6 +95,7 @@ export default async function Dashboard({ searchParams }) {
           </div>
         </div>
       </section>
+      </div>
 
       {denied && <Notice kind="warn">Only admins can open that page.</Notice>}
       {(() => { const n = list('testimonials').filter((t) => t.pending).length; return n > 0 && <Notice kind="warn">{n} new review{n > 1 ? 's' : ''} from the website waiting for approval. <Link className="font-semibold underline" href="/admin/c/testimonials">Review now</Link></Notice>; })()}
