@@ -45,8 +45,8 @@ export default function Sidebar({ logo, logoLight, groups, isAdmin, showLeads = 
   );
   return (
     <>
-      <button type="button" onClick={() => setOpen(!open)} className="fixed left-3 top-3 z-50 rounded-lg border border-[#e2e2e6] bg-white p-2 lg:hidden" aria-label="Menu" aria-expanded={open}>
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+      <button type="button" onClick={() => setOpen(!open)} className={`fixed top-3 z-50 rounded-lg border border-[#e2e2e6] bg-white p-2 shadow-sm transition-[left] lg:hidden ${open ? 'left-[260px]' : 'left-3'}`} aria-label={open ? 'Close menu' : 'Menu'} aria-expanded={open}>
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={open ? 'M6 6l12 12M18 6 6 18' : 'M3 6h18M3 12h18M3 18h18'} /></svg>
       </button>
       <aside className={`fixed inset-y-0 left-0 z-40 w-[248px] flex flex-col overflow-hidden bg-[linear-gradient(180deg,#0f1d33_0%,#14243f_55%,#1c1630_100%)] px-3 pb-2.5 pt-2.5 transition-transform lg:translate-x-0 ${open ? 'translate-x-0 shadow-xl' : '-translate-x-full'}`}>
         <span aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#d2161e]/25 blur-[60px]" />

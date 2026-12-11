@@ -43,15 +43,15 @@ const statBg = {
 function Stat({ label, value, href, icon, tone = 'blue', hint }) {
   const [bg, tile, accent, pill] = statBg[tone];
   return (
-    <Link href={href} className={`group relative block overflow-hidden rounded-2xl border p-5 shadow-[0_1px_2px_rgba(16,24,40,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-18px_rgba(16,24,40,.35)] ${bg}`}>
+    <Link href={href} className={`group relative block overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,24,40,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-18px_rgba(16,24,40,.35)] ${bg}`}>
       <span aria-hidden className={`pointer-events-none absolute -bottom-6 -right-4 opacity-[0.08] transition duration-300 group-hover:scale-110 ${accent}`}><Icon d={icon} className="h-24 w-24" /></span>
       <div className="relative flex items-start justify-between gap-3">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#5b6070]">{label}</p>
-          <p className={`mt-3 text-[36px] font-bold leading-none tracking-tight ${accent}`}>{value}</p>
-          {hint && <p className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11.5px] font-medium ${pill}`}>{hint}</p>}
+          <p className="text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] text-[#5b6070] sm:text-[12px] sm:tracking-[0.08em]">{label}</p>
+          <p className={`mt-2.5 text-[30px] font-bold sm:mt-3 sm:text-[36px] leading-none tracking-tight ${accent}`}>{value}</p>
+          {hint && <p className={`mt-2 inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] sm:px-2.5 sm:text-[11.5px] font-medium ${pill}`}>{hint}</p>}
         </div>
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-md ${tile}`}><Icon d={icon} /></span>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white shadow-md sm:h-11 sm:w-11 sm:rounded-xl ${tile}`}><Icon d={icon} /></span>
       </div>
     </Link>
   );
@@ -116,7 +116,7 @@ export default async function Dashboard({ searchParams }) {
                 <p className="text-[12px] text-[#9a9eab]">Latest form submissions from the website</p>
               </div>
             </div>
-            <Link href="/admin/leads" className="rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#d2161e] transition hover:bg-[#fdecec]">All leads →</Link>
+            <Link href="/admin/leads" className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#d2161e] transition hover:bg-[#fdecec]">All leads →</Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
