@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import QuickForm from './QuickForm';
+import ConsentEmbed from './ConsentEmbed';
 
 const n5 = ['1', '2', '3', '4', '5', '5+'];
 const fields = [
@@ -37,11 +38,9 @@ export default function HomeValueForm({ defaultPlace = 'Mississauga, ON' }) {
       <div>
         <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-muted">On the map</p>
         <h2 className="mb-6 mt-2 font-modern text-[clamp(1.6rem,2.6vw,2.2rem)] font-light tracking-tight text-[#111]">Your home&apos;s location</h2>
-        <iframe
+        <ConsentEmbed
           title="Map of your home"
           className="h-[360px] w-full rounded-2xl border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
           src={`https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`}
         />
         <p className="mt-4 text-[14px] text-muted">Type your address on the left to update the map.</p>

@@ -96,11 +96,14 @@ body { @apply bg-white text-ink antialiased; }
 .banner-zoom { transform: scale(1.02); }
 @media (prefers-reduced-motion: no-preference) { .banner-zoom { animation: banner-zoom 14s cubic-bezier(.2,.6,.2,1) both; } }
 
-/* Home video hero (components/home/VideoHero.js): served finished, switched to "play" before paint */
+/* Home video hero (components/home/VideoHero.js): served finished. The root layout marks <html data-motion="ok">
+   before first paint (unless reduced motion), which shows the start frame until the film runs. */
 .vh .vh-start, .vh .vh-video, .vh .vh-caps { opacity: 0; }
 .vh .vh-end { transition: opacity .9s ease; }
-.vh[data-phase='play'] .vh-start, .vh[data-phase='play'] .vh-video, .vh[data-phase='play'] .vh-caps { opacity: 1; }
-.vh[data-phase='play'] .vh-endimg, .vh[data-phase='play'] .vh-end { opacity: 0; pointer-events: none; }
+.vh[data-phase='play'] .vh-start, .vh[data-phase='play'] .vh-video, .vh[data-phase='play'] .vh-caps,
+html[data-motion='ok'] .vh:not([data-phase]) .vh-start, html[data-motion='ok'] .vh:not([data-phase]) .vh-caps { opacity: 1; }
+.vh[data-phase='play'] .vh-endimg, .vh[data-phase='play'] .vh-end,
+html[data-motion='ok'] .vh:not([data-phase]) .vh-endimg, html[data-motion='ok'] .vh:not([data-phase]) .vh-end { opacity: 0; pointer-events: none; }
 .vh[data-phase='done'] .vh-video { opacity: 1; }
 
 /* When the film ends, ease the final shot: on desktop a little right so the family clears the

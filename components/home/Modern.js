@@ -278,6 +278,11 @@ export function Team() {
                 <p className="font-modern text-[19px] font-normal tracking-tight text-[#111] group-hover:text-brand">{m.name}</p>
                 <p className="mt-0.5 text-[13px] text-muted">{m.role}</p>
               </Link>
+              {m.phone && (
+                <a href={`tel:+${String(m.phone).replace(/\D/g, '')}`} className="mt-1.5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111] transition hover:text-brand" aria-label={`Call ${m.name}: ${m.phone}`}>
+                  <Phone className="h-3.5 w-3.5 text-brand" />{m.phone}
+                </a>
+              )}
             </div>
           ))}
         </Carousel>

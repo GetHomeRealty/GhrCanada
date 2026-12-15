@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useSite } from '@/components/SiteProvider';
 import { Phone, Mail, Pin, WhatsApp, socialIcons } from './Icons';
+import { openCookieSettings } from './consent';
 
 const cols = [
   [['City of Toronto', '/properties?place=Toronto'], ['City of Vaughan', '/properties?place=Vaughan'], ['City of Mississauga', '/properties?place=Mississauga'], ['City of Caledon', '/properties?place=Caledon']],
@@ -80,6 +81,7 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
               <Link href="/terms-and-conditions" className="hover:underline">Terms of Service</Link><span>|</span>
               <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link><span>|</span>
               <Link href="/cookie-policy" className="hover:underline">Cookie Policy</Link><span>|</span>
+              <button type="button" onClick={openCookieSettings} className="whitespace-nowrap font-semibold hover:underline">Cookie Settings</button><span>|</span>
               <a href={site.crmLogin} className="hover:underline">CRM Login</a><span>|</span>
               <a href="/admin" rel="nofollow" className="hover:underline">Manage Website</a>
             </p>

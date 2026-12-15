@@ -2,17 +2,18 @@
 import { useState } from 'react';
 
 const TYPES = {
-  'Buyer & Seller': ['First Time Home Buyer', 'Foreclosure Home Buyer', 'Affordable Home Buyer', 'Pre-development Home Buyer', 'Pre-construction Condo Buyer', 'Apartment/Condo Buyer', 'Luxury Home Buyer', 'Commercial Buyer', 'First Time Home Seller', 'Undecided Home Seller', 'Future Home Seller'],
   Seller: ['First Time Home Seller', 'Undecided Home Seller', 'Future Home Seller'],
   Buyer: ['First Time Home Buyer', 'Foreclosure Home Buyer', 'Affordable Home Buyer', 'Pre-development Home Buyer', 'Pre-construction Condo Buyer', 'Apartment/Condo Buyer', 'Luxury Home Buyer', 'Commercial Buyer'],
   Renter: ['Apartment/Condo Renter', 'House Renter', 'Basement Renter', 'Commercial Lease'],
+  Tenant: ['Apartment/Condo Tenant', 'House Tenant', 'Basement Tenant', 'Commercial Tenant'],
+  Landlord: ['First Time Landlord', 'Condo/Apartment Landlord', 'House Landlord', 'Basement Landlord', 'Commercial Landlord'],
 };
 
 const field = 'h-[54px] w-full rounded-full border border-[#111]/15 bg-white px-5 text-[15px] outline-none focus:border-brand';
 
 // The "I AM A" strip under the hero: one-line free consultation request.
 export default function IAmBar() {
-  const [role, setRole] = useState('Buyer & Seller');
+  const [role, setRole] = useState('Seller');
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
 

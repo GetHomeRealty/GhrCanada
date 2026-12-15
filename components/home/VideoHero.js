@@ -11,8 +11,8 @@ import ClientBadge from './ClientBadge';
 // their home. Captions follow the film; when it ends the brand title, buttons and stats
 // appear over the last frame. (No replay button.)
 // The page is served in the finished state (no JavaScript or reduced motion = still
-// end frame with everything visible). A tiny inline script switches to "play" before
-// first paint, so there is no flash of the end state.
+// end frame with everything visible). The root layout sets <html data-motion="ok"> before
+// first paint, so the start frame shows instead of a flash of the end state.
 // Stills: hero-film-start.webp (shown until the video is ready), hero-film-end.webp.
 // The previous hero is kept in SkyHero.js.
 const ID = 'home-hero';
@@ -25,7 +25,6 @@ const captions = [
   [3.4, 6.4, 'Beside you through every season.'],
   [6.4, 9.2, 'A Tradition of Trust.'],
 ];
-const boot = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('${ID}').setAttribute('data-phase','play')}}catch(e){}})()`;
 
 export default function VideoHero() {
   const site = useSite();
@@ -49,7 +48,7 @@ export default function VideoHero() {
   };
 
   useEffect(() => {
-    if (ref.current.getAttribute('data-phase') === 'play') play();
+    if (document.documentElement.getAttribute('data-motion') === 'ok') play();
     else setBadge(1);
   }, []);
 
@@ -59,8 +58,7 @@ export default function VideoHero() {
   };
 
   return (
-    <section ref={ref} id={ID} suppressHydrationWarning className="vh relative h-[calc(100svh-80px)] min-h-[600px] overflow-hidden bg-[#e9e6e1] sm:h-[calc(100svh-96px)] xl:h-[calc(100svh-137px)]" aria-label="Get Home Realty">
-      <script dangerouslySetInnerHTML={{ __html: boot }} />
+    <section ref={ref} id={ID} className="vh relative h-[calc(100svh-80px)] min-h-[600px] overflow-hidden bg-[#e9e6e1] sm:h-[calc(100svh-96px)] xl:h-[calc(100svh-137px)]" aria-label="Get Home Realty">
       <img src="/images/hero-film-start.webp?v=3" alt="" fetchPriority="high" className="vh-start absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[50%_0%]" />
       <img src="/images/hero-film-end.webp?v=3" alt="" loading="eager" className="vh-endimg absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[50%_0%]" />
       <video ref={vid} poster="/images/hero-film-start.webp?v=3" muted playsInline preload="none" onTimeUpdate={onTime} onEnded={finish} aria-hidden className="vh-video absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[50%_0%]" />

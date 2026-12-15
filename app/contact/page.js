@@ -4,6 +4,7 @@ import { Team } from '@/components/home/Modern';
 import { Phone, Mail, WhatsApp, Pin } from '@/components/Icons';
 import { getSite, getFullAddress } from '@/lib/content';
 import { withKeywords } from '@/lib/seo';
+import ConsentEmbed from '@/components/ConsentEmbed';
 
 export const generateMetadata = withKeywords('contact', {
   title: { absolute: 'Contact Real Estate Agent in GTA | Get Home Realty' },
@@ -77,11 +78,9 @@ export default function Contact() {
         <Team />
       </div>
 
-      <iframe
+      <ConsentEmbed
         title={`Map: ${fullAddress}`}
         className="block h-[415px] w-full border-0"
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
         src={`https://www.google.com/maps?q=${encodeURIComponent(`Get Home Realty, ${fullAddress}`)}&output=embed`}
       />
     </>

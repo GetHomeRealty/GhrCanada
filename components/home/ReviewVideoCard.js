@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import ConsentEmbed from '../ConsentEmbed';
 
 const reelId = (url) => String(url || '').match(/instagram\.com\/(?:[^/]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/)?.[1];
 
@@ -28,7 +29,7 @@ function Player({ v, onClose }) {
         {v.video ? (
           <video src={v.video} poster={v.poster || undefined} controls autoPlay playsInline className="h-full w-full object-contain" />
         ) : id ? (
-          <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={`Review from ${v.name} on Instagram`} className="h-full w-full bg-white" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+          <ConsentEmbed kind="instagram" src={`https://www.instagram.com/reel/${id}/embed/`} title={`Review from ${v.name} on Instagram`} className="h-full w-full bg-white" iframeProps={{ allow: 'autoplay; encrypted-media; picture-in-picture', allowFullScreen: true }} />
         ) : null}
       </div>
       <button type="button" onClick={onClose} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/30" aria-label="Close video">

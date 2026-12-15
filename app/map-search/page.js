@@ -4,6 +4,7 @@ import CreaNotice from '@/components/CreaNotice';
 import ListingsComingSoon from '@/components/ListingsComingSoon';
 import { searchListings, LISTINGS_LIVE } from '@/lib/listings';
 import { withKeywords } from '@/lib/seo';
+import ConsentEmbed from '@/components/ConsentEmbed';
 
 export const generateMetadata = withKeywords('map', {
   title: { absolute: 'Map Search: Homes for Sale on the Map | Get Home Realty' },
@@ -19,11 +20,9 @@ export default async function MapSearch({ searchParams }) {
     <>
       <FindProperty action="/map-search" value={q.place || ''} q={q} placeholder="Address or city" kicker="Map search" title="Search on the map" />
       <div className="grid lg:grid-cols-[1fr_minmax(0,560px)]">
-        <iframe
+        <ConsentEmbed
           title={`Map of ${place}`}
           className="h-[420px] w-full border-0 lg:sticky lg:top-[137px] lg:h-[calc(100vh-137px)]"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
           src={`https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`}
         />
         <div className="p-5">

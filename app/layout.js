@@ -10,6 +10,7 @@ import { siteDefaults } from '@/lib/site';
 import { getSite, getFullAddress, getNumbers, getTestimonials } from '@/lib/content';
 import SiteProvider from '@/components/SiteProvider';
 import { siteKeywords, JsonLd, HOME_TITLE, HOME_DESCRIPTION } from '@/lib/seo';
+import CookieBar from '@/components/CookieBar';
 
 // Inter Tight is the site font; Montserrat is only for the hero's "GET HOME" word.
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat', weight: ['800'], display: 'swap' });
@@ -101,7 +102,12 @@ export default function RootLayout({ children }) {
     reviewCount: getTestimonials().length,
   };
   return (
-    <html lang="en-CA" data-scroll-behavior="smooth" className={`${montserrat.variable} ${interTight.variable}`}>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={`${montserrat.variable} ${interTight.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Before first paint: lets the home hero film start without flashing its end frame (VideoHero.js).
+            Lives here because the root layout is only rendered once per visit. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-motion','ok')}catch(e){}" }} />
+      </head>
       <body>
         <SiteProvider value={shared}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">
@@ -112,6 +118,7 @@ export default function RootLayout({ children }) {
         <HideOnLanding>
           <Footer logo={<Logo light />} socialPhotos={[media('social-1'), media('social-2')].map((x) => x ?? 'photo')} socialTiles={Object.fromEntries(Object.keys(site.social).map((k) => [k, media(`social-${k}`)]))} />
           <ChatWidget />
+          <CookieBar />
         </HideOnLanding>
         <JsonLd data={orgJsonLdOf(site)} />
         <noscript><p className="p-4 text-center text-sm">Call us at {site.phone} · {fullAddress}</p></noscript>
