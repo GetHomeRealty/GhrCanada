@@ -65,7 +65,7 @@ export default function Contact() {
               { name: 'message', type: 'textarea', placeholder: 'Message', rows: 5, span: 2 },
             ]}
             consent
-            iam={['Buyer & Seller', 'Seller', 'Buyer', 'Renter', 'Staging Service']}
+            iam={['Seller', 'Buyer', 'Tenant', 'Landlord', 'Staging Service']}
             iamLabel="I am a"
             iamClass="order-first [&_legend]:mb-3 [&_legend]:text-[11px] [&_legend]:font-medium [&_legend]:uppercase [&_legend]:tracking-[0.18em] [&_legend]:text-muted [&>div]:gap-2 [&_label]:rounded-full [&_label]:border [&_label]:border-[#111]/15 [&_label]:px-4 [&_label]:py-2 [&_label]:text-[14px] [&_label]:text-[#111] [&_label]:transition [&_label:hover]:border-[#111]/40 [&_label:has(:checked)]:border-brand [&_label:has(:checked)]:bg-brand [&_label:has(:checked)]:text-white [&_label:has(:focus-visible)]:ring-2 [&_label:has(:focus-visible)]:ring-brand/40 [&_input]:sr-only"
             submitLabel="Send message"

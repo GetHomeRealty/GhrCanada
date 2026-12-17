@@ -59,7 +59,7 @@ function IAm({ star = false, className = '' }) {
     <fieldset className={className}>
       <legend className={`${h5} mb-2 px-1`}>I am a:{star && <span className="text-[#dc3545]">*</span>}</legend>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {['Buyer', 'Seller', 'Renter', 'Investor'].map((o, i) => (
+        {['Buyer', 'Seller', 'Tenant', 'Investor'].map((o, i) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name="iam" value={o} defaultChecked={i === 0} className="peer sr-only" />
             <span className="block rounded border border-[#f80505] p-2.5 text-center transition peer-checked:bg-[#f80505] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#f80505]/40">{o}</span>

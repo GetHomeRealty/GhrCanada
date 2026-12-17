@@ -105,7 +105,7 @@ export default async function Profile({ params }) {
               { name: 'message', type: 'textarea', placeholder: 'Message', rows: 6, className: '!h-[180px]', wrapClass: 'sm:col-start-2 sm:row-start-2 sm:row-span-3' },
             ]}
             defaultMessage={`Hi ${m.name}. I have come across your profile and I am interested in your services as a ${m.role}.`}
-            iam={['Buyer & Seller', 'Seller', 'Buyer', 'Renter']}
+            iam={['Seller', 'Buyer', 'Tenant', 'Landlord']}
             iamClass="order-first"
             consent
             submitLabel="SUBMIT"

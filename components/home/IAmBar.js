@@ -4,7 +4,6 @@ import { useState } from 'react';
 const TYPES = {
   Seller: ['First Time Home Seller', 'Undecided Home Seller', 'Future Home Seller'],
   Buyer: ['First Time Home Buyer', 'Foreclosure Home Buyer', 'Affordable Home Buyer', 'Pre-development Home Buyer', 'Pre-construction Condo Buyer', 'Apartment/Condo Buyer', 'Luxury Home Buyer', 'Commercial Buyer'],
-  Renter: ['Apartment/Condo Renter', 'House Renter', 'Basement Renter', 'Commercial Lease'],
   Tenant: ['Apartment/Condo Tenant', 'House Tenant', 'Basement Tenant', 'Commercial Tenant'],
   Landlord: ['First Time Landlord', 'Condo/Apartment Landlord', 'House Landlord', 'Basement Landlord', 'Commercial Landlord'],
 };
