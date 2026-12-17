@@ -33,7 +33,7 @@ export default function ChatWidget() {
               <p>Hi, there! 👋</p>
               <p>How can I help you?</p>
             </div>
-            <a href={`${site.whatsapp}?text=${encodeURIComponent('Hi, I found you on gethomerealty.ca')}`} target="_blank" rel="noopener" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#25d366] py-2 text-sm font-semibold text-white hover:brightness-95">
+            <a href={`${site.whatsapp}?text=${encodeURIComponent("Hello Get Home Realty, I'd like some help with buying, selling or renting a home.")}`} target="_blank" rel="noopener" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#25d366] py-2 text-sm font-semibold text-white hover:brightness-95">
               <WhatsApp className="h-4 w-4" /> Start Chat
             </a>
           </div>
