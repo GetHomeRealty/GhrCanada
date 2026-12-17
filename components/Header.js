@@ -134,54 +134,85 @@ export default function Header({ logo }) {
             </Link>
           </nav>
         </div>
-        <button
-          className="rounded-md bg-brand px-3 py-2 text-sm font-semibold text-white xl:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
+        {/* Phones/tablets: quick-call button and menu button */}
+        <div className="flex items-center gap-2 xl:hidden">
+          <a href={site.phoneHref} aria-label={`Call ${site.phone}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-brand/25 bg-[#fff1f1] text-brand transition active:scale-95">
+            <Phone className="h-[18px] w-[18px]" />
+          </a>
+          <button
+            className="flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#dc3d4a] to-brand px-4 text-sm font-semibold text-white shadow-[0_6px_14px_rgba(196,20,36,0.3)] transition active:scale-95"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            <span className="relative block h-3 w-4" aria-hidden>
+              <span className={`absolute left-0 h-[2px] w-4 rounded bg-white transition-all duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 top-[5px] h-[2px] w-4 rounded bg-white transition-opacity duration-200 ${open ? 'opacity-0' : ''}`} />
+              <span className={`absolute left-0 h-[2px] w-4 rounded bg-white transition-all duration-300 ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
+            </span>
+            {open ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
+      {/* Red accent line along the bottom on phones/tablets (doesn't change the header height) */}
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc3d4a] via-[#e4525e] to-[#ec6872] xl:hidden" aria-hidden />
       {open && (
-        <nav id="mobile-nav" className="max-h-[75vh] overflow-y-auto border-t border-ink/10 bg-white xl:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="max-h-[calc(100svh-80px)] overflow-y-auto border-t border-ink/10 bg-gradient-to-b from-white to-[#fff5f5] xl:hidden" aria-label="Mobile">
           <ul className="px-4 py-3 sm:px-8">
-            {nav.map((item) => (
-              <li key={item.label} className="border-b border-ink/5 py-1">
-                {item.href ? (
-                  <Link href={item.href} onClick={() => setOpen(false)} className="block py-2 text-sm font-semibold uppercase">{item.label}</Link>
-                ) : (
-                  <details>
-                    <summary className="cursor-pointer py-2 text-sm font-semibold uppercase">{item.label}</summary>
-                    {item.groups ? (
-                      item.groups.map((g) => (
-                        <div key={g.title} className="pb-2 pl-3">
-                          <p className="pt-1 text-xs font-bold uppercase text-brand">{g.title}</p>
-                          <ul>
-                            {g.links.map((c) => (
-                              <li key={c.href}><MenuLink l={c} onClick={() => setOpen(false)} className="block py-1.5 text-sm text-muted" /></li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))
-                    ) : (
-                      <ul className="pb-2 pl-3">
-                        {item.children.map((c) => (
-                          <li key={c.href}>
-                            <MenuLink l={c} onClick={() => setOpen(false)} className="block py-1.5 text-sm text-muted" />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </details>
-                )}
-              </li>
-            ))}
-            <li className="flex flex-wrap gap-3 pt-3 text-sm">
-              <a href={site.phoneHref} className="btn-brand">Call {site.phone}</a>
-              <a href={site.crmLogin} className="btn-ghost">Log in</a>
-            </li>
+            {nav.map((item) => {
+              const active = isActive(item, path);
+              const row = `relative flex items-center justify-between rounded-lg py-2.5 pl-3 pr-2 text-[14px] font-semibold uppercase ${active ? 'bg-[#fdecee] text-brand before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand' : 'text-ink'}`;
+              return (
+                <li key={item.label} className="border-b border-ink/5 py-1 last:border-0">
+                  {item.href ? (
+                    <Link href={item.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className={row}>{item.label}</Link>
+                  ) : (
+                    <details className="group/d" open={active || undefined}>
+                      <summary className={`${row} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                        {item.label}<Chevron className="h-4 w-4 text-brand transition-transform duration-200 group-open/d:rotate-180" />
+                      </summary>
+                      {item.groups ? (
+                        item.groups.map((g) => (
+                          <div key={g.title} className="pb-2 pl-4">
+                            <p className="pt-2 text-[11px] font-bold uppercase tracking-[1.5px] text-brand">{g.title}</p>
+                            <ul>
+                              {g.links.map((c) => (
+                                <li key={c.href}><MenuLink l={c} onClick={() => setOpen(false)} className="block border-l-2 border-ink/10 py-1.5 pl-3 text-sm text-[#555] active:border-brand active:text-brand" /></li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))
+                      ) : (
+                        <ul className="pb-2 pl-4 pt-1">
+                          {item.children.map((c) => (
+                            <li key={c.href}>
+                              <MenuLink l={c} onClick={() => setOpen(false)} className="block border-l-2 border-ink/10 py-1.5 pl-3 text-sm text-[#555] active:border-brand active:text-brand" />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </details>
+                  )}
+                </li>
+              );
+            })}
           </ul>
+          <div className="mx-4 mb-4 rounded-2xl bg-gradient-to-r from-[#dc3d4a] via-[#e4525e] to-[#ec6872] p-4 text-white sm:mx-8">
+            <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
+              <a href={site.phoneHref} className="flex items-center justify-center gap-1.5 rounded-full bg-white py-2.5 text-brand"><Phone className="h-4 w-4" />Call us</a>
+              <Link href="/show-my-property-value" onClick={() => setOpen(false)} className="flex items-center justify-center gap-1.5 rounded-full border border-white/60 py-2.5">Home value <Arrow className="h-4 w-4" /></Link>
+            </div>
+            <div className="mt-3 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                {Object.entries(site.social).map(([k, href]) => {
+                  const I = socialIcons[k];
+                  return <a key={k} href={href} target="_blank" rel="noopener" aria-label={k} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20"><I className="h-4 w-4" /></a>;
+                })}
+              </div>
+              <a href={site.crmLogin} className="rounded-full bg-white/20 px-4 py-1.5 text-[13px] font-bold uppercase">Log in</a>
+            </div>
+          </div>
         </nav>
       )}
     </header>
