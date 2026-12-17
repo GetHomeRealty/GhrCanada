@@ -22,22 +22,25 @@ const socialOrder = ['instagram', 'facebook', 'linkedin', 'youtube'];
 export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
   const site = useSite();
   return (
-    <footer className="mt-[90px]">
-      <div className="bg-gradient-to-b from-black via-[#0b0c0f] to-coal text-white">
-        <div className="mx-auto max-w-[1320px] px-6 pb-10 pt-12 md:pt-14">
+    <footer className="mt-8 md:mt-12">
+      {/* Red accent line, same gradient as the header's contact bar */}
+      <div className="h-1 bg-gradient-to-r from-[#8e0c18] via-brand to-[#e8323f]" aria-hidden />
+      <div className="relative overflow-hidden bg-gradient-to-b from-black via-[#0b0c0f] to-coal text-white">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[380px] w-[380px] rounded-full bg-brand/15 blur-[110px]" aria-hidden />
+        <div className="relative mx-auto max-w-[1320px] px-6 pb-10 pt-8 md:pt-12">
           {/* Follow us */}
           <div className="mb-10 flex flex-col items-center justify-between gap-5 border-b border-white/10 pb-10 md:flex-row">
             <div className="text-center md:text-left">
               <p className="text-[12px] font-bold uppercase tracking-[2px] text-brand">Follow us</p>
-              <p className="mt-1 text-[20px] font-semibold leading-tight">New listings, market tips and videos</p>
+              <p className="mt-1 text-[22px] font-semibold leading-tight">New listings, market tips <span className="text-[#ff5a66]">and videos</span></p>
             </div>
             <ul className="grid w-full grid-cols-2 gap-3 sm:w-auto sm:grid-cols-4">
               {socialOrder.filter((k) => site.social[k]).map((k) => {
                 const I = socialIcons[k];
                 return (
                   <li key={k}>
-                    <a href={site.social[k]} target="_blank" rel="noopener" aria-label={`Get Home Realty on ${socialNames[k]}`} className="group/s flex h-12 items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-5 text-[14px] font-medium transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand">
-                      <I className="h-[18px] w-[18px]" />{socialNames[k]}
+                    <a href={site.social[k]} target="_blank" rel="noopener" aria-label={`Get Home Realty on ${socialNames[k]}`} className="group/s flex h-12 items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1 pl-1.5 pr-5 text-[14px] font-semibold transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:shadow-[0_8px_20px_rgba(196,20,36,0.4)]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand transition group-hover/s:bg-white group-hover/s:text-brand"><I className="h-[17px] w-[17px]" /></span>{socialNames[k]}
                     </a>
                   </li>
                 );
@@ -74,8 +77,8 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 bg-coal text-white">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-6 py-[8px] text-[14px] font-semibold">
+      <div className="border-t border-white/15 bg-[#9c101c] text-white">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-6 py-3 text-[14px] font-semibold">
           <div className="min-w-0">
             <p className="flex flex-wrap gap-x-2.5 gap-y-1 [&_a]:whitespace-nowrap">
               <Link href="/terms-and-conditions" className="hover:underline">Terms of Service</Link><span>|</span>

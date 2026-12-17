@@ -49,13 +49,25 @@ export function SectionHead({ kicker, title, href, linkLabel = 'View all', dark 
 
 // Words turn from grey to black one by one as the paragraph scrolls up.
 // Words light up one after another when the block comes into view (inside <RevealOnView>).
+// Phrases wrapped in [square brackets] get one red gradient running across the phrase.
+const hiText = 'bg-gradient-to-r from-[#ff4d5a] via-brand to-[#8e0c18] bg-clip-text text-transparent [box-decoration-break:clone]';
 function RevealWords({ text, step = 0.035 }) {
-  const words = text.split(' ');
-  return words.map((w, i) => (
-    <span key={i} className="transition-opacity duration-700 ease-out group-data-[state=wait]:opacity-[.14]" style={{ transitionDelay: `${(i * step).toFixed(2)}s` }}>
-      {w}{i < words.length - 1 ? ' ' : ''}
-    </span>
-  ));
+  let n = 0;
+  const parts = text.split(/(\[[^\]]+\])/).filter(Boolean);
+  const total = text.replace(/[[\]]/g, '').split(' ').length;
+  return parts.map((part, pi) => {
+    const hi = part.startsWith('[');
+    const words = part.replace(/[[\]]/g, '').split(' ').filter(Boolean);
+    const spans = words.map((w) => {
+      const i = n++;
+      return (
+        <span key={i} className="transition-opacity duration-700 ease-out group-data-[state=wait]:opacity-[.14]" style={{ transitionDelay: `${(i * step).toFixed(2)}s` }}>
+          {w}{i < total - 1 ? ' ' : ''}
+        </span>
+      );
+    });
+    return hi ? <span key={pi} className={hiText}>{spans}</span> : spans;
+  });
 }
 
 const statsOf = (site, team) => [
@@ -67,26 +79,30 @@ const statsOf = (site, team) => [
 
 export function Statement() {
   return (
-    <section className="bg-white pb-20 pt-24 md:pb-28 md:pt-36">
-      <RevealOnView className={`${wrap} grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16`}>
+    <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#fff6f4] to-[#fdecef] pb-14 pt-16 md:pb-20 md:pt-24">
+      {/* Soft colour blobs behind the content */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-[380px] w-[380px] rounded-full bg-[#ffd6d9] opacity-70 blur-[110px]" aria-hidden />
+      <div className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[#ffe1c7] opacity-60 blur-[120px]" aria-hidden />
+      <RevealOnView className={`${wrap} relative grid gap-12 md:grid-cols-[1fr_1.6fr] md:items-center md:gap-16`}>
         {/* Left: who we are in four figures, then a link to the About page */}
         <div className="flex flex-col">
-          <p className={`${label} flex items-center gap-3 text-muted`}><span className="h-px w-8 bg-brand" aria-hidden />About Get Home Realty</p>
-          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[#111]/10 pt-8">
+          <p className={`${label} flex items-center gap-3 text-brand`}><span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#ff4d5a] to-brand" aria-hidden />About Get Home Realty</p>
+          <dl className="mt-8 grid grid-cols-2 gap-4">
             {statsOf(getSite(), getTeam()).map(([value, text], i) => (
-              <div key={text} className="transition duration-700 ease-out group-data-[state=wait]:translate-y-4 group-data-[state=wait]:opacity-0" style={{ transitionDelay: `${0.15 + i * 0.12}s` }}>
+              <div key={text} className="relative overflow-hidden rounded-2xl border border-white bg-white/70 p-5 shadow-[0_10px_30px_rgba(196,20,36,0.08)] backdrop-blur transition duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(196,20,36,0.16)] group-data-[state=wait]:translate-y-4 group-data-[state=wait]:opacity-0" style={{ transitionDelay: `${0.15 + i * 0.12}s` }}>
+                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ff4d5a] via-brand to-[#ffb36b]" aria-hidden />
                 <dt className="sr-only">{text}</dt>
-                <dd className="font-modern text-[clamp(2.2rem,3.6vw,3.4rem)] font-light leading-none tracking-tight text-[#111]">{value}</dd>
+                <dd className="bg-gradient-to-br from-[#ff4d5a] via-brand to-[#7a0a14] bg-clip-text pb-1 font-modern text-[clamp(2rem,3.2vw,3.1rem)] font-medium leading-none tracking-tight text-transparent">{value}</dd>
                 <dd className="mt-2 text-[13px] leading-snug text-muted">{text}</dd>
               </div>
             ))}
           </dl>
-          <Link href="/about" className="group/a mt-10 inline-flex items-center gap-2 self-start border-b border-[#111] pb-1 text-[14px] font-medium text-[#111] transition hover:border-brand hover:text-brand">
+          <Link href="/about" className="group/a mt-8 inline-flex items-center gap-2 self-start rounded-full bg-gradient-to-r from-[#e8323f] to-brand-dark px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(196,20,36,0.3)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(196,20,36,0.4)]">
             More about us <Arrow className="h-4 w-4 transition group-hover/a:translate-x-1" />
           </Link>
         </div>
         <p className="font-modern text-[clamp(1.6rem,3.3vw,3.1rem)] font-light leading-[1.15] tracking-tight text-[#111]">
-          <RevealWords text="Life moves fast. Whether you're buying your first place, selling the family home or investing in what comes next, we help you move forward with clear advice, honest pricing and an agent by your side." />
+          <RevealWords text="[Life moves fast.] Whether you're buying your first place, selling the family home or investing in what comes next, we help you move forward with [clear advice, honest pricing] and [an agent by your side.]" />
         </p>
       </RevealOnView>
     </section>
@@ -174,7 +190,7 @@ const services = [
 
 export function Services() {
   return (
-    <section className="bg-[#0e0f12] py-24 text-white md:py-32">
+    <section className="bg-[#0e0f12] py-16 text-white md:py-20">
       <div className={wrap}>
         <div className="mb-12 grid gap-4 md:grid-cols-[1fr_2fr]">
           <p className={`${label} text-white/50`}>Services</p>
@@ -222,8 +238,8 @@ const support = [
 
 export function Support() {
   return (
-    <section className="bg-[#15161a] pb-24 text-white md:pb-32">
-      <div className={`${wrap} grid gap-8 border-t border-white/10 pt-20 md:grid-cols-2 md:pt-28`}>
+    <section className="bg-[#15161a] pb-16 text-white md:pb-20">
+      <div className={`${wrap} grid gap-8 border-t border-white/10 pt-14 md:grid-cols-2 md:pt-16`}>
         <h2 className="font-modern text-[clamp(2.4rem,5vw,4.4rem)] font-light leading-[1] tracking-tight">
           Support beyond<br /><span className="text-white/40">buying and selling</span>
         </h2>
@@ -261,7 +277,7 @@ export function Team() {
   const withPhoto = team.map((m) => ({ m, photo: media(`team-${m.slug}`) }));
   const shown = [...withPhoto.filter((x) => x.photo), ...withPhoto.filter((x) => !x.photo)].slice(0, 24);
   return (
-    <section id="team" className="py-16 md:py-24">
+    <section id="team" className="pb-14 pt-10 md:pb-16 md:pt-12">
       <SectionHead kicker="Meet the team" title="Our agents" href="/our-team" linkLabel={`All ${team.length} agents`} />
       {/* Sliding row: moves on its own, arrows below, swipe on phones. Agents with a photo first. */}
       <div className={wrap}>
@@ -351,7 +367,7 @@ export function Reviews() {
   const picks = all.slice(0, 16);
   const rows = [picks.filter((_, i) => i % 2 === 0), picks.filter((_, i) => i % 2 === 1)];
   return (
-    <section id="reviews" className="relative scroll-mt-40 overflow-hidden bg-[#f4f2ee] py-20 md:py-28">
+    <section id="reviews" className="relative scroll-mt-40 overflow-hidden bg-[#f4f2ee] py-14 md:py-20">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-brand/[0.06] blur-3xl" aria-hidden />
       <div className={`${wrap} relative grid items-end gap-10 md:grid-cols-[1.3fr_1fr] md:gap-16`}>
         <div>
@@ -412,19 +428,27 @@ const buyerSteps = ['Set your priorities and plan', 'Talk to a real estate agent
 
 export function Resources() {
   return (
-    <section className="bg-white py-24 md:py-32">
-      <div className={`${wrap} grid gap-8 md:grid-cols-2`}>
-        <h2 className="font-modern text-[clamp(2.6rem,5.5vw,4.8rem)] font-light leading-[0.95] tracking-tight text-[#111]">
-          Blog <span className="text-brand">&amp;</span><br />Resources
-        </h2>
-        <div className="md:pt-3">
-          <p className="max-w-[460px] text-[15px] leading-7 text-muted">Guides for buyers and sellers, mortgage basics and GTA market news, written by our team.</p>
-          <Link href="/real-estate-news" className={`${pillDark} mt-6`}>View all <Arrow className="h-4 w-4" /></Link>
+    <section className="bg-white pb-14 pt-6 md:pb-20 md:pt-8">
+      {/* Heading banner: soft gradient card so the section start doesn't look empty */}
+      <div className={wrap}>
+        <div className="relative grid items-center gap-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#fff4f2] via-[#fdeef0] to-[#fff3e6] px-7 py-10 md:grid-cols-2 md:gap-10 md:px-12 md:py-12">
+          <div className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-[#ffc9cf] opacity-60 blur-[90px]" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-24 right-10 h-64 w-64 rounded-full bg-[#ffd9b5] opacity-60 blur-[90px]" aria-hidden />
+          <div className="relative">
+            <p className={`${label} flex items-center gap-3 text-brand`}><span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#ff4d5a] to-brand" aria-hidden />Learn before you move</p>
+            <h2 className="mt-4 font-modern text-[clamp(2.4rem,5vw,4.4rem)] font-light leading-[0.95] tracking-tight text-[#111]">
+              Blog <span className="text-brand">&amp;</span><br /><span className="bg-gradient-to-r from-[#ff4d5a] via-brand to-[#8e0c18] bg-clip-text font-normal text-transparent">Resources</span>
+            </h2>
+          </div>
+          <div className="relative">
+            <p className="max-w-[460px] text-[15.5px] leading-7 text-[#444]">Guides for buyers and sellers, mortgage basics and GTA market news, written by our team.</p>
+            <Link href="/real-estate-news" className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#e8323f] to-brand-dark px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(196,20,36,0.3)] transition hover:-translate-y-0.5">View all <Arrow className="h-4 w-4" /></Link>
+          </div>
         </div>
       </div>
 
       {/* Featured guide: photo beside the guide's steps in order */}
-      <div className={`${wrap} mt-16 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16`}>
+      <div className={`${wrap} mt-14 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16`}>
         <Link href="/blog/buyers-guide" className="group block overflow-hidden rounded-2xl" aria-label="Read the Buyer's Guide">
           <Photo name="guide-buyers" alt="A couple holding the keys to their new home" className="aspect-[27/16]" imgClass="transition duration-700 group-hover:scale-105" />
         </Link>
@@ -513,15 +537,20 @@ export function ClosingCta() {
   const fullAddress = getFullAddress();
   const vid = video('hero');
   return (
-    <section id="get-in-touch" className="relative -mb-[90px] overflow-hidden bg-[#0e0f12] text-white">
+    <section id="get-in-touch" className="relative -mb-8 overflow-hidden md:-mb-12 bg-[#0e0f12] text-white">
       {vid ? (
         <LazyVideo className="absolute inset-0 h-full w-full object-cover opacity-45" src={vid} small={video('hero-mobile')} poster={media('hero-sm') || media('hero')} />
       ) : (
         <Photo name="hero" className="!absolute inset-0 opacity-45" />
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-[#0e0f12]" />
-      <div className={`${wrap} relative pt-24 text-center md:pt-32`}>
-        <h2 className="font-modern text-[clamp(2.6rem,6.5vw,5.8rem)] font-light leading-[1] tracking-tight">Let&apos;s get you home.</h2>
+      {/* Soft red glow behind the contact strip, same red as the header bar */}
+      <div className="pointer-events-none absolute -bottom-48 left-1/2 h-[420px] w-[min(900px,120%)] -translate-x-1/2 rounded-full bg-brand/30 blur-[120px]" aria-hidden />
+      <div className={`${wrap} relative pt-20 text-center md:pt-24`}>
+        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff4d5a]" />Free consultation · No pressure
+        </span>
+        <h2 className="font-modern text-[clamp(2.6rem,6.5vw,5.8rem)] font-light leading-[1] tracking-tight">Let&apos;s get you <span className="bg-gradient-to-r from-[#ff5a66] to-brand bg-clip-text font-semibold text-transparent">home.</span></h2>
         <p className="mx-auto mt-5 max-w-[520px] text-[16px] text-white/75">Book a free, no-pressure consultation with a Get Home Realty agent.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/contact" className={pillRed}>Book a consultation <Arrow className="h-4 w-4" /></Link>
@@ -529,8 +558,8 @@ export function ClosingCta() {
         </div>
       </div>
       {/* Ways to reach us, in a glass strip along the bottom */}
-      <div className={`${wrap} relative mt-16 md:mt-20`}>
-      <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`${wrap} relative mt-12 md:mt-14`}>
+      <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/15 border-t-brand bg-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-md [border-top-width:3px] sm:grid-cols-2 lg:grid-cols-4">
         {[
           [Phone, 'Call us', site.phone, site.phoneHref],
           [WhatsApp, 'WhatsApp', site.mobile, site.whatsapp],
@@ -539,7 +568,7 @@ export function ClosingCta() {
         ].map(([I, k, v, href]) => (
           <li key={k} className="bg-[#0e0f12]/55">
             <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} className="group flex h-full items-center gap-4 p-5 transition hover:bg-white/10 md:p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white transition group-hover:scale-110"><I className="h-5 w-5" /></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#e8323f] to-brand-dark text-white shadow-[0_6px_16px_rgba(196,20,36,0.45)] transition group-hover:scale-110"><I className="h-5 w-5" /></span>
               <span className="min-w-0">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">{k}</span>
                 <span className="mt-0.5 block text-[15px] font-medium leading-snug text-white">{v}</span>
@@ -549,7 +578,7 @@ export function ClosingCta() {
         ))}
       </ul>
       </div>
-      <div className="pb-16 md:pb-24" />
+      <div className="pb-12 md:pb-16" />
     </section>
   );
 }

@@ -27,7 +27,7 @@ export default async function Home() {
       <Services />
       <ReviewVideos />
 
-      <section className="bg-white pt-24 md:pt-32">
+      <section className="bg-white pt-14 md:pt-16">
         <SectionHead kicker="Listings" title="Featured listings" href="/properties" />
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           {listings.length ? (
@@ -38,7 +38,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="bg-white pb-12 pt-20 md:pb-16">
+      <section className="bg-white pb-10 pt-14 md:pb-12">
         <SectionHead kicker="New homes" title="Featured pre-construction" href="/pre-construction" />
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Carousel label="pre-construction projects">

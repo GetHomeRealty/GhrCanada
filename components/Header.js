@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { nav } from '@/lib/site';
 import { useSite } from '@/components/SiteProvider';
 import { Phone, Mail, Chevron, Arrow, socialIcons, menuIcons } from './Icons';
@@ -17,39 +18,51 @@ function MenuLink({ l, className, onClick }) {
   return <Link href={l.href} onClick={onClick} className={className}>{body}</Link>;
 }
 
-// Same layout as the current site: logo on the left; social icons, phone,
-// email and LOG IN on the top row; the menu on the row below.
+// Which menu item the current page belongs to (for the red underline).
+function isActive(item, path) {
+  const base = (h) => h.split('?')[0];
+  if (item.href) return item.href === '/' ? path === '/' : path.startsWith(base(item.href));
+  const links = item.children ?? item.groups?.flatMap((g) => g.links) ?? [];
+  return links.some((c) => !c.external && base(c.href) !== '/' && path.startsWith(base(c.href)));
+}
+
+// Menu item: bold label with a red underline that grows on hover and stays on the active page.
+const navItem = (active) =>
+  `relative flex items-center whitespace-nowrap px-2.5 py-2 uppercase transition-colors hover:text-brand after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2.5px] after:origin-left after:rounded-full after:bg-brand after:transition-transform after:duration-300 group-hover:after:scale-x-100 ${active ? 'text-brand after:scale-x-100' : 'after:scale-x-0'}`;
+
+// Logo on the left; on the right a red contact bar hanging from the top edge
+// (social icons, phone, email, LOG IN) and the menu with a CTA below it.
 export default function Header({ logo }) {
   const site = useSite();
+  const path = usePathname() || '/';
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
-      <div className="flex items-center justify-between gap-6 px-4 py-2 sm:px-8 xl:h-[137px] xl:px-[78px] xl:py-0">
-        {logo}
-        <div className="hidden flex-col items-end gap-2 xl:flex">
-          {/* Same sizes as the current site: 17px contact row with a hairline under it, 15px menu. */}
-          <div className="flex items-center gap-5 border-b border-ink/15 pb-2.5 pl-[70px] text-[15px] min-[1440px]:text-[17px]">
-            <div className="flex items-center gap-[18px] text-brand">
+    <header className="sticky top-0 z-40 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)]">
+      <div className="flex items-center justify-between gap-6 px-4 py-2 sm:px-8 xl:h-[137px] xl:items-stretch xl:px-[60px] xl:py-0 min-[1440px]:px-[78px]">
+        <div className="flex items-center">{logo}</div>
+        <div className="hidden flex-col items-end justify-between pb-3 xl:flex">
+          <div className="flex items-center gap-4 rounded-b-2xl bg-gradient-to-r from-[#dc3d4a] via-[#e4525e] to-[#ec6872] py-2 pl-5 pr-2 text-[14px] text-white shadow-[0_6px_16px_rgba(196,20,36,0.28)] min-[1440px]:gap-5 min-[1440px]:text-[15.5px]">
+            <div className="flex items-center gap-1.5">
               {Object.entries(site.social).map(([k, href]) => {
                 const I = socialIcons[k];
-                return <a key={k} href={href} target="_blank" rel="noopener" aria-label={k} className="hover:opacity-70"><I className="h-[19px] w-[19px]" /></a>;
+                return <a key={k} href={href} target="_blank" rel="noopener" aria-label={k} className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition hover:bg-white hover:text-brand"><I className="h-[15px] w-[15px]" /></a>;
               })}
             </div>
-            <span className="h-9 w-px bg-ink/30" />
-            <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-brand"><Phone className="h-[17px] w-[17px] text-brand" />{site.phone}</a>
-            <a href={`mailto:${site.email}`} className="flex items-center gap-1.5 hover:text-brand"><Mail className="h-[17px] w-[17px] text-brand" />{site.emailLabel}</a>
-            <a href={site.crmLogin} className="rounded-[9px] bg-brand px-6 py-1 text-[14px] font-semibold uppercase text-white hover:bg-brand-dark">Log in</a>
+            <span className="h-6 w-px bg-white/35" />
+            <a href={site.phoneHref} className="flex items-center gap-1.5 font-semibold hover:text-white/80"><Phone className="h-[16px] w-[16px]" />{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-1.5 hover:text-white/80"><Mail className="h-[16px] w-[16px]" />{site.emailLabel}</a>
+            <a href={site.crmLogin} className="rounded-xl bg-white px-5 py-1.5 text-[13px] font-bold uppercase tracking-wide text-brand shadow-sm transition hover:bg-[#fff1f1]">Log in</a>
           </div>
-          <nav aria-label="Main">
-            <ul className="flex items-center text-[13px] font-medium uppercase min-[1440px]:text-[15px]">
+          <nav aria-label="Main" className="flex items-center gap-2">
+            <ul className="flex items-center text-[13px] font-semibold tracking-[0.2px] text-ink min-[1440px]:text-[14.5px]">
               {nav.map((item) => (
                 <li key={item.label} className="group relative">
                   {item.href ? (
-                    <Link href={item.href} className="block whitespace-nowrap px-2.5 py-2 hover:text-brand">{item.label}</Link>
+                    <Link href={item.href} aria-current={isActive(item, path) ? 'page' : undefined} className={navItem(isActive(item, path))}>{item.label}</Link>
                   ) : (
                     <>
-                      <button className="flex items-center whitespace-nowrap px-2.5 py-2 uppercase hover:text-brand" aria-haspopup="true">
-                        {item.label}<Chevron className="h-3.5 w-3.5 text-brand" />
+                      <button className={navItem(isActive(item, path))} aria-haspopup="true">
+                        {item.label}<Chevron className="h-3.5 w-3.5 text-brand transition-transform duration-200 group-hover:rotate-180" />
                       </button>
                       {item.groups ? (
                         // Mega menu: the tools as icon cards on a tinted panel, the reference
@@ -116,6 +129,9 @@ export default function Header({ logo }) {
                 </li>
               ))}
             </ul>
+            <Link href="/show-my-property-value" className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-[13px] font-bold uppercase text-white shadow-[0_6px_14px_rgba(196,20,36,0.35)] transition hover:-translate-y-0.5 hover:bg-brand-dark min-[1400px]:flex min-[1440px]:text-[13.5px]">
+              Home value <Arrow className="h-4 w-4" />
+            </Link>
           </nav>
         </div>
         <button

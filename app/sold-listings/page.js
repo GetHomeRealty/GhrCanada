@@ -53,7 +53,7 @@ export default function Sold() {
           </picture>
         )}
         <span className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" aria-hidden />
-        <div className={`${wrap} relative py-20 md:py-28`}>
+        <div className={`${wrap} relative py-16 md:py-20`}>
           <p className={`${label} text-white/70`}>Sold listings</p>
           <h1 className="mt-4 max-w-[760px] font-modern text-[clamp(2.4rem,5.4vw,4.6rem)] font-light leading-[1.02] tracking-tight">
             See what homes <span className="text-[#ff4d5a]">really</span> sold for
@@ -81,7 +81,7 @@ export default function Sold() {
       </section>
 
       {/* Sold prices by city: photo tiles with the price hidden until registration. */}
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className={`${wrap} mb-10 flex flex-wrap items-end justify-between gap-6`}>
           <div>
             <p className={`${label} text-muted`}>Sold prices by city</p>
@@ -121,7 +121,7 @@ export default function Sold() {
       </section>
 
       {/* How it works */}
-      <section className="bg-[#f4f2ee] py-16 md:py-24">
+      <section className="bg-[#f4f2ee] py-12 md:py-16">
         <div className={wrap}>
           <p className={`${label} text-muted`}>How it works</p>
           <h2 className={`mt-3 ${h2} text-[#111]`}>Sold prices in three steps</h2>
@@ -138,7 +138,7 @@ export default function Sold() {
       </section>
 
       {/* Why sold prices matter */}
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className={wrap}>
           <p className={`${label} text-muted`}>Why it matters</p>
           <h2 className={`mt-3 max-w-[760px] ${h2} text-[#111]`}>Make your next move with real numbers</h2>
@@ -156,7 +156,7 @@ export default function Sold() {
       </section>
 
       {/* Request form */}
-      <section id="sold-form" className="-mb-[90px] scroll-mt-28 border-b border-white/10 bg-[#111] py-16 text-white md:py-24">
+      <section id="sold-form" className="-mb-8 scroll-mt-28 md:-mb-12 border-b border-white/10 bg-[#111] py-14 text-white md:py-16">
         <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[1fr_480px] lg:gap-16`}>
           <div>
             <p className={`${label} text-white/50`}>Rather ask an agent?</p>
