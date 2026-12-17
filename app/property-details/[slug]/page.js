@@ -72,13 +72,19 @@ export default async function ListingPage({ params }) {
         </Box>
 
         <Box>
+          {/* IDX rule: public pages show only the current listing. Past and sold prices may be
+              shown only to signed-in VOW users, so never add older records to this table here. */}
           <h2 className="text-xl font-bold text-[#111]">Price History</h2>
-          <p className="mt-1 text-[15px]">Listing records for {l.address}</p>
+          <p className="mt-1 text-[15px]">Current listing for {l.address}</p>
           <table className="mt-2 w-full text-left text-[15px]">
             <thead><tr><th className="py-2 font-semibold">MLS® #</th><th className="font-semibold">Date</th><th className="font-semibold">Status</th><th className="font-semibold">Price</th></tr></thead>
             <tbody><tr className="border-t border-ink/10"><td className="py-2">{l.mls}</td><td>{l.updatedAt}</td><td>{l.transaction === 'Lease' ? 'For Lease' : 'For Sale'}</td><td className="text-brand">{priceLabel(l)}</td></tr></tbody>
           </table>
           <p className="mt-3 text-[15px]"><span className="font-semibold">Listed Brokerage :</span> {l.listedBy}</p>
+          <p className="mt-3 text-[14px] text-muted">
+            Want sold prices and past listing history for this address?{' '}
+            <Link href="/registration" className="font-semibold text-brand hover:underline">Register for free</Link>
+          </p>
         </Box>
 
         {similar.length > 0 && (
@@ -99,7 +105,7 @@ export default async function ListingPage({ params }) {
             </ul>
           </Box>
         )}
-        <CreaNotice />
+        <CreaNotice updated={l.updatedAt} />
       </div>
       <aside className="h-fit lg:sticky lg:top-[150px]">
         <SideForm

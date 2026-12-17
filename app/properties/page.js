@@ -75,7 +75,7 @@ export default async function Properties({ searchParams }) {
           <p className="rounded-2xl bg-[#f4f2ee] p-8 text-center">No properties match your search. Try a wider area or fewer filters.</p>
         )}
         <Pager page={page} pages={pages} base="/properties" params={q} />
-        <CreaNotice />
+        <CreaNotice listings={results} />
       </div>
     </>
   );

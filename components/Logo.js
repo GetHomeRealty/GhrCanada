@@ -11,7 +11,7 @@ export function LogoMark({ light = false, size = 'md' }) {
   const big = size === 'lg';
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={site.name} {...mediaSize(src)} className={big ? 'h-28 w-auto' : 'h-16 w-auto sm:h-20 xl:h-[111px]'} />;
+    return <img src={src} alt={site.legalName || site.name} {...mediaSize(src)} className={big ? 'h-28 w-auto' : 'h-16 w-auto sm:h-20 xl:h-[111px]'} />;
   }
   return (
     <span className="inline-flex flex-col items-center whitespace-nowrap leading-none">

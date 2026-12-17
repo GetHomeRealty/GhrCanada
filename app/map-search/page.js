@@ -32,7 +32,7 @@ export default async function MapSearch({ searchParams }) {
               <div className="grid gap-[30px] sm:grid-cols-2">{list.map((l) => <ListingCard key={l.slug} l={l} />)}</div>
             </>
           ) : <ListingsComingSoon className="mt-2" />}
-          <CreaNotice />
+          <CreaNotice listings={list} />
         </div>
       </div>
     </>

@@ -88,7 +88,7 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
               <a href={site.crmLogin} className="hover:underline">CRM Login</a><span>|</span>
               <a href="/admin" rel="nofollow" className="hover:underline">Manage Website</a>
             </p>
-            <p>©{new Date().getFullYear()} www.gethomerealty.ca. All rights reserved</p>
+            <p>©{new Date().getFullYear()} {site.legalName || 'Get Home Realty Inc., Brokerage'}. All rights reserved</p>
           </div>
           <p className="text-[13px] font-bold">MLS® trusted listings from Toronto Regional Real Estate Board</p>
         </div>

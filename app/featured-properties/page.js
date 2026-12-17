@@ -20,7 +20,7 @@ export default async function FeaturedProperties() {
     <div className="mx-auto w-full max-w-[1400px] px-5 pb-16 md:px-10">
       <ListHead>Listed by Get Home Realty</ListHead>
       {list.length ? <CardGrid>{list.map((l) => <ListingCard key={l.slug} l={l} />)}</CardGrid> : <ListingsComingSoon />}
-      <CreaNotice />
+      <CreaNotice listings={list} />
     </div>
     </>
   );

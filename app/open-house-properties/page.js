@@ -23,7 +23,7 @@ export default async function OpenHouses({ searchParams }) {
       <div className="mx-auto w-full max-w-[1400px] px-5 pb-16 md:px-10">
         <ListHead>Upcoming open houses</ListHead>
         {!LISTINGS_LIVE ? <ListingsComingSoon /> : list.length ? <CardGrid>{list.map((l) => <ListingCard key={l.slug} l={l} />)}</CardGrid> : <p className="rounded-2xl bg-[#f4f2ee] p-8 text-center">No open houses match your search right now.</p>}
-        <CreaNotice />
+        <CreaNotice listings={all} />
       </div>
     </>
   );
