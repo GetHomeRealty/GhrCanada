@@ -39,7 +39,7 @@ export default function Header({ logo }) {
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)]">
       <div className="flex items-center justify-between gap-6 px-4 py-2 sm:px-8 xl:h-[137px] xl:items-stretch xl:px-[60px] xl:py-0 min-[1440px]:px-[78px]">
-        <div className="flex items-center">{logo}</div>
+        <div className="flex min-w-0 items-center">{logo}</div>
         <div className="hidden flex-col items-end justify-between pb-3 xl:flex">
           <div className="flex items-center gap-4 rounded-b-2xl bg-gradient-to-r from-[#dc3d4a] via-[#e4525e] to-[#ec6872] py-2 pl-5 pr-2 text-[14px] text-white shadow-[0_6px_16px_rgba(196,20,36,0.28)] min-[1440px]:gap-5 min-[1440px]:text-[15.5px]">
             <div className="flex items-center gap-1.5">
@@ -54,7 +54,7 @@ export default function Header({ logo }) {
             <a href={site.crmLogin} className="rounded-xl bg-white px-5 py-1.5 text-[13px] font-bold uppercase tracking-wide text-brand shadow-sm transition hover:bg-[#fff1f1]">Log in</a>
           </div>
           <nav aria-label="Main" className="flex items-center gap-2">
-            <ul className="flex items-center text-[13px] font-semibold tracking-[0.2px] text-ink min-[1440px]:text-[14.5px]">
+            <ul className="flex items-center text-[13px] font-semibold tracking-[0.2px] text-ink min-[1600px]:text-[14.5px]">
               {nav.map((item) => (
                 <li key={item.label} className="group relative">
                   {item.href ? (
@@ -129,7 +129,7 @@ export default function Header({ logo }) {
                 </li>
               ))}
             </ul>
-            <Link href="/show-my-property-value" className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-[13px] font-bold uppercase text-white shadow-[0_6px_14px_rgba(196,20,36,0.35)] transition hover:-translate-y-0.5 hover:bg-brand-dark min-[1400px]:flex min-[1440px]:text-[13.5px]">
+            <Link href="/show-my-property-value" className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-[13px] font-bold uppercase text-white shadow-[0_6px_14px_rgba(196,20,36,0.35)] transition hover:-translate-y-0.5 hover:bg-brand-dark min-[1600px]:flex min-[1600px]:text-[13.5px]">
               Home value <Arrow className="h-4 w-4" />
             </Link>
           </nav>

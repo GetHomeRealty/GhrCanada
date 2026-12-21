@@ -45,7 +45,7 @@ export default function TeamGrid({ team, roles, photos }) {
 
       <p className="mt-8 text-[14px] text-muted">{all.length} {all.length === 1 ? 'agent' : 'agents'}</p>
       {all.length === 0 && <p className="mt-6 rounded-2xl bg-[#f4f2ee] p-8 text-center text-muted">No agents match your search.</p>}
-      <ul className="mt-4 grid grid-cols-1 gap-x-5 gap-y-10 min-[480px]:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {list.map((m) => (
           <li key={m.slug} className="group">
             {/* Social icons appear when the photo is clicked/tapped, or on hover with a mouse. */}
@@ -54,9 +54,9 @@ export default function TeamGrid({ team, roles, photos }) {
               photo={photos[m.slug]}
               links={Object.entries(site.social).map(([k, brand]) => [k, m.social?.[k] || brand, m.social?.[k] ? `${m.name} on ${k}` : `Get Home Realty on ${k}`])}
             />
-            <h2 className="mt-4 font-modern text-[19px] font-normal tracking-tight text-[#111]"><Link href={`/profile/${m.slug}`} className="hover:text-brand">{m.name}</Link></h2>
+            <h2 className="mt-3 font-modern text-[16px] font-normal leading-snug sm:text-[17px] tracking-tight text-[#111]"><Link href={`/profile/${m.slug}`} className="hover:text-brand">{m.name}</Link></h2>
             <p className="mt-0.5 text-[13px] text-muted">{m.role}</p>
-            <div className="mt-3 space-y-1 border-t border-[#111]/10 pt-3 text-[13px] text-[#111]">
+            <div className="mt-2.5 space-y-0.5 border-t border-[#111]/10 pt-2.5 text-[12px] text-[#111] sm:text-[13px]">
               <p className="flex items-center gap-2 truncate"><Mail className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`mailto:${m.email}`} className="truncate py-1.5 hover:text-brand">{m.email}</a></p>
               <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="py-1.5 hover:text-brand">{m.phone}</a></p>
             </div>
