@@ -78,7 +78,7 @@ export default function Footer({ logo, socialPhotos = [], socialTiles = {} }) {
         </div>
       </div>
       <div className="border-t border-white/15 bg-[#9c101c] text-white">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-6 py-3 text-[14px] font-semibold">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-6 pb-20 pt-3 text-[14px] font-semibold lg:pb-3 lg:pr-24 2xl:pr-6">
           <div className="min-w-0">
             <p className="flex flex-wrap gap-x-2.5 gap-y-1 [&_a]:whitespace-nowrap">
               <Link href="/terms-and-conditions" className="hover:underline">Terms of Service</Link><span>|</span>

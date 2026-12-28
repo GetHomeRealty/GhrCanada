@@ -40,7 +40,7 @@ export default async function CalcPage({ params }) {
         </div>
         <aside className="h-fit">
           <div className="flex aspect-[431/254] items-center justify-center bg-[radial-gradient(circle,#ffffff_0%,#e2e2e2_100%)] px-10 text-center">
-            <p className="text-[22px] font-semibold leading-[30px] text-[#1c3a5e]">Book a free consultation and get the special offer of the day</p>
+            <p className="text-[22px] font-semibold leading-[30px] text-[#111]">Book a free consultation and get the special offer of the day</p>
           </div>
           <div className="mt-3">
             <QuickForm

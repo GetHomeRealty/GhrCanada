@@ -55,18 +55,20 @@ export default function CookieBar() {
     <>
       {!panel && (
         <div role="region" aria-label="Cookie notice" className="fixed inset-x-0 bottom-0 z-[60] border-t border-[#111]/10 bg-white shadow-[0_-12px_40px_-12px_rgba(0,0,0,.25)]">
-          <div className="mx-auto flex max-w-[1760px] flex-col gap-4 px-5 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 md:py-5">
+          <div className="mx-auto flex max-w-[1760px] flex-col gap-3 px-5 py-3 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 md:py-5">
             <div className="min-w-0">
-              <p className="text-[18px] font-semibold text-[#111] md:text-[20px]">We value your privacy</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#444]">
-                We use cookies and similar technologies to run this site, remember your preferences, and show maps and social media posts.
-                You can accept all, or reject everything that isn&apos;t required to make the site work. <Link href="/cookie-policy" className="font-medium text-[#111] underline underline-offset-2">Cookie Policy</Link>
+              <p className="text-[15px] font-semibold text-[#111] md:text-[20px]">We value your privacy</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-[#444] md:mt-1 md:text-[13px] md:leading-relaxed">
+                {/* Phones get the short version so the notice stays small. */}
+                <span className="md:hidden">We use cookies to run this site and show maps and social media posts. </span>
+                <span className="hidden md:inline">We use cookies and similar technologies to run this site, remember your preferences, and show maps and social media posts.
+                You can accept all, or reject everything that isn&apos;t required to make the site work. </span><Link href="/cookie-policy" className="font-medium text-[#111] underline underline-offset-2">Cookie Policy</Link>
               </p>
             </div>
-            <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:flex-wrap md:flex-nowrap">
-              <button type="button" onClick={() => choose({ media: false, analytics: false })} className={`${btn} border border-[#111]/20 bg-white text-[#111] hover:border-[#111]/45`}>Reject non-essential</button>
+            <div className="grid shrink-0 grid-cols-3 gap-2 max-sm:[&>button]:h-10 max-sm:[&>button]:px-2 max-sm:[&>button]:text-[13px] sm:flex sm:flex-wrap md:flex-nowrap">
+              <button type="button" onClick={() => choose({ media: false, analytics: false })} className={`${btn} border border-[#111]/20 bg-white text-[#111] hover:border-[#111]/45`}><span className="sm:hidden">Reject</span><span className="hidden sm:inline">Reject non-essential</span></button>
               <button type="button" onClick={() => { const c = readConsent(); setMedia(Boolean(c?.media)); setAnalytics(Boolean(c?.analytics)); setPanel(true); }} className={`${btn} border border-[#111]/20 bg-white text-[#111] hover:border-[#111]/45`}>Customize</button>
-              <button type="button" onClick={() => choose({ media: true, analytics: true })} className={`${btn} col-span-2 bg-[#111] text-white hover:bg-black sm:col-span-1`}>Accept all</button>
+              <button type="button" onClick={() => choose({ media: true, analytics: true })} className={`${btn} bg-[#111] text-white hover:bg-black`}>Accept all</button>
             </div>
           </div>
         </div>

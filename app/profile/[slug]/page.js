@@ -70,7 +70,7 @@ export default async function Profile({ params }) {
           </div>
         </div>
         <div className="md:pl-3">
-          <ul className="flex flex-wrap items-center gap-y-3 py-2 text-[15px] text-ink">
+          <ul className="flex flex-col gap-y-3 py-2 text-[15px] text-ink sm:flex-row sm:flex-wrap sm:items-center">
             {m.phone && (
               <li className="pr-5">
                 <p className={info}>Call</p>
@@ -78,12 +78,12 @@ export default async function Profile({ params }) {
               </li>
             )}
             {m.email && (
-              <li className={m.phone ? 'border-l border-ink/30 px-5' : 'pr-5'}>
+              <li className={m.phone ? 'sm:border-l sm:border-ink/30 sm:px-5' : 'pr-5'}>
                 <p className={info}>Email</p>
                 <a href={`mailto:${m.email}`} className="inline-block py-1.5 hover:text-brand">{m.email}</a>
               </li>
             )}
-            <li className={m.phone || m.email ? 'border-l border-ink/30 px-5' : 'pr-5'}>
+            <li className={m.phone || m.email ? 'sm:border-l sm:border-ink/30 sm:px-5' : 'pr-5'}>
               <p className={info}>Follow me</p>
               <span className="-ml-2 flex gap-0 text-ink/80">
                 {agentSocial(m).map(([k, href, own]) => {
