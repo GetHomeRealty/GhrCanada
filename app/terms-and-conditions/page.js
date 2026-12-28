@@ -2,7 +2,7 @@ import { applySeo } from '@/lib/seo';
 import { getPage } from '@/lib/content';
 
 export const generateMetadata = () => applySeo('/terms-and-conditions', {
-  title: 'Terms And Conditions',
+  title: 'Terms and Conditions',
   description: 'The terms and conditions for using the Get Home Realty website, including listing information, calculators and contact forms.',
   alternates: { canonical: '/terms-and-conditions' },
 });

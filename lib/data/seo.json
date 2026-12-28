@@ -1,0 +1,22 @@
+{
+  "pages": {
+    "/exclusive-listing": {
+      "title": "Find Your Dream Home in Our Exclusive Real Estate Listings",
+      "description": "Discover unique properties in our real estate listings. Find homes tailored to your taste and lifestyle. Let us help you find your dream home.",
+      "keywords": "",
+      "noindex": false
+    },
+    "/pre-construction": {
+      "title": "Find The Best Pre-construction Properties in Mississauga",
+      "description": "Explore the latest pre-construction property listings in Mississauga, Find your dream home or investment opportunity with detailed information and expert guidance.",
+      "keywords": "",
+      "noindex": false
+    },
+    "/foreclosure": {
+      "title": "Foreclosure Homes in Mississauga | Expert Real Estate Service",
+      "description": "Find foreclosure homes and investment opportunities in Mississauga with Get Home Realty. Our expert real estate services help you navigate the foreclosure market.",
+      "keywords": "",
+      "noindex": false
+    }
+  }
+}

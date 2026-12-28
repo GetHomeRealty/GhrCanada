@@ -71,15 +71,19 @@ export default async function Profile({ params }) {
         </div>
         <div className="md:pl-3">
           <ul className="flex flex-wrap items-center gap-y-3 py-2 text-[15px] text-ink">
-            <li className="pr-5">
-              <p className={info}>Call</p>
-              <a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="inline-block py-1.5 hover:text-brand">{m.phone}</a>
-            </li>
-            <li className="border-l border-ink/30 px-5">
-              <p className={info}>Email</p>
-              <a href={`mailto:${m.email}`} className="inline-block py-1.5 hover:text-brand">{m.email}</a>
-            </li>
-            <li className="border-l border-ink/30 px-5">
+            {m.phone && (
+              <li className="pr-5">
+                <p className={info}>Call</p>
+                <a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="inline-block py-1.5 hover:text-brand">{m.phone}</a>
+              </li>
+            )}
+            {m.email && (
+              <li className={m.phone ? 'border-l border-ink/30 px-5' : 'pr-5'}>
+                <p className={info}>Email</p>
+                <a href={`mailto:${m.email}`} className="inline-block py-1.5 hover:text-brand">{m.email}</a>
+              </li>
+            )}
+            <li className={m.phone || m.email ? 'border-l border-ink/30 px-5' : 'pr-5'}>
               <p className={info}>Follow me</p>
               <span className="-ml-2 flex gap-0 text-ink/80">
                 {agentSocial(m).map(([k, href, own]) => {
@@ -89,10 +93,14 @@ export default async function Profile({ params }) {
               </span>
             </li>
           </ul>
-          <h2 className="mt-[35px] text-[25px] font-medium leading-[30px] text-brand">About Me</h2>
-          <div className="mt-2 text-[14px] font-medium leading-[30px] text-[#212529]">
-            {m.bio.map((p) => <p key={p} className="mb-[30px] last:mb-0">{p}</p>)}
-          </div>
+          {m.bio?.length > 0 && (
+            <>
+              <h2 className="mt-[35px] text-[25px] font-medium leading-[30px] text-brand">About Me</h2>
+              <div className="mt-2 text-[14px] font-medium leading-[30px] text-[#212529]">
+                {m.bio.map((p) => <p key={p} className="mb-[30px] last:mb-0">{p}</p>)}
+              </div>
+            </>
+          )}
           <h2 className="mb-2 mt-[30px] text-[25px] font-medium leading-[30px] text-brand">Contact me</h2>
           <QuickForm
             form={`Agent contact: ${m.name}`}

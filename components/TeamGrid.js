@@ -57,8 +57,8 @@ export default function TeamGrid({ team, roles, photos }) {
             <h2 className="mt-3 font-modern text-[16px] font-normal leading-snug sm:text-[17px] tracking-tight text-[#111]"><Link href={`/profile/${m.slug}`} className="hover:text-brand">{m.name}</Link></h2>
             <p className="mt-0.5 text-[13px] text-muted">{m.role}</p>
             <div className="mt-2.5 space-y-0.5 border-t border-[#111]/10 pt-2.5 text-[12px] text-[#111] sm:text-[13px]">
-              <p className="flex items-center gap-2 truncate"><Mail className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`mailto:${m.email}`} className="truncate py-1.5 hover:text-brand">{m.email}</a></p>
-              <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="py-1.5 hover:text-brand">{m.phone}</a></p>
+              {m.email && <p className="flex items-center gap-2 truncate"><Mail className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`mailto:${m.email}`} className="truncate py-1.5 hover:text-brand">{m.email}</a></p>}
+              {m.phone && <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 shrink-0 text-brand" /><a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="py-1.5 hover:text-brand">{m.phone}</a></p>}
             </div>
           </li>
         ))}

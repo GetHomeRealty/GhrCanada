@@ -72,8 +72,12 @@ curl -sI http://127.0.0.1:5190 | head -1     # expect: HTTP/1.1 200 OK
 Create the first admin login (asks for a password, at least 10 characters):
 
 ```bash
-node scripts/create-admin.mjs info@gethomerealty.ca "Your Name"
+node --env-file=.env.production scripts/create-admin.mjs info@gethomerealty.ca "Your Name"
 ```
+
+The `--env-file` part matters: it makes the command save the login in `/www/ghr-data`,
+the same database the site uses. Without it the login lands in the wrong folder and
+sign-in fails.
 
 Then sign in at `http://127.0.0.1:5190/admin` (after launch: `https://gethomerealty.ca/admin`).
 More people can be added from **Users** inside the admin. Running the same command
@@ -104,6 +108,7 @@ server {
 
     location / {
         proxy_pass http://127.0.0.1:5190;
+        proxy_cache off;                     # never serve stored (old) copies of pages
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -208,6 +213,7 @@ server {
 
     location / {
         proxy_pass http://127.0.0.1:5190;
+        proxy_cache off;                     # never serve stored (old) copies of pages
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
