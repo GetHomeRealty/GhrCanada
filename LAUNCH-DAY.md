@@ -140,6 +140,66 @@ Lower TTL means the switch on launch day spreads in about 10 minutes instead of 
 
 ---
 
+## A2. Optional: open it first as new.gethomerealty.ca
+
+This shows the new site on a real address for you and the team, while gethomerealty.ca
+stays on AgentRoof. Search engines are told to stay away from it automatically, because
+`SITE_URL` is not the real address. Forms on it send real leads to the CRM.
+
+Do Part A with these differences:
+
+1. **GoDaddy**: add one record. Type **A**, Name **`new`**, Value **82.25.85.34**, TTL 600.
+   Change nothing else. Check with `nslookup new.gethomerealty.ca 8.8.8.8`.
+2. **Settings file** (step A3): use `SITE_URL=https://new.gethomerealty.ca`.
+3. **nginx** (step A6): name the file `new.gethomerealty.ca.conf` and use
+   `server_name new.gethomerealty.ca;`. Reload nginx.
+4. **Certificate**, once the nslookup shows our server:
+
+```bash
+certbot certonly --webroot -w /var/www/letsencrypt -d new.gethomerealty.ca
+```
+
+5. Replace `new.gethomerealty.ca.conf` with the https version:
+
+```nginx
+server {
+    listen 80;
+    server_name new.gethomerealty.ca;
+    location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
+    location / { return 301 https://new.gethomerealty.ca$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name new.gethomerealty.ca;
+    ssl_certificate     /etc/letsencrypt/live/new.gethomerealty.ca/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/new.gethomerealty.ca/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:5190;
+        proxy_cache off;                     # never serve stored (old) copies of pages
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+```bash
+nginx -t && nginx -s reload
+curl -s https://new.gethomerealty.ca/robots.txt     # must show "Disallow: /"
+```
+
+**On launch day**, before Part B: change the settings file to `SITE_URL=https://gethomerealty.ca`,
+then `npm run build && pm2 restart ghr-site` (the address is fixed at build time). Create
+`gethomerealty.ca.conf` as in step A6, then follow Part B. Afterwards, in
+`new.gethomerealty.ca.conf`, change the second block's `location /` to
+`return 301 https://gethomerealty.ca$request_uri;` so the test address forwards to the real one.
+
+---
+
 ## B. Launch day (pick a quiet time, e.g. evening)
 
 Do these only when the PropTx feed for gethomerealty.ca is approved and live data is in the site.
