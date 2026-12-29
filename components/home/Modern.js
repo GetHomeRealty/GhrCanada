@@ -93,7 +93,7 @@ export function Statement() {
                 <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ff4d5a] via-brand to-[#ffb36b]" aria-hidden />
                 <dt className="sr-only">{text}</dt>
                 <dd className="bg-gradient-to-br from-[#ff4d5a] via-brand to-[#7a0a14] bg-clip-text pb-1 font-modern text-[clamp(2rem,3.2vw,3.1rem)] font-medium leading-none tracking-tight text-transparent">{value}</dd>
-                <dd className="mt-2 text-[13px] leading-snug text-muted">{text}</dd>
+                <dd className="mt-2 text-[13px] font-medium leading-snug text-brand">{text}</dd>
               </div>
             ))}
           </dl>
@@ -190,41 +190,32 @@ const services = [
 
 export function Services() {
   return (
-    <section className="bg-[#0e0f12] py-16 text-white md:py-20">
+    <section className="bg-gradient-to-br from-white via-[#fff3f2] to-[#fde3e6] pb-10 pt-12 text-[#111] md:pb-12 md:pt-14">
       <div className={wrap}>
-        <div className="mb-12 grid gap-4 md:grid-cols-[1fr_2fr]">
-          <p className={`${label} text-white/50`}>Services</p>
-          <h2 className="font-modern text-[clamp(1.8rem,3vw,2.7rem)] font-light leading-[1.1] tracking-tight">How Get Home Realty<br />can help you</h2>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className={`${label} text-brand`}>Services</p>
+            <h2 className="mt-3 font-modern text-[clamp(1.8rem,3vw,2.7rem)] font-light leading-[1.1] tracking-tight">How Get Home Realty can help you</h2>
+          </div>
+          <Link href="/contact" className={pillRed}>Talk to an agent <Arrow className="h-4 w-4" /></Link>
         </div>
-        <ul className="border-t border-white/15">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
             <li key={s.word}>
-              <Link href={s.href} className="group relative grid items-center gap-5 overflow-hidden border-b border-white/15 py-6 md:grid-cols-[1fr_2fr] md:py-7">
-                {media(s.img) && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={media(s.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-35" />
-                )}
-                <div className="relative flex max-w-[360px] gap-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/40 text-[11px]">{String(i + 1).padStart(2, '0')}</span>
-                  <p className="text-[14px] leading-6 text-white/70">{s.text}</p>
-                </div>
-                <div className="relative flex items-center justify-between gap-4">
-                  <span className="font-modern text-[clamp(2rem,4vw,3.75rem)] font-extralight leading-none tracking-tight transition duration-500 group-hover:translate-x-3">{s.word}</span>
-                  <Arrow className="h-7 w-7 shrink-0 text-white/50 transition duration-500 group-hover:translate-x-1 group-hover:text-white md:h-10 md:w-10" />
-                </div>
+              <Link href={s.href} className="group flex h-full flex-col rounded-2xl border border-[#f3d3d6] bg-white p-7 shadow-[0_10px_30px_rgba(196,20,36,0.07)] transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_16px_36px_rgba(196,20,36,0.15)]">
+                <span className="text-[12px] font-medium tracking-[0.18em] text-brand">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-5 font-modern text-[26px] font-normal leading-tight tracking-tight">{s.word}</h3>
+                <p className="mt-3 text-[14px] leading-6 text-muted">{s.text}</p>
+                <span className="mt-auto flex items-center gap-2 pt-7 text-[13px] font-medium text-brand transition">
+                  Explore <Arrow className="h-4 w-4 transition group-hover:translate-x-1" />
+                </span>
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-16 grid gap-6 md:grid-cols-[1fr_2fr]">
-          <span />
-          <div>
-            <p className="font-modern text-[clamp(1.4rem,2.4vw,2.1rem)] font-light leading-snug tracking-tight">
-              Our licensed agents guide you through every stage of buying, selling and renting, with local knowledge and support you can count on.
-            </p>
-            <Link href="/contact" className={`${pillRed} mt-8`}>Talk to an agent <Arrow className="h-4 w-4" /></Link>
-          </div>
-        </div>
+        <p className="mt-7 max-w-[720px] text-[15px] leading-7 text-muted">
+          Our licensed agents guide you through every stage of buying, selling and renting, with local knowledge and support you can count on.
+        </p>
       </div>
     </section>
   );
@@ -277,21 +268,22 @@ export function Team() {
   const withPhoto = team.map((m) => ({ m, photo: media(`team-${m.slug}`) }));
   const shown = [...withPhoto.filter((x) => x.photo), ...withPhoto.filter((x) => !x.photo)].slice(0, 24);
   return (
-    <section id="team" className="pb-14 pt-10 md:pb-16 md:pt-12">
+    <section id="team" className="pb-10 pt-8 md:pb-12 md:pt-10">
       <SectionHead kicker="Meet the team" title="Our agents" href="/our-team" linkLabel={`All ${team.length} agents`} />
       {/* Sliding row: moves on its own, arrows below, swipe on phones. Agents with a photo first. */}
       <div className={wrap}>
-        <Carousel label="our agents" auto={3200} itemClass="w-[72%] sm:w-[calc((100%-35px)/2)] md:w-[calc((100%-70px)/3)] lg:w-[calc((100%-105px)/4)]">
+        <Carousel label="our agents" auto={3200} itemClass="w-[58%] sm:w-[calc((100%-70px)/3)] md:w-[calc((100%-105px)/4)] lg:w-[calc((100%-140px)/5)]">
           {shown.map(({ m, photo }) => (
             <div key={m.slug} className="group">
               {/* Social icons appear when the photo is clicked/tapped (AgentPhoto) */}
               <AgentPhoto
                 name={m.name}
+                slug={m.slug}
                 photo={photo}
                 links={agentSocial(m).map(([k, href, own]) => [k, href, own ? `${m.name} on ${k}` : `Get Home Realty on ${k}`])}
               />
-              <Link href={`/profile/${m.slug}`} className="mt-4 block">
-                <p className="font-modern text-[19px] font-normal tracking-tight text-[#111] group-hover:text-brand">{m.name}</p>
+              <Link href={`/profile/${m.slug}`} className="mt-3 block">
+                <p className="font-modern text-[17px] font-normal tracking-tight text-[#111] group-hover:text-brand">{m.name}</p>
                 <p className="mt-0.5 text-[13px] text-muted">{m.role}</p>
               </Link>
               {m.phone && (
@@ -494,7 +486,7 @@ export function ReviewVideos() {
     ['M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z', 'Personal guidance', 'With you from start to finish'],
   ];
   return (
-    <section id="videos" className="scroll-mt-40 bg-[#f7f3ee] py-14 md:py-20">
+    <section id="videos" className="scroll-mt-40 bg-[#f7f3ee] py-10 md:py-12">
       <div className={`${wrap} text-center`}>
         <p className={`${label} inline-flex items-center gap-3 text-muted`}><span className="h-px w-8 bg-brand" aria-hidden />Client stories<span className="h-px w-8 bg-brand" aria-hidden /></p>
         <h2 className="mt-4 font-modern text-[clamp(2rem,4.2vw,3.6rem)] font-light leading-[1.08] tracking-tight text-[#111]">

@@ -51,6 +51,7 @@ export default function TeamGrid({ team, roles, photos }) {
             {/* Social icons appear when the photo is clicked/tapped, or on hover with a mouse. */}
             <AgentPhoto
               name={m.name}
+              slug={m.slug}
               photo={photos[m.slug]}
               links={Object.entries(site.social).map(([k, brand]) => [k, m.social?.[k] || brand, m.social?.[k] ? `${m.name} on ${k}` : `Get Home Realty on ${k}`])}
             />
