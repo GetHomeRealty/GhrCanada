@@ -72,7 +72,7 @@ function RevealWords({ text, step = 0.035 }) {
 
 const statsOf = (site, team) => [
   [site.years, 'Years helping GTA families'],
-  [`${team.length}`, 'Agents on our team'],
+  ['100+', 'Agents on our team'],
   ['2,700+', 'Happy clients'],
   ['$875M+', 'In property sales'],
 ];

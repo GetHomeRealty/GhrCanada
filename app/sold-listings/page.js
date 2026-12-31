@@ -32,7 +32,7 @@ const reasons = [
 
 const statsOf = (site, team, clients) => [
   [site.years, 'Years in GTA real estate'],
-  [`${team.length}`, 'Agents who know the local market'],
+  ['100+', 'Agents who know the local market'],
   [clients || '2,700+', 'Happy clients'],
 ];
 
