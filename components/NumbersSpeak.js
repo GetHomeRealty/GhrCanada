@@ -15,7 +15,7 @@ const icon = {
 
 export default function NumbersSpeak() {
   const numbers = getNumbers();
-  // public/images/numbers-speak.png is the current site's own panel picture.
+  // A 'numbers-speak' picture uploaded in the admin replaces the panel on wide screens.
   // On phones that picture shrinks until the text can't be read, so phones get the HTML panel.
   const picture = media('numbers-speak');
   const panel = (

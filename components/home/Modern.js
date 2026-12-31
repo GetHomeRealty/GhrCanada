@@ -73,8 +73,8 @@ function RevealWords({ text, step = 0.035 }) {
 const statsOf = (site, team) => [
   [site.years, 'Years helping GTA families'],
   [`${team.length}`, 'Agents on our team'],
-  ['1500+', 'Happy clients'],
-  ['$2B+', 'In property sales'],
+  ['2,700+', 'Happy clients'],
+  ['$875M+', 'In property sales'],
 ];
 
 export function Statement() {
@@ -412,7 +412,7 @@ export function Reviews() {
 const resources = [
   { slug: 'sellers-guide', title: "Seller's Guide", img: 'guide-sellers', text: 'Common selling mistakes and how to avoid them.' },
   { slug: 'first-time-buyers', title: 'First Time Buyers', img: 'precon-ap00020', text: 'What to know before buying your first home in Ontario.' },
-  { slug: 'mortgage-for-your-home', title: 'Mortgage For Your Home', img: 'tile-home-worth', text: 'Compare mortgage options and plan your budget.' },
+  { slug: 'mortgage-for-your-home', title: 'Mortgage For Your Home', img: 'guide-mortgage', text: 'Compare mortgage options and plan your budget.' },
 ];
 
 // The Buyer's Guide steps (headings of /blog/buyers-guide), shortened.

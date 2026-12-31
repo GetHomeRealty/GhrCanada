@@ -11,7 +11,7 @@ export const generateMetadata = withKeywords('about', {
 // Same text as the current About page.
 const sections = [
   [null, 'Welcome to Get Home Realty Brokerage, a distinguished leader in the Canadian real estate landscape. Founded in 2021 by three esteemed real estate professionals, each boasting 15 years of invaluable industry experience, Get Home Realty is the epitome of excellence, integrity, and unwavering commitment to client satisfaction.'],
-  ['Our Legacy:', 'With a proud history of fulfilling the dreams of over 1000 families, Get Home Realty Brokerage stands as a testament to our dedication to turning homeownership aspirations into tangible realities. Our team of top realtors has mastered the art of sales in the real estate industry, guiding countless clients through the journey of finding their dream homes.'],
+  ['Our Legacy:', 'With a proud history of fulfilling the dreams of over 1,500 families, Get Home Realty Brokerage stands as a testament to our dedication to turning homeownership aspirations into tangible realities. Our team of top realtors has mastered the art of sales in the real estate industry, guiding countless clients through the journey of finding their dream homes.'],
   ['Our Vision:', 'At Get Home Realty, we are guided by our brokerage tagline, "The Tradition of Trust." Our vision is to continue this tradition by establishing ourselves as the most trusted name in the industry, where clients can rely on our expertise, integrity, and personalized service to achieve their real estate goals.'],
   ['Our Commitment:', "As a client-centric brokerage, our commitment is simple: to prioritize the needs and aspirations of our clients above all else. Whether you're buying, selling, or investing in real estate, our team is dedicated to providing you with the highest level of service, transparency, and support throughout your journey."],
   ['Empowering Realtors:', "At Get Home Realty Brokerage, we understand that our success is built on the collective efforts of our team. That's why we take pride in fostering a culture of excellence, collaboration, and continuous growth. With over 30 agents spread across the Greater Toronto Area (GTA), we empower our realtors to aim high and achieve their top goals in the real estate industry."],
@@ -24,7 +24,7 @@ const icons = {
   'Our Commitment:': 'M11 17l2 2a1.4 1.4 0 0 0 2-2M13 15l2.5 2.5a1.4 1.4 0 0 0 2-2l-3-3M14.5 12.5l1 1a1.4 1.4 0 0 0 2-2L14 8l-2 1.5a1.8 1.8 0 0 1-2.4-2.6L12 5h3l5 5M4 10l3-5 4 1M4 10l6.5 6.5a1.4 1.4 0 0 0 2-2',
   'Empowering Realtors:': 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
 };
-const facts = [['2021', 'Founded'], ['15+', 'Years each, founders'], ['1000+', 'Families helped']];
+const facts = [['2021', 'Founded'], ['15+', 'Years each, founders'], ['1,500+', 'Families helped']];
 
 export default function About() {
   const [[, intro], ...cards] = sections;

@@ -14,7 +14,8 @@ export default function CountUp({ value, delay = 0, duration = 1600 }) {
     const [, pre, num, post] = m;
     const target = Number(num.replace(/,/g, ''));
     const decimals = num.includes('.') ? num.split('.')[1].length : 0;
-    const fmt = (n) => pre + (decimals ? n.toFixed(decimals) : String(Math.round(n))) + post;
+    const commas = num.includes(',');
+    const fmt = (n) => pre + (decimals ? n.toFixed(decimals) : commas ? Math.round(n).toLocaleString('en-CA') : String(Math.round(n))) + post;
     let raf;
     setShown(fmt(0));
     const t = setTimeout(() => {

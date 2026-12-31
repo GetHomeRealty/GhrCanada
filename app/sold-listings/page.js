@@ -33,7 +33,7 @@ const reasons = [
 const statsOf = (site, team, clients) => [
   [site.years, 'Years in GTA real estate'],
   [`${team.length}`, 'Agents who know the local market'],
-  [clients || '1500+', 'Happy clients'],
+  [clients || '2,700+', 'Happy clients'],
 ];
 
 export default function Sold() {
